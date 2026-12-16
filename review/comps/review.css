@@ -1,0 +1,24 @@
+/* Review pages only: the frame around the mockups. */
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--reope-surface); color: var(--reope-text); font: 13px/1.45 var(--reope-font-sans); }
+:focus-visible { outline: 2px solid var(--reope-focus-ring); outline-offset: 2px; }
+h1, h2, p { margin: 0; }
+h1 { font-size: 20px; line-height: 28px; }
+h2 { font-size: 15px; line-height: 24px; }
+p { max-width: 72ch; color: var(--reope-text-muted); }
+.top { position: sticky; top: 0; z-index: 2; background: var(--reope-surface-raised); border-bottom: 1px solid var(--reope-border); }
+.wrap { max-width: 1288px; margin: auto; padding: 12px 24px; }
+.top .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; }
+.top .theme { margin-left: auto; }
+fieldset { position: relative; border: 1px solid var(--reope-border-strong); border-radius: 4px; padding: 0; margin: 0; display: flex; overflow: hidden; }
+legend { position: absolute; clip-path: inset(50%); }
+label { position: relative; padding: 6px 14px; cursor: pointer; }
+label + label { border-left: 1px solid var(--reope-border); }
+label:hover { background: var(--reope-selection); }
+input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+label:has(:checked) { background: var(--reope-accent); color: var(--reope-on-accent); font-weight: 600; }
+label:has(:focus-visible) { outline: 2px solid var(--reope-focus-ring); outline-offset: -3px; }
+section { margin-top: 48px; }
+iframe { display: block; border: 1px solid var(--reope-border-strong); width: 100%; margin: 12px 0 0; }
+@media (max-width: 900px) { .wrap { padding: 12px; } }
+.pair { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 16px; }

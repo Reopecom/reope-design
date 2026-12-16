@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dokk usage page (sample data)</title>
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../dist/reope-tokens.css">
+<link rel="stylesheet" href="reope-draft.css">
+<script src="comp.js"></script>
+</head>
+<body>
+<header class="bar">
+  <span class="logo" role="img" aria-label="Reope"></span><strong>Dokk</strong>
+  <nav aria-label="Main"><a href="#">Apps</a><a href="#">Logs</a><a href="#" aria-current="page">Admin</a></nav>
+  <div class="end"><button class="icon subtle" aria-label="Help"><span data-i="circle-help"></span></button><button class="subtle">Ada Berg <span data-i="chevron-down"></span></button></div>
+</header>
+<div class="shell">
+  <nav class="side" aria-label="Admin"><ul>
+    <li><a href="#"><span data-i="building-2"></span>Orgs</a></li>
+    <li><a href="#"><span data-i="layers"></span>Plans</a></li>
+    <li><a href="#"><span data-i="key-round"></span>Permissions</a></li>
+    <li><a href="#" aria-current="page"><span data-i="chart-column"></span>Usage</a></li>
+    <li><a href="#"><span data-i="sparkles"></span>ToolMaker</a></li>
+    <li><a href="#"><span data-i="scroll-text"></span>Audit</a></li>
+  </ul></nav>
+  <main class="stack">
+    <h1>Usage</h1>
+    <div class="filters">
+      <label class="field"><span>Org</span><select><option>All orgs</option><option>Northlight Architects</option></select></label>
+      <label class="field"><span>App</span><select><option>Toolbox</option></select></label>
+      <label class="field"><span>Period</span><select><option>Last 14 days</option></select></label>
+      <button>Clear filters</button>
+    </div>
+    <section class="group" aria-label="Key figures"><dl class="figures"><div><dt>Runs</dt><dd id="total"></dd></div><div><dt>Active orgs</dt><dd>14</dd></div><div><dt>People</dt><dd>312</dd></div><div><dt>Failed runs</dt><dd>41</dd></div></dl></section>
+    <section class="group"><header><h2>Runs per day by Toolbox version</h2></header><div class="legend" id="legend"></div><div class="chart" id="chart"></div></section>
+    <section class="group">
+      <header><h2>Runs by org</h2><div class="end"><button><span data-i="download"></span>Export CSV</button></div></header>
+      <div class="flush scroll-x"><table><thead><tr><th>Org</th><th>App</th><th>Type</th><th>Event</th><th class="num">Runs</th><th class="num">Last run</th></tr></thead><tbody id="rows"></tbody></table></div>
+    </section>
+  </main>
+</div>
+<script>
+const versions = [
+  ['3.6.0', 'blue', [0, 0, 0, 0, 0, 0, 0, 60, 240, 0, 0, 410, 520, 610]],
+  ['3.5.2', 'olive', [820, 790, 860, 900, 610, 40, 30, 780, 690, 20, 30, 560, 470, 390]],
+  ['3.5.1', 'plum', [210, 190, 180, 170, 120, 10, 0, 120, 110, 0, 10, 90, 70, 60]],
+  ['3.4.0', 'burgundy', [90, 80, 80, 70, 60, 0, 0, 60, 50, 0, 0, 40, 40, 30]],
+];
+const max = 1200, days = 14;
+const fmt = (n) => n.toLocaleString('en').replace(',', ' ');
+const byId = (id) => document.getElementById(id);
+byId('total').textContent = fmt(versions.flatMap((v) => v[2]).reduce((a, b) => a + b));
+byId('legend').innerHTML = versions.map(([n, c]) => `<span class="cat-${c}"><i></i>${n}</span>`).join('');
+const chart = byId('chart');
+chart.innerHTML = [[0, max], [50, max / 2], [100, 0]].map(([top, n]) => `<span class="y" style="top:${top}%">${fmt(n)}</span>`).join('')
+  + Array.from({ length: days }, (_, i) => `<button class="day" data-n="${i}" aria-label="${i + 1} December: ${versions.map((v) => `version ${v[0]} ${v[2][i]}`).join(', ')}">${versions.filter((v) => v[2][i]).map((v) => `<i class="cat-${v[1]}" style="height:${v[2][i] / max * 100}%"></i>`).join('')}<b>${i + 1}${i ? '' : ' Dec'}</b></button>`).join('');
+const hide = () => chart.querySelector('.tip')?.remove();
+const show = (e) => {
+  hide();
+  const day = e.target.closest('.day');
+  if (!day) return;
+  const i = Number(day.dataset.n), tip = document.createElement('div');
+  tip.className = 'tip';
+  tip.innerHTML = `<strong>${i + 1} December</strong>${versions.map((v) => `<span class="cat-${v[1]}"><i></i>${v[0]}<b>${fmt(v[2][i])}</b></span>`).join('')}`;
+  if (i < days / 2) tip.style.left = `${day.offsetLeft + day.offsetWidth + 4}px`; else tip.style.right = `${chart.clientWidth - day.offsetLeft + 4}px`;
+  chart.append(tip);
+};
+for (const on of ['pointerover', 'focusin']) chart.addEventListener(on, show);
+for (const off of ['pointerleave', 'focusout']) chart.addEventListener(off, hide);
+byId('rows').innerHTML = [
+  ['Northlight Architects', 'Sheet Export', 'Documents', 'SheetExport.Run', 2310, 'Today 14:02'],
+  ['Fjord & Field', 'Parameter Link', 'Data', 'ParameterLink.RunTasks', 1874, 'Today 13:47'],
+  ['Studio Halden', 'Door Checks', 'Checks', 'DoorChecks.Run', 1422, 'Today 11:20'],
+  ['Northlight Architects', 'Room Finishes', 'Data', 'RoomFinishes.SyncToExcel', 986, 'Yesterday'],
+  ['Kvist Engineering', 'Scope Boxes', 'Views', 'ScopeBoxes.ApplyToViews', 640, '12 Dec'],
+  ['Lumen Byggteknik og Prosjektering', 'Model Health', 'Checks', 'ModelHealth.ScheduledRun', 312, '11 Dec'],
+].map((r) => `<tr><td><a href="#">${r[0].replace('&', '&amp;')}</a></td><td>${r[1]}</td><td><span class="tag">${r[2]}</span></td><td><code>${r[3]}</code></td><td class="num">${fmt(r[4])}</td><td class="num" style="white-space:nowrap">${r[5]}</td></tr>`).join('');
+</script>
+</body>
+</html>

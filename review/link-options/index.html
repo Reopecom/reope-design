@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Link colour options</title>
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../dist/reope-tokens.css">
+<style>
+  body { margin: 0; font: 13px/1.45 var(--reope-font-sans); background: #8a8780; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; }
+  .col { padding: 16px; background: var(--reope-surface); color: var(--reope-text); }
+  h2 { font-size: 13px; margin: 0 0 10px; color: var(--reope-text-muted); font-weight: 600; }
+  .card { background: var(--reope-surface-raised); border: 1px solid var(--reope-border); border-radius: 8px; padding: 10px 12px 12px; box-shadow: var(--reope-shadow-card); }
+  .card + .card { margin-top: 12px; }
+  p { margin: 0 0 8px; }
+  a { color: var(--link); text-decoration: underline; text-underline-offset: 2px; }
+  .msg { display: flex; gap: 6px; align-items: baseline; margin: 0 0 6px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; flex: none; transform: translateY(1px); }
+  .warn { color: var(--reope-warning-text); } .warn .dot { background: var(--reope-warning-text); }
+  .info { color: var(--reope-info-text); } .info .dot { background: var(--reope-info-text); }
+  .err { color: var(--reope-danger-text); } .err .dot { background: var(--reope-danger-text); }
+  button { font: 600 13px var(--reope-font-sans); height: 28px; padding: 0 16px; border-radius: 4px; border: 1px solid var(--reope-accent); background: var(--reope-accent); color: var(--reope-on-accent); outline: 2px solid var(--link); outline-offset: 2px; margin-right: 12px; }
+  button.sec { background: var(--reope-surface-raised); color: var(--reope-text); border-color: var(--reope-border-strong); font-weight: 400; }
+</style>
+</head>
+<body>
+<script>
+const opts = [
+  ['A · Ink, underlined', { light: 'var(--reope-text)', dark: 'var(--reope-text)' }],
+  ['B · Violet', { light: '#450064', dark: '#cc81ff' }],
+  ['C · Blue (= info colour)', { light: 'var(--reope-info-text)', dark: 'var(--reope-info-text)' }],
+];
+const theme = new URLSearchParams(location.search).get('t') || 'light';
+document.documentElement.dataset.theme = theme;
+for (const [name, v] of opts) {
+  const col = document.createElement('section'); col.className = 'col'; col.style.setProperty('--link', v[theme]);
+  col.innerHTML = `<h2>${name}</h2>
+  <div class="card"><p>12 doors have no fire rating and 3 are too low. <a href="#">Show all in model</a></p>
+  <p class="msg warn"><span class="dot"></span>3 doors have a rating lower than their wall.</p>
+  <p class="msg info"><span class="dot"></span>Ratings come from the door type. <a href="#">How ratings are read</a></p>
+  <p class="msg err"><span class="dot"></span>2 doors could not be read.</p></div>
+  <div class="card"><p>Focus ring on buttons:</p><button>Run check</button><button class="sec">Export</button></div>`;
+  document.body.append(col);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,197 @@
+{
+  "font": {
+    "sans": {
+      "$type": "fontFamily",
+      "$value": "\"Atkinson Hyperlegible Next\", \"Segoe UI\", system-ui, sans-serif",
+      "$description": "UI font. Picked 2026-12-14."
+    },
+    "mono": {
+      "$type": "fontFamily",
+      "$value": "\"Atkinson Hyperlegible Mono\", \"Cascadia Mono\", Consolas, monospace",
+      "$description": "Code, IDs, paths."
+    }
+  },
+  "text-size": {
+    "xs": {
+      "$type": "dimension",
+      "$value": "11px",
+      "$description": "Captions, badges."
+    },
+    "sm": {
+      "$type": "dimension",
+      "$value": "12px",
+      "$description": "Dense tables, hints."
+    },
+    "md": {
+      "$type": "dimension",
+      "$value": "13px",
+      "$description": "Body and controls (base)."
+    },
+    "lg": {
+      "$type": "dimension",
+      "$value": "15px",
+      "$description": "Section headings."
+    },
+    "xl": {
+      "$type": "dimension",
+      "$value": "17px",
+      "$description": "Window and page titles."
+    },
+    "2xl": {
+      "$type": "dimension",
+      "$value": "20px",
+      "$description": "Web page titles. Key figures in compact density."
+    },
+    "3xl": {
+      "$type": "dimension",
+      "$value": "24px",
+      "$description": "Key figures."
+    }
+  },
+  "space": {
+    "1": {
+      "$type": "dimension",
+      "$value": "4px",
+      "$description": "Icon to label."
+    },
+    "2": {
+      "$type": "dimension",
+      "$value": "8px",
+      "$description": "Between related controls. Between cards in compact density."
+    },
+    "2-5": {
+      "$type": "dimension",
+      "$value": "10px",
+      "$description": "Card padding above a title, and all card padding in compact density."
+    },
+    "3": {
+      "$type": "dimension",
+      "$value": "12px",
+      "$description": "Control and card padding. Between cards."
+    },
+    "4": {
+      "$type": "dimension",
+      "$value": "16px",
+      "$description": "Between parts inside a wide card."
+    },
+    "6": {
+      "$type": "dimension",
+      "$value": "24px",
+      "$description": "Between groups."
+    },
+    "8": {
+      "$type": "dimension",
+      "$value": "32px",
+      "$description": "Between sections."
+    }
+  },
+  "radius": {
+    "sm": {
+      "$type": "dimension",
+      "$value": "4px",
+      "$description": "Inputs, buttons, badges."
+    },
+    "md": {
+      "$type": "dimension",
+      "$value": "6px",
+      "$description": "Menus. Cards in compact density."
+    },
+    "lg": {
+      "$type": "dimension",
+      "$value": "8px",
+      "$description": "Cards, dialogs."
+    }
+  },
+  "shadow": {
+    "card": {
+      "$type": "shadow",
+      "$value": "0 1px 3px rgb(0 0 0 / 0.07)",
+      "$description": "Cards, together with a border."
+    },
+    "popover": {
+      "$type": "shadow",
+      "$value": "0 4px 12px rgb(0 0 0 / 0.16)",
+      "$description": "Menus, tooltips, dialogs."
+    }
+  },
+  "duration": {
+    "fast": {
+      "$type": "duration",
+      "$value": "150ms",
+      "$description": "Hover, press."
+    },
+    "base": {
+      "$type": "duration",
+      "$value": "200ms",
+      "$description": "Expand, reveal."
+    },
+    "slow": {
+      "$type": "duration",
+      "$value": "250ms",
+      "$description": "Panel and dialog enter."
+    }
+  },
+  "focus-ring": {
+    "width": {
+      "$type": "dimension",
+      "$value": "2px",
+      "$description": "Focus outline width."
+    },
+    "offset": {
+      "$type": "dimension",
+      "$value": "2px",
+      "$description": "Gap between a control and its focus outline."
+    }
+  },
+  "z-index": {
+    "sticky": {
+      "$type": "number",
+      "$value": 10,
+      "$description": "Sticky headers and the pinned main button."
+    },
+    "menu": {
+      "$type": "number",
+      "$value": 20,
+      "$description": "Menus, selects and popovers."
+    },
+    "dialog": {
+      "$type": "number",
+      "$value": 30,
+      "$description": "Modal dialogs and their scrim."
+    },
+    "toast": {
+      "$type": "number",
+      "$value": 40,
+      "$description": "Toasts."
+    },
+    "tooltip": {
+      "$type": "number",
+      "$value": 50,
+      "$description": "Tooltips, above everything."
+    }
+  },
+  "easing": {
+    "standard": {
+      "$type": "cubicBezier",
+      "$value": "cubic-bezier(0.2, 0, 0, 1)",
+      "$description": "State changes that stay on screen: hover, expand."
+    },
+    "enter": {
+      "$type": "cubicBezier",
+      "$value": "cubic-bezier(0, 0, 0, 1)",
+      "$description": "Panels, menus and dialogs coming in: fast start, soft stop."
+    },
+    "exit": {
+      "$type": "cubicBezier",
+      "$value": "cubic-bezier(0.3, 0, 1, 1)",
+      "$description": "Panels, menus and dialogs leaving."
+    }
+  },
+  "progress": {
+    "height": {
+      "$type": "dimension",
+      "$value": "4px",
+      "$description": "Height of a progress bar."
+    }
+  }
+}

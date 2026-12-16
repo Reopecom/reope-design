@@ -1,0 +1,2 @@
+{ "accent": { "$type": "color", "$value": { "light": "{olive.500}", "dark": "{olive.300}" }, "$description": "Primary action." },
+  "accent-hover": { "$type": "color", "$value": { "light": "{accent}", "dark": "{accent}" }, "$description": "Alias of a themed token." } }

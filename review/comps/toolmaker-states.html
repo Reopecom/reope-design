@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ToolMaker pane states: running, done, failed (sample data)</title>
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../dist/reope-tokens.css">
+<link rel="stylesheet" href="reope-draft.css">
+<script src="comp.js"></script>
+<style>
+  /* Review only: three docked panes at their narrowest width, side by side. */
+  body { display: flex; flex-wrap: wrap; gap: 16px; padding: 16px; }
+  .window { width: 320px; height: 480px; border: 1px solid var(--reope-border-strong); }
+</style>
+</head>
+<body>
+
+<article class="window" id="tm-running" aria-label="Setting ratings">
+  <header class="bar"><span class="logo" role="img" aria-label="Reope"></span><h1>ToolMaker</h1></header>
+  <main class="stack"><section class="group"><header><h2>Door fire ratings</h2></header><div class="stack">
+    <div class="progress"><span id="tm-run-label" role="status">Setting ratings: 6 of 15 doors</span><progress value="6" max="15" aria-labelledby="tm-run-label"></progress></div>
+    <div class="actions"><button>Stop and undo</button></div>
+  </div></section></main>
+  <footer><div class="composer"><textarea rows="2" aria-label="Message" placeholder="Change this tool or describe a new one. Enter sends, Shift+Enter adds a line." disabled></textarea><button class="icon" aria-label="Send" aria-keyshortcuts="Enter" disabled><span data-i="send-horizontal"></span></button></div></footer>
+</article>
+
+<article class="window" id="tm-done" aria-label="Ratings set">
+  <header class="bar"><span class="logo" role="img" aria-label="Reope"></span><h1>ToolMaker</h1></header>
+  <main class="stack"><section class="group"><header><h2>Door fire ratings</h2></header><div class="stack">
+    <dl class="figures"><div><dt>Doors checked</dt><dd>214</dd></div><div><dt>No rating</dt><dd>0</dd></div><div><dt>Too low</dt><dd>0</dd></div></dl>
+    <p class="message success" role="status"><span data-i="circle-check"></span><span>Set 15 ratings from the walls: 12 doors had none and 3 were too low. Undo in Revit takes them back.</span></p>
+    <div class="actions"><button class="primary">Show 15 in model</button><button>Save to ribbon</button></div>
+  </div></section></main>
+  <footer><div class="composer"><textarea rows="2" aria-label="Message" placeholder="Change this tool or describe a new one. Enter sends, Shift+Enter adds a line."></textarea><button class="icon" aria-label="Send" aria-keyshortcuts="Enter"><span data-i="send-horizontal"></span></button></div></footer>
+</article>
+
+<article class="window" id="tm-failed" aria-label="Ratings not set">
+  <header class="bar"><span class="logo" role="img" aria-label="Reope"></span><h1>ToolMaker</h1></header>
+  <main class="stack"><section class="group"><header><h2>Door fire ratings</h2></header><div class="stack">
+    <p class="message danger" role="alert"><span data-i="circle-alert"></span><span>Stopped at 9 of 15: Revit can't change <span style="white-space:nowrap">D-203</span> because it is inside a group. The 8 ratings already set were undone, so nothing changed.</span></p>
+    <div class="actions"><button class="primary">Set 14, skip D-203</button><button>Show D-203 in model</button></div>
+  </div></section></main>
+  <footer><div class="composer"><textarea rows="2" aria-label="Message" placeholder="Change this tool or describe a new one. Enter sends, Shift+Enter adds a line."></textarea><button class="icon" aria-label="Send" aria-keyshortcuts="Enter"><span data-i="send-horizontal"></span></button></div></footer>
+</article>
+
+</body>
+</html>

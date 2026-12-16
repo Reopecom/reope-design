@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reope UI mockups</title>
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../dist/reope-tokens.css">
+<link rel="stylesheet" href="review.css">
+</head>
+<body>
+<div class="top"><div class="wrap"><strong>Reope UI mockups</strong>
+  <fieldset class="theme"><legend>Theme</legend><label><input type="radio" name="t" value="light" checked>Light</label><label><input type="radio" name="t" value="dark">Dark</label></fieldset>
+</div></div>
+<div class="wrap">
+  <h1>Approved direction: layers</h1>
+  <p>Cards on a light grey ground, in two densities. All data is sample data. The decision is in docs/decisions/0002-direction.md.</p>
+  <section><h2>Docked pane</h2><p>Compact is for panes docked in Revit. The narrowest pane is 320 px.</p><div class="pair">
+    <div><h2>Compact</h2><iframe data-src="toolmaker-panel.html?density=compact" title="ToolMaker pane, compact" style="width:360px;height:660px"></iframe></div>
+    <div><h2>Compact, 320 px</h2><iframe data-src="toolmaker-panel.html?density=compact" title="ToolMaker pane, compact, 320 px" style="width:320px;height:660px"></iframe></div>
+    <div><h2>Comfortable</h2><iframe data-src="toolmaker-panel.html?density=comfortable" title="ToolMaker pane, comfortable" style="width:360px;height:660px"></iframe></div>
+  </div></section>
+  <section><h2>ToolMaker after the fix: running, done, failed</h2><iframe data-src="toolmaker-states.html?density=compact" title="ToolMaker pane while setting ratings, done and failed" style="height:520px"></iframe></section>
+  <section><h2>Tool window, comfortable</h2><iframe data-src="wpf-tool.html?density=comfortable" title="Tool window" style="max-width:900px;height:610px"></iframe></section>
+  <section><h2>States: running, failed, delete confirm, done</h2><iframe data-src="states.html?density=comfortable" title="Running, failed, delete confirm and done states" style="height:850px"></iframe></section>
+  <section><h2>Dokk, comfortable</h2><iframe data-src="dokk-admin.html?density=comfortable" title="Dokk usage page" style="height:820px"></iframe></section>
+</div>
+<script>
+const draw = () => {
+  const theme = document.querySelector('input[name=t]:checked').value;
+  document.documentElement.dataset.theme = theme;
+  document.querySelectorAll('iframe').forEach((f) => f.setAttribute('src', `${f.dataset.src}&t=${theme}`));
+};
+document.addEventListener('change', draw);
+draw();
+</script>
+</body>
+</html>

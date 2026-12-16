@@ -1,0 +1,89 @@
+import { converter, filterDeficiencyDeuter, filterDeficiencyProt, filterDeficiencyTrit } from 'culori';
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { resolveTokens } from '../build/resolve.mjs';
+import { checkContrast } from '../build/contrast.mjs';
+
+const root = new URL('../tokens', import.meta.url).pathname.replace(/^\/(\w:)/, '$1');
+
+test('real tokens pass every documented contrast pair in both themes', () => {
+  const pairs = JSON.parse(readFileSync(`${root}/contrast-pairs.json`, 'utf8'));
+  assert.deepEqual(checkContrast(resolveTokens(root), pairs), []);
+});
+
+test('categorical solids pass as text on surface in both themes', () => {
+  const pairs = JSON.parse(readFileSync(`${root}/contrast-pairs.json`, 'utf8'));
+  const names = ['category-olive', 'category-burgundy', 'category-blue', 'category-plum', 'category-teal'];
+  for (const n of names) assert.ok(pairs.some((p) => p.fg === n && p.bg === 'surface' && p.min === 4.5), `pair for ${n}`);
+  assert.deepEqual(checkContrast(resolveTokens(root), pairs.filter((p) => names.includes(p.fg))), []);
+});
+
+test('categorical solids stay apart in both themes, also for colour-blind users', () => {
+  const oklab = converter('oklab');
+  const distance = (a, b) => { const [x, y] = [oklab(a), oklab(b)]; return 100 * Math.hypot(x.l - y.l, x.a - y.a, x.b - y.b); };
+  const views = { normal: [(c) => c, 15], deutan: [filterDeficiencyDeuter(1), 8], protan: [filterDeficiencyProt(1), 8], tritan: [filterDeficiencyTrit(1), 6] };
+  const solids = resolveTokens('tokens').tokens.filter((t) => /^category-[a-z]+$/.test(t.name));
+  assert.ok(solids.length >= 4);
+  for (const theme of ['light', 'dark']) for (const [view, [see, min]] of Object.entries(views)) solids.forEach((a, i) => solids.slice(0, i).forEach((b) => {
+    const d = distance(see(a.value[theme]), see(b.value[theme]));
+    assert.ok(d >= min, `${b.name} and ${a.name} are ${d.toFixed(1)} apart in ${theme} (${view}), need ${min}`);
+  }));
+});
+
+test('links and focus stay apart from every status colour in both themes', () => {
+  const oklab = converter('oklab');
+  const distance = (a, b) => { const [x, y] = [oklab(a), oklab(b)]; return 100 * Math.hypot(x.l - y.l, x.a - y.a, x.b - y.b); };
+  const v = Object.fromEntries(resolveTokens(root).tokens.map((t) => [t.name, t.value]));
+  const status = ['danger', 'warning', 'success', 'info'].flatMap((s) => [s, `${s}-text`]);
+  for (const theme of ['light', 'dark']) for (const own of ['accent-text', 'focus-ring']) for (const s of status) {
+    const d = distance(v[own][theme], v[s][theme]);
+    assert.ok(d >= 15, `${own} and ${s} are ${d.toFixed(1)} apart in ${theme}, need 15`);
+  }
+});
+
+test('every status fill has text that passes on it', () => {
+  const pairs = JSON.parse(readFileSync(`${root}/contrast-pairs.json`, 'utf8'));
+  for (const s of ['danger', 'warning', 'success', 'info']) assert.ok(pairs.some((p) => p.fg === `on-${s}` && p.bg === s && p.min === 4.5), `pair on-${s} on ${s}`);
+});
+
+test('the semantic layer has the state, overlay and status-tint colours components need', () => {
+  const v = Object.fromEntries(resolveTokens(root).tokens.map((t) => [t.name, t.value]));
+  const needed = ['accent-pressed', 'control-hover', 'control-pressed', 'input-bg', 'input-border-hover', 'border-invalid',
+    'danger-hover', 'danger-pressed', 'disabled-bg', 'disabled-border', 'scrim', 'surface-inverse', 'text-inverse',
+    'danger-tint', 'warning-tint', 'success-tint', 'info-tint', 'scrollbar-thumb', 'scrollbar-thumb-hover', 'chart-grid', 'chart-axis'];
+  for (const n of needed) for (const th of ['light', 'dark']) assert.ok(v[n]?.[th], `${n} in ${th}`);
+});
+
+test('state colours carry readable text and visible edges', () => {
+  const pairs = JSON.parse(readFileSync(`${root}/contrast-pairs.json`, 'utf8'));
+  const has = (fg, bg, min) => assert.ok(pairs.some((p) => p.fg === fg && p.bg === bg && p.min === min), `${fg} on ${bg} at ${min}`);
+  has('on-accent', 'accent-pressed', 4.5);
+  for (const bg of ['danger-hover', 'danger-pressed']) has('on-danger', bg, 4.5);
+  for (const bg of ['control-hover', 'control-pressed', 'input-bg']) has('text', bg, 4.5);
+  has('text-inverse', 'surface-inverse', 4.5);
+  for (const s of ['danger', 'warning', 'success', 'info']) { has(`${s}-text`, `${s}-tint`, 4.5); has('text', `${s}-tint`, 4.5); }
+  for (const bg of ['surface-raised', 'input-bg']) { has('border-invalid', bg, 3); has('focus-ring', bg, 3); has('border-strong', bg, 3); }
+});
+
+// Category colours cannot clear status colours by 15 and stay usable (searched 2026-12-15), so they are kept apart
+// by use: never text, always a mark with a label. This floor only stops them from moving closer than today.
+test('category colours come no closer to a status colour than they are today (4.7)', () => {
+  const oklab = converter('oklab');
+  const distance = (a, b) => { const [x, y] = [oklab(a), oklab(b)]; return 100 * Math.hypot(x.l - y.l, x.a - y.a, x.b - y.b); };
+  const v = Object.fromEntries(resolveTokens(root).tokens.map((t) => [t.name, t.value]));
+  const cats = Object.keys(v).filter((n) => /^category-[a-z]+$/.test(n));
+  const status = ['danger', 'warning', 'success', 'info'].flatMap((s) => [s, `${s}-text`]);
+  const close = [];
+  for (const theme of ['light', 'dark']) for (const c of cats) for (const s of status) {
+    const d = distance(v[c][theme], v[s][theme]);
+    if (d < 4.7) close.push(`${c} ~ ${s} ${theme} ${d.toFixed(1)}`);
+  }
+  assert.deepEqual(close, []);
+});
+
+test('the reference CSS never colours text with a category colour', () => {
+  const css = readFileSync(new URL('../review/comps/reope-draft.css', import.meta.url), 'utf8');
+  const textUses = css.split(/[;{}]/).filter((d) => /^\s*(color|-webkit-text-fill-color)\s*:/.test(d) && /--cat\b|--reope-category-/.test(d));
+  assert.deepEqual(textUses.map((d) => d.trim()), []);
+});

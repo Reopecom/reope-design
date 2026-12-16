@@ -1,0 +1,626 @@
+{
+  "red": {
+    "light": {
+      "1": {
+        "$type": "color",
+        "$value": "oklch(99% 0.004 25)",
+        "$description": "red light step 1: App background."
+      },
+      "2": {
+        "$type": "color",
+        "$value": "oklch(97.5% 0.012 25)",
+        "$description": "red light step 2: Subtle background."
+      },
+      "3": {
+        "$type": "color",
+        "$value": "oklch(95% 0.024 25)",
+        "$description": "red light step 3: Element background."
+      },
+      "4": {
+        "$type": "color",
+        "$value": "oklch(92.5% 0.038 25)",
+        "$description": "red light step 4: Hovered element background."
+      },
+      "5": {
+        "$type": "color",
+        "$value": "oklch(90% 0.051 25)",
+        "$description": "red light step 5: Active element background."
+      },
+      "6": {
+        "$type": "color",
+        "$value": "oklch(87% 0.069 25)",
+        "$description": "red light step 6: Subtle border."
+      },
+      "7": {
+        "$type": "color",
+        "$value": "oklch(82% 0.100 25)",
+        "$description": "red light step 7: Border."
+      },
+      "8": {
+        "$type": "color",
+        "$value": "oklch(72% 0.160 25)",
+        "$description": "red light step 8: Strong border, focus."
+      },
+      "9": {
+        "$type": "color",
+        "$value": "oklch(55% 0.160 25)",
+        "$description": "red light step 9: Solid fill."
+      },
+      "10": {
+        "$type": "color",
+        "$value": "oklch(49% 0.160 25)",
+        "$description": "red light step 10: Hovered solid fill."
+      },
+      "11": {
+        "$type": "color",
+        "$value": "oklch(42% 0.160 25)",
+        "$description": "red light step 11: Low-contrast text."
+      },
+      "12": {
+        "$type": "color",
+        "$value": "oklch(24% 0.097 25)",
+        "$description": "red light step 12: High-contrast text."
+      }
+    },
+    "dark": {
+      "1": {
+        "$type": "color",
+        "$value": "oklch(17% 0.040 25)",
+        "$description": "red dark step 1: App background."
+      },
+      "2": {
+        "$type": "color",
+        "$value": "oklch(20% 0.040 25)",
+        "$description": "red dark step 2: Subtle background."
+      },
+      "3": {
+        "$type": "color",
+        "$value": "oklch(23% 0.080 25)",
+        "$description": "red dark step 3: Element background."
+      },
+      "4": {
+        "$type": "color",
+        "$value": "oklch(26% 0.080 25)",
+        "$description": "red dark step 4: Hovered element background."
+      },
+      "5": {
+        "$type": "color",
+        "$value": "oklch(29% 0.080 25)",
+        "$description": "red dark step 5: Active element background."
+      },
+      "6": {
+        "$type": "color",
+        "$value": "oklch(33% 0.133 25)",
+        "$description": "red dark step 6: Subtle border."
+      },
+      "7": {
+        "$type": "color",
+        "$value": "oklch(39% 0.158 25)",
+        "$description": "red dark step 7: Border."
+      },
+      "8": {
+        "$type": "color",
+        "$value": "oklch(48% 0.160 25)",
+        "$description": "red dark step 8: Strong border, focus."
+      },
+      "9": {
+        "$type": "color",
+        "$value": "oklch(64% 0.160 25)",
+        "$description": "red dark step 9: Solid fill."
+      },
+      "10": {
+        "$type": "color",
+        "$value": "oklch(70% 0.160 25)",
+        "$description": "red dark step 10: Hovered solid fill."
+      },
+      "11": {
+        "$type": "color",
+        "$value": "oklch(82% 0.100 25)",
+        "$description": "red dark step 11: Low-contrast text."
+      },
+      "12": {
+        "$type": "color",
+        "$value": "oklch(95% 0.024 25)",
+        "$description": "red dark step 12: High-contrast text."
+      }
+    }
+  },
+  "amber": {
+    "light": {
+      "1": {
+        "$type": "color",
+        "$value": "oklch(99% 0.007 75)",
+        "$description": "amber light step 1: App background."
+      },
+      "2": {
+        "$type": "color",
+        "$value": "oklch(97.5% 0.019 75)",
+        "$description": "amber light step 2: Subtle background."
+      },
+      "3": {
+        "$type": "color",
+        "$value": "oklch(95% 0.040 75)",
+        "$description": "amber light step 3: Element background."
+      },
+      "4": {
+        "$type": "color",
+        "$value": "oklch(92.5% 0.061 75)",
+        "$description": "amber light step 4: Hovered element background."
+      },
+      "5": {
+        "$type": "color",
+        "$value": "oklch(90% 0.075 75)",
+        "$description": "amber light step 5: Active element background."
+      },
+      "6": {
+        "$type": "color",
+        "$value": "oklch(87% 0.110 75)",
+        "$description": "amber light step 6: Subtle border."
+      },
+      "7": {
+        "$type": "color",
+        "$value": "oklch(82% 0.150 75)",
+        "$description": "amber light step 7: Border."
+      },
+      "8": {
+        "$type": "color",
+        "$value": "oklch(72% 0.150 75)",
+        "$description": "amber light step 8: Strong border, focus."
+      },
+      "9": {
+        "$type": "color",
+        "$value": "oklch(78% 0.150 75)",
+        "$description": "amber light step 9: Solid fill."
+      },
+      "10": {
+        "$type": "color",
+        "$value": "oklch(72% 0.150 75)",
+        "$description": "amber light step 10: Hovered solid fill."
+      },
+      "11": {
+        "$type": "color",
+        "$value": "oklch(42% 0.088 75)",
+        "$description": "amber light step 11: Low-contrast text."
+      },
+      "12": {
+        "$type": "color",
+        "$value": "oklch(24% 0.050 75)",
+        "$description": "amber light step 12: High-contrast text."
+      }
+    },
+    "dark": {
+      "1": {
+        "$type": "color",
+        "$value": "oklch(17% 0.035 75)",
+        "$description": "amber dark step 1: App background."
+      },
+      "2": {
+        "$type": "color",
+        "$value": "oklch(20% 0.037 75)",
+        "$description": "amber dark step 2: Subtle background."
+      },
+      "3": {
+        "$type": "color",
+        "$value": "oklch(23% 0.048 75)",
+        "$description": "amber dark step 3: Element background."
+      },
+      "4": {
+        "$type": "color",
+        "$value": "oklch(26% 0.054 75)",
+        "$description": "amber dark step 4: Hovered element background."
+      },
+      "5": {
+        "$type": "color",
+        "$value": "oklch(29% 0.061 75)",
+        "$description": "amber dark step 5: Active element background."
+      },
+      "6": {
+        "$type": "color",
+        "$value": "oklch(33% 0.069 75)",
+        "$description": "amber dark step 6: Subtle border."
+      },
+      "7": {
+        "$type": "color",
+        "$value": "oklch(39% 0.082 75)",
+        "$description": "amber dark step 7: Border."
+      },
+      "8": {
+        "$type": "color",
+        "$value": "oklch(48% 0.101 75)",
+        "$description": "amber dark step 8: Strong border, focus."
+      },
+      "9": {
+        "$type": "color",
+        "$value": "oklch(78% 0.150 75)",
+        "$description": "amber dark step 9: Solid fill."
+      },
+      "10": {
+        "$type": "color",
+        "$value": "oklch(84% 0.138 75)",
+        "$description": "amber dark step 10: Hovered solid fill."
+      },
+      "11": {
+        "$type": "color",
+        "$value": "oklch(82% 0.150 75)",
+        "$description": "amber dark step 11: Low-contrast text."
+      },
+      "12": {
+        "$type": "color",
+        "$value": "oklch(95% 0.040 75)",
+        "$description": "amber dark step 12: High-contrast text."
+      }
+    }
+  },
+  "green": {
+    "light": {
+      "1": {
+        "$type": "color",
+        "$value": "oklch(99% 0.015 150)",
+        "$description": "green light step 1: App background."
+      },
+      "2": {
+        "$type": "color",
+        "$value": "oklch(97.5% 0.030 150)",
+        "$description": "green light step 2: Subtle background."
+      },
+      "3": {
+        "$type": "color",
+        "$value": "oklch(95% 0.060 150)",
+        "$description": "green light step 3: Element background."
+      },
+      "4": {
+        "$type": "color",
+        "$value": "oklch(92.5% 0.060 150)",
+        "$description": "green light step 4: Hovered element background."
+      },
+      "5": {
+        "$type": "color",
+        "$value": "oklch(90% 0.060 150)",
+        "$description": "green light step 5: Active element background."
+      },
+      "6": {
+        "$type": "color",
+        "$value": "oklch(87% 0.120 150)",
+        "$description": "green light step 6: Subtle border."
+      },
+      "7": {
+        "$type": "color",
+        "$value": "oklch(82% 0.120 150)",
+        "$description": "green light step 7: Border."
+      },
+      "8": {
+        "$type": "color",
+        "$value": "oklch(72% 0.120 150)",
+        "$description": "green light step 8: Strong border, focus."
+      },
+      "9": {
+        "$type": "color",
+        "$value": "oklch(55% 0.120 150)",
+        "$description": "green light step 9: Solid fill."
+      },
+      "10": {
+        "$type": "color",
+        "$value": "oklch(49% 0.120 150)",
+        "$description": "green light step 10: Hovered solid fill."
+      },
+      "11": {
+        "$type": "color",
+        "$value": "oklch(42% 0.115 150)",
+        "$description": "green light step 11: Low-contrast text."
+      },
+      "12": {
+        "$type": "color",
+        "$value": "oklch(24% 0.066 150)",
+        "$description": "green light step 12: High-contrast text."
+      }
+    },
+    "dark": {
+      "1": {
+        "$type": "color",
+        "$value": "oklch(17% 0.030 150)",
+        "$description": "green dark step 1: App background."
+      },
+      "2": {
+        "$type": "color",
+        "$value": "oklch(20% 0.030 150)",
+        "$description": "green dark step 2: Subtle background."
+      },
+      "3": {
+        "$type": "color",
+        "$value": "oklch(23% 0.060 150)",
+        "$description": "green dark step 3: Element background."
+      },
+      "4": {
+        "$type": "color",
+        "$value": "oklch(26% 0.060 150)",
+        "$description": "green dark step 4: Hovered element background."
+      },
+      "5": {
+        "$type": "color",
+        "$value": "oklch(29% 0.060 150)",
+        "$description": "green dark step 5: Active element background."
+      },
+      "6": {
+        "$type": "color",
+        "$value": "oklch(33% 0.090 150)",
+        "$description": "green dark step 6: Subtle border."
+      },
+      "7": {
+        "$type": "color",
+        "$value": "oklch(39% 0.107 150)",
+        "$description": "green dark step 7: Border."
+      },
+      "8": {
+        "$type": "color",
+        "$value": "oklch(48% 0.120 150)",
+        "$description": "green dark step 8: Strong border, focus."
+      },
+      "9": {
+        "$type": "color",
+        "$value": "oklch(66% 0.120 150)",
+        "$description": "green dark step 9: Solid fill."
+      },
+      "10": {
+        "$type": "color",
+        "$value": "oklch(72% 0.120 150)",
+        "$description": "green dark step 10: Hovered solid fill."
+      },
+      "11": {
+        "$type": "color",
+        "$value": "oklch(82% 0.120 150)",
+        "$description": "green dark step 11: Low-contrast text."
+      },
+      "12": {
+        "$type": "color",
+        "$value": "oklch(95% 0.083 150)",
+        "$description": "green dark step 12: High-contrast text."
+      }
+    }
+  },
+  "blue": {
+    "light": {
+      "1": {
+        "$type": "color",
+        "$value": "oklch(99% 0.004 250)",
+        "$description": "blue light step 1: App background."
+      },
+      "2": {
+        "$type": "color",
+        "$value": "oklch(97.5% 0.012 250)",
+        "$description": "blue light step 2: Subtle background."
+      },
+      "3": {
+        "$type": "color",
+        "$value": "oklch(95% 0.024 250)",
+        "$description": "blue light step 3: Element background."
+      },
+      "4": {
+        "$type": "color",
+        "$value": "oklch(92.5% 0.037 250)",
+        "$description": "blue light step 4: Hovered element background."
+      },
+      "5": {
+        "$type": "color",
+        "$value": "oklch(90% 0.050 250)",
+        "$description": "blue light step 5: Active element background."
+      },
+      "6": {
+        "$type": "color",
+        "$value": "oklch(87% 0.066 250)",
+        "$description": "blue light step 6: Subtle border."
+      },
+      "7": {
+        "$type": "color",
+        "$value": "oklch(82% 0.093 250)",
+        "$description": "blue light step 7: Border."
+      },
+      "8": {
+        "$type": "color",
+        "$value": "oklch(72% 0.120 250)",
+        "$description": "blue light step 8: Strong border, focus."
+      },
+      "9": {
+        "$type": "color",
+        "$value": "oklch(55% 0.120 250)",
+        "$description": "blue light step 9: Solid fill."
+      },
+      "10": {
+        "$type": "color",
+        "$value": "oklch(49% 0.120 250)",
+        "$description": "blue light step 10: Hovered solid fill."
+      },
+      "11": {
+        "$type": "color",
+        "$value": "oklch(42% 0.118 250)",
+        "$description": "blue light step 11: Low-contrast text."
+      },
+      "12": {
+        "$type": "color",
+        "$value": "oklch(24% 0.067 250)",
+        "$description": "blue light step 12: High-contrast text."
+      }
+    },
+    "dark": {
+      "1": {
+        "$type": "color",
+        "$value": "oklch(17% 0.030 250)",
+        "$description": "blue dark step 1: App background."
+      },
+      "2": {
+        "$type": "color",
+        "$value": "oklch(20% 0.030 250)",
+        "$description": "blue dark step 2: Subtle background."
+      },
+      "3": {
+        "$type": "color",
+        "$value": "oklch(23% 0.060 250)",
+        "$description": "blue dark step 3: Element background."
+      },
+      "4": {
+        "$type": "color",
+        "$value": "oklch(26% 0.060 250)",
+        "$description": "blue dark step 4: Hovered element background."
+      },
+      "5": {
+        "$type": "color",
+        "$value": "oklch(29% 0.060 250)",
+        "$description": "blue dark step 5: Active element background."
+      },
+      "6": {
+        "$type": "color",
+        "$value": "oklch(33% 0.093 250)",
+        "$description": "blue dark step 6: Subtle border."
+      },
+      "7": {
+        "$type": "color",
+        "$value": "oklch(39% 0.110 250)",
+        "$description": "blue dark step 7: Border."
+      },
+      "8": {
+        "$type": "color",
+        "$value": "oklch(48% 0.120 250)",
+        "$description": "blue dark step 8: Strong border, focus."
+      },
+      "9": {
+        "$type": "color",
+        "$value": "oklch(66% 0.120 250)",
+        "$description": "blue dark step 9: Solid fill."
+      },
+      "10": {
+        "$type": "color",
+        "$value": "oklch(72% 0.120 250)",
+        "$description": "blue dark step 10: Hovered solid fill."
+      },
+      "11": {
+        "$type": "color",
+        "$value": "oklch(82% 0.093 250)",
+        "$description": "blue dark step 11: Low-contrast text."
+      },
+      "12": {
+        "$type": "color",
+        "$value": "oklch(95% 0.024 250)",
+        "$description": "blue dark step 12: High-contrast text."
+      }
+    }
+  },
+  "alpha": {
+    "black": {
+      "40": {
+        "$type": "color",
+        "$value": "oklch(0% 0 0 / 0.4)",
+        "$description": "Black at 40 percent."
+      },
+      "60": {
+        "$type": "color",
+        "$value": "oklch(0% 0 0 / 0.6)",
+        "$description": "Black at 60 percent."
+      }
+    }
+  },
+  "category": {
+    "light": {
+      "olive": {
+        "$type": "color",
+        "$value": "#525000",
+        "$description": "Categorical olive, light theme. Shared by every brand."
+      },
+      "olive-tint": {
+        "$type": "color",
+        "$value": "#f7f8ee",
+        "$description": "Categorical olive tint, light theme. Shared by every brand."
+      },
+      "burgundy": {
+        "$type": "color",
+        "$value": "#7d2a3e",
+        "$description": "Categorical burgundy, light theme. Shared by every brand."
+      },
+      "burgundy-tint": {
+        "$type": "color",
+        "$value": "#fff4f5",
+        "$description": "Categorical burgundy tint, light theme. Shared by every brand."
+      },
+      "blue": {
+        "$type": "color",
+        "$value": "#004671",
+        "$description": "Categorical blue, light theme. Shared by every brand."
+      },
+      "blue-tint": {
+        "$type": "color",
+        "$value": "#f0f8ff",
+        "$description": "Categorical blue tint, light theme. Shared by every brand."
+      },
+      "plum": {
+        "$type": "color",
+        "$value": "#6a4fa9",
+        "$description": "Categorical plum, light theme. Shared by every brand."
+      },
+      "plum-tint": {
+        "$type": "color",
+        "$value": "#f7f5ff",
+        "$description": "Categorical plum tint, light theme. Shared by every brand."
+      },
+      "teal": {
+        "$type": "color",
+        "$value": "#027d6c",
+        "$description": "Categorical teal, light theme. Shared by every brand."
+      },
+      "teal-tint": {
+        "$type": "color",
+        "$value": "#eefaf6",
+        "$description": "Categorical teal tint, light theme. Shared by every brand."
+      }
+    },
+    "dark": {
+      "olive": {
+        "$type": "color",
+        "$value": "#b69e16",
+        "$description": "Categorical olive, dark theme. Shared by every brand."
+      },
+      "olive-tint": {
+        "$type": "color",
+        "$value": "#2b2712",
+        "$description": "Categorical olive tint, dark theme. Shared by every brand."
+      },
+      "burgundy": {
+        "$type": "color",
+        "$value": "#e7768a",
+        "$description": "Categorical burgundy, dark theme. Shared by every brand."
+      },
+      "burgundy-tint": {
+        "$type": "color",
+        "$value": "#351f22",
+        "$description": "Categorical burgundy tint, dark theme. Shared by every brand."
+      },
+      "blue": {
+        "$type": "color",
+        "$value": "#37a8ec",
+        "$description": "Categorical blue, dark theme. Shared by every brand."
+      },
+      "blue-tint": {
+        "$type": "color",
+        "$value": "#162936",
+        "$description": "Categorical blue tint, dark theme. Shared by every brand."
+      },
+      "plum": {
+        "$type": "color",
+        "$value": "#d4c8ff",
+        "$description": "Categorical plum, dark theme. Shared by every brand."
+      },
+      "plum-tint": {
+        "$type": "color",
+        "$value": "#272336",
+        "$description": "Categorical plum tint, dark theme. Shared by every brand."
+      },
+      "teal": {
+        "$type": "color",
+        "$value": "#4ce1b6",
+        "$description": "Categorical teal, dark theme. Shared by every brand."
+      },
+      "teal-tint": {
+        "$type": "color",
+        "$value": "#132c24",
+        "$description": "Categorical teal tint, dark theme. Shared by every brand."
+      }
+    }
+  }
+}

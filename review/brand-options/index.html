@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<title>Where Reope colour goes</title>
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../dist/reope-tokens.css">
+<style>
+  body { margin: 0; padding: 16px; font: 13px/1.45 var(--reope-font-sans); background: var(--reope-surface); color: var(--reope-text); }
+  h1 { font-size: 16px; margin: 0 0 4px; }
+  h2 { font-size: 13px; margin: 0 0 2px; }
+  p { margin: 0 0 12px; max-width: 70ch; text-wrap: pretty; }
+  .muted { color: var(--reope-text-muted); }
+  .opts { display: grid; grid-template-columns: repeat(3, 362px); gap: 24px; margin-top: 16px; }
+  iframe { display: block; width: 360px; height: 470px; border: 1px solid var(--reope-border); border-radius: 6px; margin-bottom: 8px; background: var(--reope-surface); }
+  .logos { display: flex; gap: 1px; margin-top: 8px; width: max-content; border: 1px solid var(--reope-border); }
+  .logos > div { display: flex; align-items: flex-end; gap: 14px; padding: 12px 16px; background: var(--reope-surface-raised); }
+  .logos .logo { display: block; aspect-ratio: 63 / 96; background: var(--reope-logo); -webkit-mask: url(../comps/reope-logo-small.png) center / contain no-repeat; mask: url(../comps/reope-logo-small.png) center / contain no-repeat; }
+  .logos img { display: block; width: auto; }
+  .logos small { display: block; font-size: 11px; color: var(--reope-text-muted); margin-top: 4px; text-align: center; }
+</style>
+</head>
+<body>
+<h1>Where Reope colour goes</h1>
+<p><strong>Picked 2026-12-15: B, the line under the title bar.</strong></p>
+<p class="muted">Each option keeps buttons, links and focus in ink. Brand olive appears in one fixed place only, so it never stands for a status. Pick one.</p>
+
+<h2>The logo at small sizes</h2>
+<p class="muted">Old logo on the left of each group, thicker small logo on the right. Same letters, strokes thickened so they hold up at 16–32 px. Dark theme uses a lifted olive.</p>
+<div id="logos" class="logos"></div>
+
+<div class="opts" id="opts"></div>
+
+<script>
+const opts = [
+  ['A · Logo only', 'Olive is in the logo and nowhere else. Quietest. The tools look the same as now, apart from the clearer logo.', ''],
+  ['B · Line under the title bar', 'A 2 px olive line under the title bar in every tool, in place of the grey border. Always in the same place, so it reads as "this is a Reope tool", never as a state.', '.bar { border-bottom: 2px solid var(--reope-logo); }'],
+  ['C · Selected row edge', 'A 2 px olive edge on the left of selected rows, next to the ticked box. Olive sits where people look most, but it now marks a state, and it is about 10 from the success green.', 'tbody tr.selected td:first-child { box-shadow: inset 2px 0 0 var(--reope-logo); }'],
+];
+const col = document.getElementById('opts');
+for (const [name, text, css] of opts) {
+  const s = document.createElement('section');
+  s.innerHTML = `<h2>${name}</h2><p class="muted">${text}</p>`;
+  for (const t of ['light', 'dark']) {
+    const f = document.createElement('iframe');
+    f.title = `${name}, ${t} theme`;
+    f.src = `../comps/toolmaker-panel.html?density=compact&t=${t}`;
+    f.addEventListener('load', () => { const st = f.contentDocument.createElement('style'); st.textContent = css; f.contentDocument.head.append(st); });
+    s.append(f);
+  }
+  col.append(s);
+}
+const logos = document.getElementById('logos');
+for (const t of ['light', 'dark']) {
+  const g = document.createElement('div'); g.dataset.theme = t;
+  for (const h of [16, 20, 24, 32]) g.insertAdjacentHTML('beforeend',
+    `<figure style="margin:0"><div style="display:flex;gap:6px;align-items:flex-end"><img src="../comps/reope-logo.png" alt="" style="height:${h}px">` +
+    `<span class="logo" role="img" aria-label="Reope" style="height:${h}px"></span></div><small>${h} px</small></figure>`);
+  logos.append(g);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,165 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtempSync, readFileSync, existsSync, readdirSync, writeFileSync, cpSync, copyFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { join, basename } from 'node:path';
+import { tmpdir } from 'node:os';
+import { build } from '../build/build.mjs';
+import { resolveTokens } from '../build/resolve.mjs';
+import { toCSharpName, toCamel } from '../build/names.mjs';
+
+const root = new URL('..', import.meta.url).pathname.replace(/^\/(\w:)/, '$1');
+const out = mkdtempSync(join(tmpdir(), 'reope-design-'));
+build({ tokensDir: join(root, 'tokens'), outDir: out });
+const hasDotnet = spawnSync('dotnet', ['--version']).status === 0;
+const read = (f) => readFileSync(join(out, f), 'utf8');
+const semantic = resolveTokens(join(root, 'tokens')).tokens.filter((t) => t.layer !== 'primitive');
+
+test('writes the four outputs', () => {
+  for (const f of ['reope-tokens.css', 'tokens.ts', 'ReopeTokens.g.cs', 'artifact/tokens.json']) assert.ok(existsSync(join(out, f)), f);
+});
+
+test('css has light, dark and prefers-color-scheme blocks with every semantic token', () => {
+  const css = read('reope-tokens.css');
+  assert.match(css, /:root, \[data-theme="light"\] \{/);
+  assert.match(css, /\[data-theme="dark"\] \{/);
+  assert.match(css, /@media \(prefers-color-scheme: dark\) \{\s*:root:not\(\[data-theme\]\) \{/);
+  for (const t of semantic) assert.ok(css.includes(`--reope-${t.name}:`), t.name);
+  assert.ok(!css.includes('--reope-olive-light-1:'), 'primitives stay out of css');
+});
+
+test('every semantic colour is a WPF Color in both C# theme classes', () => {
+  const cs = read('ReopeTokens.g.cs');
+  const [light, dark] = [cs.indexOf('class Light'), cs.indexOf('class Dark')];
+  assert.ok(light > 0 && dark > light);
+  const argb = (hex) => { const h = hex.slice(1); const a = h.length === 8 ? h.slice(6) : 'ff'; return `Color.FromArgb(0x${a.toUpperCase()}, 0x${h.slice(0, 2).toUpperCase()}, 0x${h.slice(2, 4).toUpperCase()}, 0x${h.slice(4, 6).toUpperCase()})`; };
+  for (const t of semantic.filter((t) => t.type === 'color')) {
+    const n = toCSharpName(t.name);
+    assert.ok(cs.slice(light, dark).includes(`Color ${n} = ${argb(t.value.light)};`), `light ${n}`);
+    assert.ok(cs.slice(dark).includes(`Color ${n} = ${argb(t.value.dark)};`), `dark ${n}`);
+  }
+});
+
+test('no output references the network', () => {
+  for (const f of ['reope-tokens.css', 'tokens.ts', 'ReopeTokens.g.cs', 'artifact/tokens.json']) assert.ok(!/https?:\/\//.test(read(f)), f);
+});
+
+test('artifact tokens use the list shape with legal names and hex colours', () => {
+  const a = JSON.parse(read('artifact/tokens.json'));
+  assert.deepEqual(a.color.themes.map((t) => t.id), ['light', 'dark']);
+  const names = [...a.color.tokens, ...a.spacing.tokens, ...a.radius.tokens].map((t) => t.name);
+  for (const n of names) assert.match(n, /^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$/);
+  assert.equal(new Set(names).size, names.length);
+  for (const t of a.color.tokens) for (const v of Object.values(t.value)) assert.match(v, /^#[0-9a-f]{6}([0-9a-f]{2})?$/);
+  assert.ok(a.color.tokens.find((t) => t.name === 'brand-olive'), 'palette primitives included');
+  assert.ok(a.type.families.sans);
+});
+
+test('artifact tokens list the bundled web fonts, shadows and row heights', () => {
+  const a = JSON.parse(read('artifact/tokens.json'));
+  assert.deepEqual(a.type.fonts.map((f) => `${f.family} ${f.weight} ${f.file}`), [
+    'Atkinson Hyperlegible Next 400 fonts/AtkinsonHyperlegibleNext-Regular.woff2',
+    'Atkinson Hyperlegible Next 600 fonts/AtkinsonHyperlegibleNext-SemiBold.woff2',
+    'Atkinson Hyperlegible Mono 400 fonts/AtkinsonHyperlegibleMono-Regular.woff2',
+  ]);
+  const bundled = readdirSync(join(root, 'fonts'), { recursive: true }).map((p) => basename(p));
+  for (const f of a.type.fonts) assert.ok(bundled.includes(basename(f.file)), f.file);
+  assert.deepEqual(a.shadow.tokens.map((t) => t.name), ['shadow-card', 'shadow-popover']);
+  assert.ok(a.size.tokens.find((t) => t.name === 'row-height-compact'));
+});
+
+test('build fails on a contrast failure', () => {
+  const bad = join(root, 'test/fixtures/bad-contrast');
+  assert.throws(() => build({ tokensDir: bad, outDir: mkdtempSync(join(tmpdir(), 'rd-')) }), /text.*surface.*light/s);
+});
+
+test('design manual output lists brand colours without prefix', () => {
+  const m = JSON.parse(read('design-manual/color.json'));
+  const v = Object.fromEntries(m.color.tokens.map((t) => [t.name, t.value.light]));
+  assert.equal(v.olive, '#8b7d3b');
+  assert.equal(v.burgundy, '#7d2a3e');
+  assert.equal(v['ink-muted'], '#666666');
+  assert.ok(!m.color.tokens.some((t) => t.name.startsWith('brand-')));
+  for (const t of m.color.tokens) assert.ok(t.usage, t.name);
+});
+
+test('design manual output has a single light theme', () => {
+  const m = JSON.parse(read('design-manual/color.json'));
+  assert.deepEqual(m.color.themes, [{ id: 'light', name: 'Light' }]);
+});
+
+test('C# scales have WPF types: double for sizes, TimeSpan, int, font names without CSS generics', () => {
+  const cs = read('ReopeTokens.g.cs');
+  assert.match(cs, /public const double Space2 = 8;/);
+  assert.match(cs, /public const double TextSizeMd = 13;/);
+  assert.match(cs, /public static readonly TimeSpan DurationFast = TimeSpan\.FromMilliseconds\(150\);/);
+  assert.match(cs, /public const int ZIndexDialog = 30;/);
+  assert.match(cs, /public const string FontSans = "Atkinson Hyperlegible Next, Segoe UI";/);
+  assert.match(cs, /EasingStandard = \(0\.2, 0, 0, 1\);/);
+  assert.match(cs, /ShadowCard = \(0, 1, 3, Color\.FromArgb\(0x12, 0x00, 0x00, 0x00\)\);/);
+  assert.doesNotMatch(cs, /= "\d+(px|ms)"/, 'no CSS strings left');
+});
+
+test('density is a token mode: comfortable by default, compact on data-density', () => {
+  const css = read('reope-tokens.css');
+  const block = (sel) => css.slice(css.indexOf(sel), css.indexOf('}', css.indexOf(sel)));
+  const comfy = block(':root, [data-density="comfortable"] {');
+  const compact = block('[data-density="compact"] {');
+  const both = { 'control-height': ['28px', '24px'], 'row-height': ['30px', '26px'], 'bar-height': ['44px', '36px'], 'card-padding': ['12px', '10px'], 'card-padding-top': ['10px', '8px'], 'card-gap': ['12px', '8px'], 'pane-padding': ['12px', '8px'], 'card-radius': ['8px', '6px'], 'figure-size': ['24px', '20px'], 'figure-gap': ['24px', '16px'] };
+  for (const [n, [c, k]] of Object.entries(both)) {
+    assert.ok(comfy.includes(`--reope-${n}: ${c};`), `comfortable ${n}`);
+    assert.ok(compact.includes(`--reope-${n}: ${k};`), `compact ${n}`);
+  }
+  assert.ok(!css.includes('--reope-control-height-compact'), 'old suffixed names are gone');
+  const cs = read('ReopeTokens.g.cs');
+  assert.match(cs.slice(cs.indexOf('class Compact')), /public const double ControlHeight = 24;/);
+});
+
+test('the C# file compiles for WPF at C# 7.3 (net48 language level)', { skip: !hasDotnet && 'dotnet not found', timeout: 180000 }, () => {
+  const dir = mkdtempSync(join(tmpdir(), 'reope-cs-'));
+  writeFileSync(join(dir, 'Check.csproj'), '<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFramework>net10.0-windows</TargetFramework><UseWPF>true</UseWPF><LangVersion>7.3</LangVersion><ImplicitUsings>disable</ImplicitUsings><Nullable>disable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors><NoWarn>CS8981</NoWarn></PropertyGroup></Project>');
+  writeFileSync(join(dir, 'ReopeTokens.g.cs'), read('ReopeTokens.g.cs'));
+  const r = spawnSync('dotnet', ['build', dir, '-nologo', '-v', 'q'], { encoding: 'utf8' });
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+});
+
+test('semantic colours never hold a literal value, so a brand swap only touches primitives', () => {
+  const walk = (node, path, out) => {
+    if (node && typeof node === 'object' && '$value' in node) { if (node.$type === 'color') out.push([path.join('-'), node.$value]); return out; }
+    for (const [k, v] of Object.entries(node ?? {})) if (!k.startsWith('$')) walk(v, [...path, k], out);
+    return out;
+  };
+  const dir = join(root, 'tokens/semantic');
+  for (const f of readdirSync(dir)) for (const [n, v] of walk(JSON.parse(readFileSync(join(dir, f), 'utf8')), [], []))
+    for (const th of ['light', 'dark']) assert.match(v[th], /^\{[^}]+\}$/, `${n} ${th}`);
+});
+
+test('a second brand builds from its own brand file, passes contrast, and changes accent and ground', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'reope-brand-'));
+  cpSync(join(root, 'tokens'), dir, { recursive: true });
+  copyFileSync(join(root, 'test/fixtures/brand-b/brand.json'), join(dir, 'primitive/brand.json'));
+  const outB = mkdtempSync(join(tmpdir(), 'reope-brand-out-'));
+  build({ tokensDir: dir, outDir: outB });
+  const val = (css, n) => css.match(new RegExp(`--reope-${n}: ([^;]+);`))[1];
+  const a = read('reope-tokens.css'), b = readFileSync(join(outB, 'reope-tokens.css'), 'utf8');
+  for (const n of ['accent', 'accent-pressed', 'surface', 'text']) assert.notEqual(val(b, n), val(a, n), n);
+  assert.equal(val(b, 'danger'), val(a, 'danger'), 'status colours are shared');
+});
+
+test('scales include focus ring, z-index and easing', () => {
+  const css = read('reope-tokens.css');
+  for (const n of ['focus-ring-width', 'focus-ring-offset', 'z-index-menu', 'z-index-dialog', 'z-index-tooltip', 'easing-standard', 'easing-enter', 'easing-exit'])
+    assert.match(css, new RegExp(`--reope-${n}: `), n);
+});
+
+test('the page brand book lists every semantic token with its CSS, C# and TS names', () => {
+  const md = read('artifact/README.md');
+  assert.ok(!md.includes('<!-- token-names -->'), 'marker replaced');
+  assert.ok(md.includes('## Principles'), 'brand book text kept');
+  for (const t of semantic) {
+    const row = md.split('\n').find((l) => l.startsWith(`| \`--reope-${t.name}\` |`));
+    assert.ok(row, t.name);
+    assert.ok(row.includes(`\`${toCSharpName(t.name)}\``) && row.includes(`\`${toCamel(t.name)}\``), `${t.name} names`);
+  }
+  assert.ok(!md.includes('--reope-neutral-light-1`'), 'primitives stay out of the table');
+});

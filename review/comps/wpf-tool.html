@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parameter Link window (sample data)</title>
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../dist/reope-tokens.css">
+<link rel="stylesheet" href="reope-draft.css">
+<script src="comp.js"></script>
+</head>
+<body class="window">
+<header class="caption">Parameter Link<button aria-label="Help"><span data-i="circle-help"></span></button><button aria-label="Close"><span data-i="x"></span></button></header>
+<main><div class="split">
+  <div class="wide filters"><label class="field" style="flex:1 1 240px"><span>Setup</span><select accesskey="u"><option>Room numbers to doors</option></select></label><button accesskey="o">Open file</button><button accesskey="s">Save setup</button></div>
+  <section class="group">
+    <header><h2>Elements</h2></header>
+    <div class="stack">
+      <div class="pair"><label class="field"><span>Copy from</span><select accesskey="f"><option>Rooms</option></select></label><label class="field"><span>Copy to</span><select accesskey="p"><option>Doors</option></select></label></div>
+      <div class="pair"><label class="field"><span>Match by</span><select accesskey="m"><option>Nearest element</option></select></label><label class="field"><span>Within</span><span class="suffix"><input value="10" inputmode="numeric" class="num" aria-describedby="within-hint" accesskey="w">mm</span><span class="hint" id="within-hint">How far a door can be from a room and still match.</span></label></div>
+      <div><label class="check"><input type="checkbox" checked accesskey="k">Skip elements that already have a value</label><label class="check"><input type="checkbox" accesskey="i">Skip in-place families</label><label class="check"><input type="checkbox" accesskey="v" aria-describedby="clear-hint">Clear values with no match</label><span class="hint" id="clear-hint">Empties the value on doors with no room. Undo in Revit takes it back.</span></div>
+    </div>
+  </section>
+  <section class="group">
+    <header><h2>Parameters</h2><div class="end"><button class="subtle" accesskey="a"><span data-i="plus"></span>Add</button></div></header>
+    <div class="flush"><table>
+      <thead><tr><th>From</th><th>To</th><th style="width:72px">Prefix</th><th></th></tr></thead>
+      <tbody>
+        <tr><td>Number</td><td>Room number</td><td><input aria-label="Prefix for Number" value="R-"></td><td class="num"><button class="icon subtle" aria-label="Remove Number"><span data-i="x"></span></button></td></tr>
+        <tr><td>Name</td><td>Room name</td><td><input aria-label="Prefix for Name"></td><td class="num"><button class="icon subtle" aria-label="Remove Name"><span data-i="x"></span></button></td></tr>
+        <tr><td>Department</td><td>Department</td><td><input aria-label="Prefix for Department"></td><td class="num"><button class="icon subtle" aria-label="Remove Department"><span data-i="x"></span></button></td></tr>
+        <tr><td>Fire compartment</td><td>Fire compartment</td><td><input aria-label="Prefix for Fire compartment" value="FC "></td><td class="num"><button class="icon subtle" aria-label="Remove Fire compartment"><span data-i="x"></span></button></td></tr>
+      </tbody>
+    </table></div>
+  </section>
+  <section class="group wide"><header><h2>Tasks</h2></header><div class="empty"><h3>No tasks yet</h3><p>Add this setup as a task to run several setups in one go.</p><button accesskey="t"><span data-i="plus"></span>Add as task</button></div></section>
+</div></main>
+<footer><p class="message warning"><span data-i="triangle-alert"></span><span>6 of 182 doors have no room within 10 mm.</span></p><div class="end"><button class="primary" aria-keyshortcuts="Enter" accesskey="r">Run</button><button aria-keyshortcuts="Escape" accesskey="c">Close</button></div></footer>
+</body>
+</html>

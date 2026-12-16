@@ -1,0 +1,503 @@
+{
+  "neutral": {
+    "light": {
+      "1": {
+        "$type": "color",
+        "$value": "oklch(99% 0.002 80)",
+        "$description": "neutral light step 1: Near white."
+      },
+      "2": {
+        "$type": "color",
+        "$value": "oklch(96.6% 0.002 80)",
+        "$description": "neutral light step 2: App background."
+      },
+      "3": {
+        "$type": "color",
+        "$value": "oklch(95% 0.004 80)",
+        "$description": "neutral light step 3: Element background."
+      },
+      "4": {
+        "$type": "color",
+        "$value": "oklch(92.5% 0.004 80)",
+        "$description": "neutral light step 4: Hovered element background."
+      },
+      "5": {
+        "$type": "color",
+        "$value": "oklch(90% 0.004 80)",
+        "$description": "neutral light step 5: Active element background."
+      },
+      "6": {
+        "$type": "color",
+        "$value": "oklch(87% 0.008 80)",
+        "$description": "neutral light step 6: Subtle border."
+      },
+      "7": {
+        "$type": "color",
+        "$value": "oklch(82% 0.008 80)",
+        "$description": "neutral light step 7: Border."
+      },
+      "8": {
+        "$type": "color",
+        "$value": "oklch(72% 0.008 80)",
+        "$description": "neutral light step 8: Strong border, focus."
+      },
+      "9": {
+        "$type": "color",
+        "$value": "oklch(56% 0.008 80)",
+        "$description": "neutral light step 9: Solid fill."
+      },
+      "10": {
+        "$type": "color",
+        "$value": "oklch(50% 0.008 80)",
+        "$description": "neutral light step 10: Hovered solid fill."
+      },
+      "11": {
+        "$type": "color",
+        "$value": "oklch(42% 0.008 80)",
+        "$description": "neutral light step 11: Low-contrast text."
+      },
+      "12": {
+        "$type": "color",
+        "$value": "oklch(24% 0.008 80)",
+        "$description": "neutral light step 12: High-contrast text."
+      }
+    },
+    "dark": {
+      "1": {
+        "$type": "color",
+        "$value": "oklch(17% 0.002 80)",
+        "$description": "neutral dark step 1: App background."
+      },
+      "2": {
+        "$type": "color",
+        "$value": "oklch(20% 0.002 80)",
+        "$description": "neutral dark step 2: Subtle background."
+      },
+      "3": {
+        "$type": "color",
+        "$value": "oklch(23% 0.004 80)",
+        "$description": "neutral dark step 3: Element background."
+      },
+      "4": {
+        "$type": "color",
+        "$value": "oklch(26% 0.004 80)",
+        "$description": "neutral dark step 4: Hovered element background."
+      },
+      "5": {
+        "$type": "color",
+        "$value": "oklch(29% 0.004 80)",
+        "$description": "neutral dark step 5: Active element background."
+      },
+      "6": {
+        "$type": "color",
+        "$value": "oklch(33% 0.008 80)",
+        "$description": "neutral dark step 6: Subtle border."
+      },
+      "7": {
+        "$type": "color",
+        "$value": "oklch(39% 0.008 80)",
+        "$description": "neutral dark step 7: Border."
+      },
+      "8": {
+        "$type": "color",
+        "$value": "oklch(48% 0.008 80)",
+        "$description": "neutral dark step 8: Strong border, focus."
+      },
+      "9": {
+        "$type": "color",
+        "$value": "oklch(62% 0.008 80)",
+        "$description": "neutral dark step 9: Solid fill."
+      },
+      "10": {
+        "$type": "color",
+        "$value": "oklch(68% 0.008 80)",
+        "$description": "neutral dark step 10: Hovered solid fill."
+      },
+      "11": {
+        "$type": "color",
+        "$value": "oklch(82% 0.008 80)",
+        "$description": "neutral dark step 11: Low-contrast text."
+      },
+      "12": {
+        "$type": "color",
+        "$value": "oklch(95% 0.008 80)",
+        "$description": "neutral dark step 12: High-contrast text."
+      }
+    }
+  },
+  "olive": {
+    "light": {
+      "1": {
+        "$type": "color",
+        "$value": "oklch(99% 0.019 98)",
+        "$description": "olive light step 1: App background."
+      },
+      "2": {
+        "$type": "color",
+        "$value": "oklch(97.5% 0.021 98)",
+        "$description": "olive light step 2: Subtle background."
+      },
+      "3": {
+        "$type": "color",
+        "$value": "oklch(95% 0.043 98)",
+        "$description": "olive light step 3: Element background."
+      },
+      "4": {
+        "$type": "color",
+        "$value": "oklch(92.5% 0.043 98)",
+        "$description": "olive light step 4: Hovered element background."
+      },
+      "5": {
+        "$type": "color",
+        "$value": "oklch(90% 0.043 98)",
+        "$description": "olive light step 5: Active element background."
+      },
+      "6": {
+        "$type": "color",
+        "$value": "oklch(87% 0.085 98)",
+        "$description": "olive light step 6: Subtle border."
+      },
+      "7": {
+        "$type": "color",
+        "$value": "oklch(82% 0.085 98)",
+        "$description": "olive light step 7: Border."
+      },
+      "8": {
+        "$type": "color",
+        "$value": "oklch(72% 0.085 98)",
+        "$description": "olive light step 8: Strong border, focus."
+      },
+      "9": {
+        "$type": "color",
+        "$value": "#8b7d3b",
+        "$description": "olive light step 9: Solid fill."
+      },
+      "10": {
+        "$type": "color",
+        "$value": "oklch(45% 0.085 98)",
+        "$description": "olive light step 10: Hovered solid fill."
+      },
+      "11": {
+        "$type": "color",
+        "$value": "oklch(42% 0.085 98)",
+        "$description": "olive light step 11: Low-contrast text."
+      },
+      "12": {
+        "$type": "color",
+        "$value": "oklch(24% 0.049 98)",
+        "$description": "olive light step 12: High-contrast text."
+      }
+    },
+    "dark": {
+      "1": {
+        "$type": "color",
+        "$value": "oklch(17% 0.021 98)",
+        "$description": "olive dark step 1: App background."
+      },
+      "2": {
+        "$type": "color",
+        "$value": "oklch(20% 0.021 98)",
+        "$description": "olive dark step 2: Subtle background."
+      },
+      "3": {
+        "$type": "color",
+        "$value": "oklch(23% 0.043 98)",
+        "$description": "olive dark step 3: Element background."
+      },
+      "4": {
+        "$type": "color",
+        "$value": "oklch(26% 0.043 98)",
+        "$description": "olive dark step 4: Hovered element background."
+      },
+      "5": {
+        "$type": "color",
+        "$value": "oklch(29% 0.043 98)",
+        "$description": "olive dark step 5: Active element background."
+      },
+      "6": {
+        "$type": "color",
+        "$value": "oklch(33% 0.068 98)",
+        "$description": "olive dark step 6: Subtle border."
+      },
+      "7": {
+        "$type": "color",
+        "$value": "oklch(39% 0.080 98)",
+        "$description": "olive dark step 7: Border."
+      },
+      "8": {
+        "$type": "color",
+        "$value": "oklch(48% 0.085 98)",
+        "$description": "olive dark step 8: Strong border, focus."
+      },
+      "9": {
+        "$type": "color",
+        "$value": "oklch(70% 0.085 98)",
+        "$description": "olive dark step 9: Solid fill."
+      },
+      "10": {
+        "$type": "color",
+        "$value": "oklch(76% 0.085 98)",
+        "$description": "olive dark step 10: Hovered solid fill."
+      },
+      "11": {
+        "$type": "color",
+        "$value": "oklch(82% 0.085 98)",
+        "$description": "olive dark step 11: Low-contrast text."
+      },
+      "12": {
+        "$type": "color",
+        "$value": "oklch(95% 0.085 98)",
+        "$description": "olive dark step 12: High-contrast text."
+      }
+    }
+  },
+  "gold": {
+    "light": {
+      "1": {
+        "$type": "color",
+        "$value": "oklch(99% 0.006 68)",
+        "$description": "gold light step 1: App background."
+      },
+      "2": {
+        "$type": "color",
+        "$value": "oklch(97.5% 0.017 68)",
+        "$description": "gold light step 2: Subtle background."
+      },
+      "3": {
+        "$type": "color",
+        "$value": "oklch(95% 0.035 68)",
+        "$description": "gold light step 3: Element background."
+      },
+      "4": {
+        "$type": "color",
+        "$value": "oklch(92.5% 0.053 68)",
+        "$description": "gold light step 4: Hovered element background."
+      },
+      "5": {
+        "$type": "color",
+        "$value": "oklch(90% 0.065 68)",
+        "$description": "gold light step 5: Active element background."
+      },
+      "6": {
+        "$type": "color",
+        "$value": "oklch(87% 0.096 68)",
+        "$description": "gold light step 6: Subtle border."
+      },
+      "7": {
+        "$type": "color",
+        "$value": "oklch(82% 0.130 68)",
+        "$description": "gold light step 7: Border."
+      },
+      "8": {
+        "$type": "color",
+        "$value": "oklch(72% 0.130 68)",
+        "$description": "gold light step 8: Strong border, focus."
+      },
+      "9": {
+        "$type": "color",
+        "$value": "#cf8a29",
+        "$description": "gold light step 9: Solid fill."
+      },
+      "10": {
+        "$type": "color",
+        "$value": "oklch(62% 0.130 68)",
+        "$description": "gold light step 10: Hovered solid fill."
+      },
+      "11": {
+        "$type": "color",
+        "$value": "oklch(42% 0.092 68)",
+        "$description": "gold light step 11: Low-contrast text."
+      },
+      "12": {
+        "$type": "color",
+        "$value": "oklch(24% 0.052 68)",
+        "$description": "gold light step 12: High-contrast text."
+      }
+    },
+    "dark": {
+      "1": {
+        "$type": "color",
+        "$value": "oklch(17% 0.033 68)",
+        "$description": "gold dark step 1: App background."
+      },
+      "2": {
+        "$type": "color",
+        "$value": "oklch(20% 0.033 68)",
+        "$description": "gold dark step 2: Subtle background."
+      },
+      "3": {
+        "$type": "color",
+        "$value": "oklch(23% 0.050 68)",
+        "$description": "gold dark step 3: Element background."
+      },
+      "4": {
+        "$type": "color",
+        "$value": "oklch(26% 0.057 68)",
+        "$description": "gold dark step 4: Hovered element background."
+      },
+      "5": {
+        "$type": "color",
+        "$value": "oklch(29% 0.063 68)",
+        "$description": "gold dark step 5: Active element background."
+      },
+      "6": {
+        "$type": "color",
+        "$value": "oklch(33% 0.072 68)",
+        "$description": "gold dark step 6: Subtle border."
+      },
+      "7": {
+        "$type": "color",
+        "$value": "oklch(39% 0.085 68)",
+        "$description": "gold dark step 7: Border."
+      },
+      "8": {
+        "$type": "color",
+        "$value": "oklch(48% 0.105 68)",
+        "$description": "gold dark step 8: Strong border, focus."
+      },
+      "9": {
+        "$type": "color",
+        "$value": "oklch(72% 0.130 68)",
+        "$description": "gold dark step 9: Solid fill."
+      },
+      "10": {
+        "$type": "color",
+        "$value": "oklch(78% 0.130 68)",
+        "$description": "gold dark step 10: Hovered solid fill."
+      },
+      "11": {
+        "$type": "color",
+        "$value": "oklch(82% 0.130 68)",
+        "$description": "gold dark step 11: Low-contrast text."
+      },
+      "12": {
+        "$type": "color",
+        "$value": "oklch(95% 0.035 68)",
+        "$description": "gold dark step 12: High-contrast text."
+      }
+    }
+  },
+  "brand": {
+    "olive": {
+      "$type": "color",
+      "$value": "#8b7d3b",
+      "$description": "Brand olive. Primary logo colour and the deck signature fill. Never small text: 4.1:1 on white, so text in olive or on olive must be 24px or larger."
+    },
+    "olive-dark": {
+      "$type": "color",
+      "$value": "#5a512a",
+      "$description": "Brand olive-dark. Secondary logo colour. Small accents and text on white or beige at any size (7.9:1)."
+    },
+    "yellow": {
+      "$type": "color",
+      "$value": "#fab120",
+      "$description": "Brand yellow. Signature on dark slides; highlights. Text on it: ink only (8.4:1)."
+    },
+    "gold": {
+      "$type": "color",
+      "$value": "#cf8a29",
+      "$description": "Brand gold, reope.com primary. Warm accent fill. Text on it: ink only (5.4:1)."
+    },
+    "burgundy": {
+      "$type": "color",
+      "$value": "#7d2a3e",
+      "$description": "Brand burgundy (added 2025). Alternate panel colour. Text on it: white (9.2:1) or yellow (5.0:1)."
+    },
+    "beige": {
+      "$type": "color",
+      "$value": "#f5eee0",
+      "$description": "Brand beige. Warm alternative to white for one-pagers, web and print."
+    },
+    "white": {
+      "$type": "color",
+      "$value": "#ffffff",
+      "$description": "White. Deck ground on light slides."
+    },
+    "ink": {
+      "$type": "color",
+      "$value": "#242426",
+      "$description": "Brand ink. Titles and body text on white or beige (13.4:1+); ground of dark slides."
+    },
+    "ink-muted": {
+      "$type": "color",
+      "$value": "#666666",
+      "$description": "Labels, sources and contact details on white or beige (5.0:1+). Never on palette fills."
+    },
+    "link": {
+      "$type": "color",
+      "$value": "#8f5b12",
+      "$description": "Links and gold-coloured text on white (5.7:1) or beige (5.0:1)."
+    },
+    "hairline": {
+      "$type": "color",
+      "$value": "#d9d1c2",
+      "$description": "Image placeholders, table rules and chart gridlines on white or beige. Never carries meaning alone."
+    },
+    "muted-dark": {
+      "$type": "color",
+      "$value": "#a8a39a",
+      "$description": "Labels, sources and contact details on dark (ink) grounds (6.2:1)."
+    },
+    "hairline-dark": {
+      "$type": "color",
+      "$value": "#4a4740",
+      "$description": "Image placeholders and rules on dark grounds. Never carries meaning alone."
+    }
+  },
+  "role": {
+    "light": {
+      "accent": {
+        "$type": "color",
+        "$value": "{neutral.light.12}",
+        "$description": "Main button fill, light theme. Reope: ink."
+      },
+      "accent-hover": {
+        "$type": "color",
+        "$value": "{neutral.light.11}",
+        "$description": "Hovered main button, light theme."
+      },
+      "accent-pressed": {
+        "$type": "color",
+        "$value": "{neutral.light.10}",
+        "$description": "Pressed main button, light theme."
+      },
+      "on-accent": {
+        "$type": "color",
+        "$value": "{brand.white}",
+        "$description": "Text on the main button, light theme."
+      },
+      "logo": {
+        "$type": "color",
+        "$value": "{brand.olive}",
+        "$description": "Logo colour, light theme."
+      }
+    },
+    "dark": {
+      "accent": {
+        "$type": "color",
+        "$value": "{neutral.dark.12}",
+        "$description": "Main button fill, dark theme. Reope: near-white."
+      },
+      "accent-hover": {
+        "$type": "color",
+        "$value": "{neutral.dark.11}",
+        "$description": "Hovered main button, dark theme."
+      },
+      "accent-pressed": {
+        "$type": "color",
+        "$value": "{neutral.dark.10}",
+        "$description": "Pressed main button, dark theme."
+      },
+      "on-accent": {
+        "$type": "color",
+        "$value": "{neutral.dark.1}",
+        "$description": "Text on the main button, dark theme."
+      },
+      "logo": {
+        "$type": "color",
+        "$value": "{olive.dark.9}",
+        "$description": "Logo colour, dark theme."
+      }
+    }
+  }
+}

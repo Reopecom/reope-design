@@ -1,0 +1,2 @@
+{ "olive": { "500": { "$type": "color", "$value": "#8b7d3b", "$description": "Brand olive." },
+             "300": { "$type": "color", "$value": "oklch(75% 0.08 95)", "$description": "Light olive." } } }

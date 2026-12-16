@@ -1,0 +1,2 @@
+{ "surface": { "$type": "color", "$value": { "light": "#ffffff", "dark": "#000000" }, "$description": "Page." },
+  "text": { "$type": "color", "$value": { "light": "#cccccc", "dark": "#ffffff" }, "$description": "Text." } }

@@ -1,0 +1,196 @@
+{
+  "neutral": {
+    "light": {
+      "1": {
+        "$type": "color",
+        "$value": "#f9fcff",
+        "$description": "Brand B cool grey, light step 1."
+      },
+      "2": {
+        "$type": "color",
+        "$value": "#f1f4f8",
+        "$description": "Brand B cool grey, light step 2."
+      },
+      "3": {
+        "$type": "color",
+        "$value": "#ebeff2",
+        "$description": "Brand B cool grey, light step 3."
+      },
+      "4": {
+        "$type": "color",
+        "$value": "#e3e7ea",
+        "$description": "Brand B cool grey, light step 4."
+      },
+      "5": {
+        "$type": "color",
+        "$value": "#dbdee2",
+        "$description": "Brand B cool grey, light step 5."
+      },
+      "6": {
+        "$type": "color",
+        "$value": "#d0d5d9",
+        "$description": "Brand B cool grey, light step 6."
+      },
+      "7": {
+        "$type": "color",
+        "$value": "#c0c5c9",
+        "$description": "Brand B cool grey, light step 7."
+      },
+      "8": {
+        "$type": "color",
+        "$value": "#a1a5a9",
+        "$description": "Brand B cool grey, light step 8."
+      },
+      "9": {
+        "$type": "color",
+        "$value": "#717579",
+        "$description": "Brand B cool grey, light step 9."
+      },
+      "10": {
+        "$type": "color",
+        "$value": "#606468",
+        "$description": "Brand B cool grey, light step 10."
+      },
+      "11": {
+        "$type": "color",
+        "$value": "#4a4d51",
+        "$description": "Brand B cool grey, light step 11."
+      },
+      "12": {
+        "$type": "color",
+        "$value": "#1c2023",
+        "$description": "Brand B cool grey, light step 12."
+      }
+    },
+    "dark": {
+      "1": {
+        "$type": "color",
+        "$value": "#0d1012",
+        "$description": "Brand B cool grey, dark step 1."
+      },
+      "2": {
+        "$type": "color",
+        "$value": "#141619",
+        "$description": "Brand B cool grey, dark step 2."
+      },
+      "3": {
+        "$type": "color",
+        "$value": "#1b1d20",
+        "$description": "Brand B cool grey, dark step 3."
+      },
+      "4": {
+        "$type": "color",
+        "$value": "#222427",
+        "$description": "Brand B cool grey, dark step 4."
+      },
+      "5": {
+        "$type": "color",
+        "$value": "#292c2e",
+        "$description": "Brand B cool grey, dark step 5."
+      },
+      "6": {
+        "$type": "color",
+        "$value": "#323639",
+        "$description": "Brand B cool grey, dark step 6."
+      },
+      "7": {
+        "$type": "color",
+        "$value": "#424549",
+        "$description": "Brand B cool grey, dark step 7."
+      },
+      "8": {
+        "$type": "color",
+        "$value": "#5a5e62",
+        "$description": "Brand B cool grey, dark step 8."
+      },
+      "9": {
+        "$type": "color",
+        "$value": "#83878b",
+        "$description": "Brand B cool grey, dark step 9."
+      },
+      "10": {
+        "$type": "color",
+        "$value": "#95999d",
+        "$description": "Brand B cool grey, dark step 10."
+      },
+      "11": {
+        "$type": "color",
+        "$value": "#c0c5c9",
+        "$description": "Brand B cool grey, dark step 11."
+      },
+      "12": {
+        "$type": "color",
+        "$value": "#ebeff4",
+        "$description": "Brand B cool grey, dark step 12."
+      }
+    }
+  },
+  "brand": {
+    "white": {
+      "$type": "color",
+      "$value": "#ffffff",
+      "$description": "White."
+    },
+    "violet": {
+      "$type": "color",
+      "$value": "#553494",
+      "$description": "Brand B logo colour."
+    }
+  },
+  "role": {
+    "light": {
+      "accent": {
+        "$type": "color",
+        "$value": "{brand.violet}",
+        "$description": "Main button fill, light theme."
+      },
+      "accent-hover": {
+        "$type": "color",
+        "$value": "#45257d",
+        "$description": "Hovered main button, light theme."
+      },
+      "accent-pressed": {
+        "$type": "color",
+        "$value": "#371d65",
+        "$description": "Pressed main button, light theme."
+      },
+      "on-accent": {
+        "$type": "color",
+        "$value": "{brand.white}",
+        "$description": "Text on the main button, light theme."
+      },
+      "logo": {
+        "$type": "color",
+        "$value": "{brand.violet}",
+        "$description": "Logo colour, light theme."
+      }
+    },
+    "dark": {
+      "accent": {
+        "$type": "color",
+        "$value": "#c2b1f8",
+        "$description": "Main button fill, dark theme."
+      },
+      "accent-hover": {
+        "$type": "color",
+        "$value": "#d1c4fd",
+        "$description": "Hovered main button, dark theme."
+      },
+      "accent-pressed": {
+        "$type": "color",
+        "$value": "#e0d7ff",
+        "$description": "Pressed main button, dark theme."
+      },
+      "on-accent": {
+        "$type": "color",
+        "$value": "{neutral.dark.1}",
+        "$description": "Text on the main button, dark theme."
+      },
+      "logo": {
+        "$type": "color",
+        "$value": "#c2b1f8",
+        "$description": "Logo colour, dark theme."
+      }
+    }
+  }
+}

@@ -1,0 +1,1 @@
+{ "a": { "$type": "color", "$value": "{b}", "$description": "A." }, "b": { "$type": "color", "$value": "{a}", "$description": "B." } }

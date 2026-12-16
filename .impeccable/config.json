@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "review/brand-options/index.html"
+        ],
+        "createdAt": "2026-12-15T09:49:58.707Z",
+        "reason": "Claude: internal review page with dense 13/16 px tool type, same as review/link-options; the comps inside are what is judged"
+      }
+    ]
+  }
+}

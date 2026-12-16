@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ToolMaker pane (sample data)</title>
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../dist/reope-tokens.css">
+<link rel="stylesheet" href="reope-draft.css">
+<script src="comp.js"></script>
+</head>
+<body class="window">
+<header class="bar">
+  <span class="logo" role="img" aria-label="Reope"></span><h1>ToolMaker</h1>
+  <div class="end">
+    <button class="icon subtle" aria-label="New tool"><span data-i="plus"></span></button>
+    <button class="icon subtle" aria-label="History"><span data-i="history"></span></button>
+    <button class="icon subtle" aria-label="My tools"><span data-i="layout-grid"></span></button>
+    <button class="icon subtle" aria-label="Settings"><span data-i="settings"></span></button>
+    <button class="icon subtle" aria-label="Help"><span data-i="circle-help"></span></button>
+  </div>
+</header>
+<main class="stack">
+  <p class="said">Check that doors in fire rated walls have a fire rating, and let me fix the ones that don’t.</p>
+  <details class="steps"><summary>Built in 4 steps</summary><ul><li>Looked at 22 similar tools</li><li>Checked the Revit API</li><li>Fixed a compile error</li><li>Checked your model (read only)</li></ul></details>
+  <p>The tool compares each door with the wall it sits in. It changes nothing until you set ratings, and Undo in Revit takes them back.</p>
+  <section class="group">
+    <header><h2>Door fire ratings</h2></header>
+    <div class="stack">
+      <dl class="figures"><div><dt>Doors checked</dt><dd>214</dd></div><div><dt>No rating</dt><dd>12</dd></div><div><dt>Too low</dt><dd>3</dd></div></dl>
+      <p class="message warning"><span data-i="triangle-alert"></span><span>15 doors need a rating. <a href="#">Show all in model</a></span></p>
+      <div class="actions"><button class="primary" aria-keyshortcuts="Control+Enter">Set all 15 ratings from the walls</button><button>Run again</button><button>Save to ribbon</button></div>
+      <div class="selbar" role="toolbar" aria-label="Selected doors"><span>1 selected</span><span class="actions"><select aria-label="Fire rating for selected doors"><option>EI 60</option><option>EI 30</option><option>EI 90</option></select><button>Set for 1 door</button><button class="icon subtle" aria-label="Show 1 door in model"><span data-i="locate"></span></button></span></div>
+      <table>
+        <thead><tr><th class="pick"><input type="checkbox" aria-label="Select all doors shown"></th><th>Mark</th><th>Level</th><th class="num">Wall</th><th class="num">Door</th><th></th></tr></thead>
+        <tbody>
+          <tr class="issue"><th colspan="6" scope="rowgroup"><span data-i="triangle-alert"></span>Too low for the wall: 1 of 3 shown <a href="#">Show all 3</a></th></tr>
+          <tr class="selected"><td class="pick"><input type="checkbox" aria-label="Select D-117" checked></td><td>D-117</td><td class="clip">Level 01</td><td class="num">EI&nbsp;60</td><td class="num">EI&nbsp;30</td><td><button class="icon subtle" aria-label="Show D-117 in model"><span data-i="locate"></span></button></td></tr>
+        </tbody>
+        <tbody>
+          <tr class="issue"><th colspan="6" scope="rowgroup"><span data-i="triangle-alert"></span>No rating: 3 of 12 shown <a href="#">Show all 12</a></th></tr>
+          <tr><td class="pick"><input type="checkbox" aria-label="Select D-104"></td><td>D-104</td><td class="clip">Level 01</td><td class="num">EI&nbsp;60</td><td class="num">None</td><td><button class="icon subtle" aria-label="Show D-104 in model"><span data-i="locate"></span></button></td></tr>
+          <tr><td class="pick"><input type="checkbox" aria-label="Select D-203"></td><td>D-203</td><td class="clip" title="Level 02, plant room mezzanine">Level 02, plant room mezzanine</td><td class="num">EI&nbsp;90</td><td class="num">None</td><td><button class="icon subtle" aria-label="Show D-203 in model"><span data-i="locate"></span></button></td></tr>
+          <tr><td class="pick"><input type="checkbox" aria-label="Select D-221"></td><td>D-221</td><td class="clip">Level 02</td><td class="num">EI&nbsp;60</td><td class="num">None</td><td><button class="icon subtle" aria-label="Show D-221 in model"><span data-i="locate"></span></button></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section class="next">
+    <h3>Next steps</h3>
+    <ul><li><button class="subtle">Export the list to Excel</button></li></ul>
+  </section>
+</main>
+<footer><div class="composer"><textarea rows="2" aria-label="Message" placeholder="Change this tool or describe a new one. Enter sends, Shift+Enter adds a line."></textarea><button class="icon" aria-label="Send" aria-keyshortcuts="Enter"><span data-i="send-horizontal"></span></button></div></footer>
+</body>
+</html>

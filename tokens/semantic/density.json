@@ -1,0 +1,82 @@
+{
+  "control-height": {
+    "$type": "dimension",
+    "$value": {
+      "comfortable": "28px",
+      "compact": "24px"
+    },
+    "$description": "Height of buttons, fields and selects."
+  },
+  "row-height": {
+    "$type": "dimension",
+    "$value": {
+      "comfortable": "30px",
+      "compact": "26px"
+    },
+    "$description": "Height of a table or list row."
+  },
+  "bar-height": {
+    "$type": "dimension",
+    "$value": {
+      "comfortable": "44px",
+      "compact": "36px"
+    },
+    "$description": "Height of a title bar or top bar."
+  },
+  "pane-padding": {
+    "$type": "dimension",
+    "$value": {
+      "comfortable": "{space.3}",
+      "compact": "{space.2}"
+    },
+    "$description": "Padding inside a window or pane, and around its footer."
+  },
+  "card-gap": {
+    "$type": "dimension",
+    "$value": {
+      "comfortable": "{space.3}",
+      "compact": "{space.2}"
+    },
+    "$description": "Gap between cards."
+  },
+  "card-padding": {
+    "$type": "dimension",
+    "$value": {
+      "comfortable": "{space.3}",
+      "compact": "{space.2-5}"
+    },
+    "$description": "Padding inside a card at the sides and bottom."
+  },
+  "card-padding-top": {
+    "$type": "dimension",
+    "$value": {
+      "comfortable": "{space.2-5}",
+      "compact": "{space.2}"
+    },
+    "$description": "Padding above a card title."
+  },
+  "card-radius": {
+    "$type": "dimension",
+    "$value": {
+      "comfortable": "{radius.lg}",
+      "compact": "{radius.md}"
+    },
+    "$description": "Card corners."
+  },
+  "figure-size": {
+    "$type": "dimension",
+    "$value": {
+      "comfortable": "{text-size.3xl}",
+      "compact": "{text-size.2xl}"
+    },
+    "$description": "Text size of a key figure."
+  },
+  "figure-gap": {
+    "$type": "dimension",
+    "$value": {
+      "comfortable": "{space.6}",
+      "compact": "{space.4}"
+    },
+    "$description": "Gap between key figures in a row."
+  }
+}

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>States: running, failed, delete confirm (sample data)</title>
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../dist/reope-tokens.css">
+<link rel="stylesheet" href="reope-draft.css">
+<script src="comp.js"></script>
+<style>
+  /* Review only: four small tool windows side by side; the transform keeps each scrim inside its window. */
+  body { display: flex; flex-wrap: wrap; gap: 16px; padding: 16px; }
+  .window { width: 400px; height: 400px; border: 1px solid var(--reope-border-strong); transform: translateZ(0); }
+</style>
+</head>
+<body>
+
+<article class="window" id="running" aria-label="Running">
+  <header class="caption">Parameter Link</header>
+  <main><section class="group"><header><h2>Elements</h2></header><div class="stack">
+    <div class="pair"><div class="field"><span>Copy from</span><span class="readonly">Rooms</span></div><div class="field"><span>Copy to</span><span class="readonly">Doors</span></div></div>
+    <div class="field"><span>Within</span><span class="readonly">10 mm</span></div>
+  </div></section></main>
+  <footer><div class="progress"><span id="run-label">Linking 84 of 182 doors</span><progress value="84" max="182" aria-labelledby="run-label"></progress></div>
+    <div class="end"><button>Stop and undo</button></div></footer>
+</article>
+
+<article class="window" id="failed" aria-label="Failed">
+  <header class="caption">Parameter Link</header>
+  <main><section class="group"><header><h2>Elements</h2></header><div class="stack">
+    <div class="pair"><label class="field"><span>Copy from</span><select><option>Rooms</option></select></label><label class="field"><span>Copy to</span><select><option>Doors</option></select></label></div>
+    <label class="field"><span>Within</span><span class="suffix"><input value="0" class="num" aria-invalid="true" aria-describedby="within-error">mm</span>
+      <span class="error"><span data-i="circle-alert"></span><span id="within-error">Enter a distance from 1 to 1000 mm.</span></span></label>
+  </div></section></main>
+  <footer><p class="message danger" role="alert"><span data-i="circle-alert"></span><span>Not run, and nothing changed. Fix Within, then run again.</span></p>
+    <div class="end"><button class="primary">Run</button><button>Close</button></div></footer>
+</article>
+
+<article class="window" id="confirm" aria-label="Delete confirm">
+  <header class="caption">Parameter Link</header>
+  <main><div class="filters"><label class="field" style="flex:1 1 200px"><span>Setup</span><select><option>Room numbers to doors</option></select></label><button>Delete setup</button></div></main>
+  <footer><div class="end"><button class="primary">Run</button><button>Close</button></div></footer>
+  <div class="scrim"><div class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="del-title" aria-describedby="del-text">
+    <h2 id="del-title">Delete the setup “Room numbers to doors”?</h2>
+    <p id="del-text">It is removed from this computer, and the 2 tasks that use it stop running. You can't undo this.</p>
+    <div class="actions"><button class="danger">Delete setup</button><button autofocus aria-keyshortcuts="Escape">Cancel</button></div>
+  </div></div>
+</article>
+
+<article class="window" id="done" aria-label="Done">
+  <header class="caption">Parameter Link</header>
+  <main><section class="group"><header><h2>Elements</h2></header><div class="stack">
+    <div class="pair"><label class="field"><span>Copy from</span><select><option>Rooms</option></select></label><label class="field"><span>Copy to</span><select><option>Doors</option></select></label></div>
+    <label class="field"><span>Within</span><span class="suffix"><input value="10" class="num">mm</span></label>
+  </div></section></main>
+  <footer><p class="message success" role="status"><span data-i="circle-check"></span><span>Linked 176 of 182 doors. 6 have no room within 10 mm and were left as they were. Undo in Revit takes back the whole run.</span></p>
+    <div class="end"><button class="primary">Show 6 in model</button><button>Close</button></div></footer>
+</article>
+
+</body>
+</html>

@@ -1,0 +1,482 @@
+{
+  "surface": {
+    "$type": "color",
+    "$value": {
+      "light": "{neutral.light.2}",
+      "dark": "{neutral.dark.1}"
+    },
+    "$description": "Window and page background. Also hovered rows and wells inside a card."
+  },
+  "surface-raised": {
+    "$type": "color",
+    "$value": {
+      "light": "{brand.white}",
+      "dark": "{neutral.dark.3}"
+    },
+    "$description": "Cards, title bars, button rows, inputs, popovers."
+  },
+  "text": {
+    "$type": "color",
+    "$value": {
+      "light": "{neutral.light.12}",
+      "dark": "{neutral.dark.12}"
+    },
+    "$description": "Body text and headings."
+  },
+  "text-muted": {
+    "$type": "color",
+    "$value": {
+      "light": "{neutral.light.11}",
+      "dark": "{neutral.dark.11}"
+    },
+    "$description": "Secondary text, labels, hints."
+  },
+  "text-disabled": {
+    "$type": "color",
+    "$value": {
+      "light": "{neutral.light.8}",
+      "dark": "{neutral.dark.8}"
+    },
+    "$description": "Disabled control text. Exempt from contrast minimums."
+  },
+  "border": {
+    "$type": "color",
+    "$value": {
+      "light": "{neutral.light.6}",
+      "dark": "{neutral.dark.6}"
+    },
+    "$description": "Dividers and decorative borders. Carries no meaning alone."
+  },
+  "border-strong": {
+    "$type": "color",
+    "$value": {
+      "light": "{neutral.light.9}",
+      "dark": "{neutral.dark.9}"
+    },
+    "$description": "Input and control borders (3:1)."
+  },
+  "control-hover": {
+    "$type": "color",
+    "$value": {
+      "light": "{neutral.light.3}",
+      "dark": "{neutral.dark.4}"
+    },
+    "$description": "Hovered button, menu item or row action background."
+  },
+  "control-pressed": {
+    "$type": "color",
+    "$value": {
+      "light": "{neutral.light.5}",
+      "dark": "{neutral.dark.5}"
+    },
+    "$description": "Pressed button or menu item background."
+  },
+  "input-bg": {
+    "$type": "color",
+    "$value": {
+      "light": "{brand.white}",
+      "dark": "{neutral.dark.2}"
+    },
+    "$description": "Text field, select and editable cell background."
+  },
+  "input-border-hover": {
+    "$type": "color",
+    "$value": {
+      "light": "{neutral.light.10}",
+      "dark": "{neutral.dark.10}"
+    },
+    "$description": "Hovered input border."
+  },
+  "border-invalid": {
+    "$type": "color",
+    "$value": {
+      "light": "{red.light.9}",
+      "dark": "{red.dark.9}"
+    },
+    "$description": "Border of a field with an error, together with an error message (3:1)."
+  },
+  "disabled-bg": {
+    "$type": "color",
+    "$value": {
+      "light": "{neutral.light.3}",
+      "dark": "{neutral.dark.4}"
+    },
+    "$description": "Disabled control background."
+  },
+  "disabled-border": {
+    "$type": "color",
+    "$value": {
+      "light": "{neutral.light.6}",
+      "dark": "{neutral.dark.6}"
+    },
+    "$description": "Disabled control border. Exempt from contrast minimums."
+  },
+  "accent": {
+    "$type": "color",
+    "$value": {
+      "light": "{role.light.accent}",
+      "dark": "{role.dark.accent}"
+    },
+    "$description": "Main button fill. One main button per view."
+  },
+  "accent-hover": {
+    "$type": "color",
+    "$value": {
+      "light": "{role.light.accent-hover}",
+      "dark": "{role.dark.accent-hover}"
+    },
+    "$description": "Hovered main button."
+  },
+  "accent-pressed": {
+    "$type": "color",
+    "$value": {
+      "light": "{role.light.accent-pressed}",
+      "dark": "{role.dark.accent-pressed}"
+    },
+    "$description": "Pressed main button."
+  },
+  "accent-text": {
+    "$type": "color",
+    "$value": {
+      "light": "{neutral.light.12}",
+      "dark": "{neutral.dark.12}"
+    },
+    "$description": "Links. Same colour as text, always underlined, so a link never looks like a status message."
+  },
+  "on-accent": {
+    "$type": "color",
+    "$value": {
+      "light": "{role.light.on-accent}",
+      "dark": "{role.dark.on-accent}"
+    },
+    "$description": "Text and icons on the main button."
+  },
+  "focus-ring": {
+    "$type": "color",
+    "$value": {
+      "light": "{neutral.light.12}",
+      "dark": "{neutral.dark.12}"
+    },
+    "$description": "Keyboard focus outline: 2 px with a 2 px gap (3:1 on surfaces)."
+  },
+  "surface-inverse": {
+    "$type": "color",
+    "$value": {
+      "light": "{neutral.light.12}",
+      "dark": "{neutral.dark.12}"
+    },
+    "$description": "Tooltips and toasts: the inverse of the theme."
+  },
+  "text-inverse": {
+    "$type": "color",
+    "$value": {
+      "light": "{neutral.light.1}",
+      "dark": "{neutral.dark.1}"
+    },
+    "$description": "Text and icons on surface-inverse."
+  },
+  "scrim": {
+    "$type": "color",
+    "$value": {
+      "light": "{alpha.black.40}",
+      "dark": "{alpha.black.60}"
+    },
+    "$description": "Backdrop behind a modal dialog."
+  },
+  "selection": {
+    "$type": "color",
+    "$value": {
+      "light": "{neutral.light.4}",
+      "dark": "{neutral.dark.5}"
+    },
+    "$description": "Selected row or item background."
+  },
+  "danger": {
+    "$type": "color",
+    "$value": {
+      "light": "{red.light.9}",
+      "dark": "{red.dark.9}"
+    },
+    "$description": "Destructive button and error badge fill, with on-danger text. Error icons use danger-text."
+  },
+  "danger-text": {
+    "$type": "color",
+    "$value": {
+      "light": "{red.light.11}",
+      "dark": "{red.dark.11}"
+    },
+    "$description": "Error messages and error icons."
+  },
+  "on-danger": {
+    "$type": "color",
+    "$value": {
+      "light": "{brand.white}",
+      "dark": "{neutral.dark.1}"
+    },
+    "$description": "Text and icons on danger fills."
+  },
+  "danger-hover": {
+    "$type": "color",
+    "$value": {
+      "light": "{red.light.10}",
+      "dark": "{red.dark.10}"
+    },
+    "$description": "Hovered destructive button."
+  },
+  "danger-pressed": {
+    "$type": "color",
+    "$value": {
+      "light": "{red.light.11}",
+      "dark": "{red.dark.11}"
+    },
+    "$description": "Pressed destructive button."
+  },
+  "danger-tint": {
+    "$type": "color",
+    "$value": {
+      "light": "{red.light.2}",
+      "dark": "{red.dark.3}"
+    },
+    "$description": "Background of an inline error message, with danger-text."
+  },
+  "warning": {
+    "$type": "color",
+    "$value": {
+      "light": "{amber.light.9}",
+      "dark": "{amber.dark.9}"
+    },
+    "$description": "Warning badge fill, with on-warning text. Warning icons use warning-text (this fill is under 3:1 on light surfaces)."
+  },
+  "warning-text": {
+    "$type": "color",
+    "$value": {
+      "light": "{amber.light.11}",
+      "dark": "{amber.dark.11}"
+    },
+    "$description": "Warning messages and warning icons."
+  },
+  "on-warning": {
+    "$type": "color",
+    "$value": {
+      "light": "{neutral.light.12}",
+      "dark": "{neutral.dark.1}"
+    },
+    "$description": "Text and icons on warning fills."
+  },
+  "warning-tint": {
+    "$type": "color",
+    "$value": {
+      "light": "{amber.light.2}",
+      "dark": "{amber.dark.3}"
+    },
+    "$description": "Background of an inline warning message, with warning-text."
+  },
+  "success": {
+    "$type": "color",
+    "$value": {
+      "light": "{green.light.9}",
+      "dark": "{green.dark.9}"
+    },
+    "$description": "Success badge fill, with on-success text. Success icons use success-text."
+  },
+  "success-text": {
+    "$type": "color",
+    "$value": {
+      "light": "{green.light.11}",
+      "dark": "{green.dark.11}"
+    },
+    "$description": "Success messages and success icons."
+  },
+  "on-success": {
+    "$type": "color",
+    "$value": {
+      "light": "{brand.white}",
+      "dark": "{neutral.dark.1}"
+    },
+    "$description": "Text and icons on success fills."
+  },
+  "success-tint": {
+    "$type": "color",
+    "$value": {
+      "light": "{green.light.2}",
+      "dark": "{green.dark.3}"
+    },
+    "$description": "Background of an inline success message, with success-text."
+  },
+  "info": {
+    "$type": "color",
+    "$value": {
+      "light": "{blue.light.9}",
+      "dark": "{blue.dark.9}"
+    },
+    "$description": "Info badge fill, with on-info text. Info icons use info-text."
+  },
+  "info-text": {
+    "$type": "color",
+    "$value": {
+      "light": "{blue.light.11}",
+      "dark": "{blue.dark.11}"
+    },
+    "$description": "Info messages and info icons."
+  },
+  "on-info": {
+    "$type": "color",
+    "$value": {
+      "light": "{brand.white}",
+      "dark": "{neutral.dark.1}"
+    },
+    "$description": "Text and icons on info fills."
+  },
+  "info-tint": {
+    "$type": "color",
+    "$value": {
+      "light": "{blue.light.2}",
+      "dark": "{blue.dark.3}"
+    },
+    "$description": "Background of an inline info message, with info-text."
+  },
+  "scrollbar-thumb": {
+    "$type": "color",
+    "$value": {
+      "light": "{neutral.light.7}",
+      "dark": "{neutral.dark.7}"
+    },
+    "$description": "Scrollbar thumb."
+  },
+  "scrollbar-thumb-hover": {
+    "$type": "color",
+    "$value": {
+      "light": "{neutral.light.8}",
+      "dark": "{neutral.dark.8}"
+    },
+    "$description": "Hovered or dragged scrollbar thumb."
+  },
+  "chart-grid": {
+    "$type": "color",
+    "$value": {
+      "light": "{neutral.light.5}",
+      "dark": "{neutral.dark.5}"
+    },
+    "$description": "Chart gridlines. Never carries meaning."
+  },
+  "chart-axis": {
+    "$type": "color",
+    "$value": {
+      "light": "{neutral.light.9}",
+      "dark": "{neutral.dark.9}"
+    },
+    "$description": "Chart axis lines and ticks (3:1)."
+  },
+  "category-olive": {
+    "$type": "color",
+    "$value": {
+      "light": "{category.light.olive}",
+      "dark": "{category.dark.olive}"
+    },
+    "$description": "Categorical olive: chart series, legend keys, and the mark on tags and groups. Never text colour, never status, never the only cue."
+  },
+  "category-olive-tint": {
+    "$type": "color",
+    "$value": {
+      "light": "{category.light.olive-tint}",
+      "dark": "{category.dark.olive-tint}"
+    },
+    "$description": "Categorical olive tint: area backgrounds behind olive content."
+  },
+  "category-burgundy": {
+    "$type": "color",
+    "$value": {
+      "light": "{category.light.burgundy}",
+      "dark": "{category.dark.burgundy}"
+    },
+    "$description": "Categorical burgundy: chart series, legend keys, and the mark on tags and groups. Never text colour, never status, never the only cue. Exact brand burgundy in light theme."
+  },
+  "category-burgundy-tint": {
+    "$type": "color",
+    "$value": {
+      "light": "{category.light.burgundy-tint}",
+      "dark": "{category.dark.burgundy-tint}"
+    },
+    "$description": "Categorical burgundy tint: area backgrounds behind burgundy content."
+  },
+  "category-blue": {
+    "$type": "color",
+    "$value": {
+      "light": "{category.light.blue}",
+      "dark": "{category.dark.blue}"
+    },
+    "$description": "Categorical blue: chart series, legend keys, and the mark on tags and groups. Never text colour, never status, never the only cue."
+  },
+  "category-blue-tint": {
+    "$type": "color",
+    "$value": {
+      "light": "{category.light.blue-tint}",
+      "dark": "{category.dark.blue-tint}"
+    },
+    "$description": "Categorical blue tint: area backgrounds behind blue content."
+  },
+  "category-plum": {
+    "$type": "color",
+    "$value": {
+      "light": "{category.light.plum}",
+      "dark": "{category.dark.plum}"
+    },
+    "$description": "Categorical plum: chart series, legend keys, and the mark on tags and groups. Never text colour, never status, never the only cue."
+  },
+  "category-plum-tint": {
+    "$type": "color",
+    "$value": {
+      "light": "{category.light.plum-tint}",
+      "dark": "{category.dark.plum-tint}"
+    },
+    "$description": "Categorical plum tint: area backgrounds behind plum content."
+  },
+  "category-teal": {
+    "$type": "color",
+    "$value": {
+      "light": "{category.light.teal}",
+      "dark": "{category.dark.teal}"
+    },
+    "$description": "Categorical teal: chart series, legend keys, and the mark on tags and groups. Never text colour, never status, never the only cue."
+  },
+  "category-teal-tint": {
+    "$type": "color",
+    "$value": {
+      "light": "{category.light.teal-tint}",
+      "dark": "{category.dark.teal-tint}"
+    },
+    "$description": "Categorical teal tint: area backgrounds behind teal content."
+  },
+  "logo": {
+    "$type": "color",
+    "$value": {
+      "light": "{role.light.logo}",
+      "dark": "{role.dark.logo}"
+    },
+    "$description": "Reope logo colour. Brand olive in light theme, lifted olive in dark. Only for the logo."
+  },
+  "title-bar-line": {
+    "$type": "color",
+    "$value": {
+      "light": "{role.light.logo}",
+      "dark": "{role.dark.logo}"
+    },
+    "$description": "2 px line under every title bar, the one fixed place for brand colour. Never a state, never anywhere else."
+  },
+  "progress-track": {
+    "$type": "color",
+    "$value": {
+      "light": "{neutral.light.5}",
+      "dark": "{neutral.dark.5}"
+    },
+    "$description": "Empty part of a progress bar."
+  },
+  "progress-fill": {
+    "$type": "color",
+    "$value": {
+      "light": "{role.light.accent}",
+      "dark": "{role.dark.accent}"
+    },
+    "$description": "Done part of a progress bar. Ink, like the main button."
+  }
+}

@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.superpowers/
+docs/audit/shots/
+# Local only: product context and the current-state audit stay private.
+PRODUCT.md
+docs/audit/
