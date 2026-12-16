@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Runs inside an open Revit 2026:  warmbench <this output>/Reope.Design.Gallery.WarmBench.dll
+       Needs the WarmBench repo checked out beside this one. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <IsPackable>false</IsPackable>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+    <RevitDir Condition="'$(RevitDir)' == ''">C:\Program Files\Autodesk\Revit 2026</RevitDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="NUnit" Version="4.2.2" />
+    <PackageReference Include="System.Drawing.Common" Version="8.0.10" />
+    <Reference Include="RevitAPI" HintPath="$(RevitDir)\RevitAPI.dll" Private="false" />
+    <Reference Include="RevitAPIUI" HintPath="$(RevitDir)\RevitAPIUI.dll" Private="false" />
+    <ProjectReference Include="../../../WarmBench/src/WarmBench.Contracts/WarmBench.Contracts.csproj" />
+    <ProjectReference Include="../Reope.Design.Gallery/Reope.Design.Gallery.csproj" />
+    <AssemblyMetadata Include="RepoRoot" Value="$(MSBuildThisFileDirectory)../.." />
+  </ItemGroup>
+</Project>
