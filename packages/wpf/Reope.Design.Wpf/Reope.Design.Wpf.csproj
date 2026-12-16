@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net48;net8.0-windows</TargetFrameworks>
+    <UseWPF>true</UseWPF>
+    <LangVersion>7.3</LangVersion>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Both come from `npm run build`. -->
+    <Compile Include="../../../dist/ReopeTokens.g.cs" Link="ReopeTokens.g.cs" />
+    <Resource Include="../../../dist/fonts/*.ttf" Link="fonts/%(Filename)%(Extension)" />
+    <InternalsVisibleTo Include="Reope.Design.Wpf.Tests" />
+  </ItemGroup>
+</Project>

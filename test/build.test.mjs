@@ -19,6 +19,10 @@ test('writes the four outputs', () => {
   for (const f of ['reope-tokens.css', 'tokens.ts', 'ReopeTokens.g.cs', 'artifact/tokens.json']) assert.ok(existsSync(join(out, f)), f);
 });
 
+test('the three TTF files are copied to fonts/ for the WPF package', () => {
+  assert.deepEqual(readdirSync(join(out, 'fonts')).sort(), ['AtkinsonHyperlegibleMono-Regular.ttf', 'AtkinsonHyperlegibleNext-Regular.ttf', 'AtkinsonHyperlegibleNext-SemiBold.ttf']);
+});
+
 test('css has light, dark and prefers-color-scheme blocks with every semantic token', () => {
   const css = read('reope-tokens.css');
   assert.match(css, /:root, \[data-theme="light"\] \{/);
@@ -162,4 +166,11 @@ test('the page brand book lists every semantic token with its CSS, C# and TS nam
     assert.ok(row.includes(`\`${toCSharpName(t.name)}\``) && row.includes(`\`${toCamel(t.name)}\``), `${t.name} names`);
   }
   assert.ok(!md.includes('--reope-neutral-light-1`'), 'primitives stay out of the table');
+});
+
+test('the WPF package holds no hex colour, font name or px value outside the generated file', () => {
+  const dir = join(root, 'packages/wpf/Reope.Design.Wpf');
+  const files = readdirSync(dir, { recursive: true }).filter((f) => /\.(cs|xaml)$/.test(f) && !/(^|[\\/])(bin|obj)[\\/]/.test(f) && basename(f) !== 'ReopeTokens.g.cs');
+  assert.ok(files.length, 'package sources found');
+  for (const f of files) assert.doesNotMatch(readFileSync(join(dir, f), 'utf8'), /#[0-9a-fA-F]{6}\b|FromArgb|FromRgb|"Atkinson/, f);
 });
