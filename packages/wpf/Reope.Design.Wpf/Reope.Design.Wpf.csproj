@@ -5,7 +5,20 @@
     <LangVersion>7.3</LangVersion>
     <ImplicitUsings>disable</ImplicitUsings>
     <Nullable>disable</Nullable>
+    <PackageId>Reope.Design.Wpf</PackageId>
+    <Version>1.0.0-preview.1</Version>
+    <Authors>Reope</Authors>
+    <Company>Reope</Company>
+    <Description>The Reope Design System for WPF: light and dark themes, two densities, control styles and fonts.</Description>
+    <PackageTags>reope;wpf;design-system;revit</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <RepositoryUrl>https://github.com/Reopecom/reope-design</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
   </PropertyGroup>
+  <ItemGroup>
+    <None Include="../README.md" Pack="true" PackagePath="" />
+    <None Include="../../../fonts/ibm-plex-sans/OFL.txt" Pack="true" PackagePath="licenses/IBM-Plex-OFL.txt" />
+  </ItemGroup>
   <ItemGroup>
     <!-- Both come from `npm run build`. -->
     <Compile Include="../../../dist/ReopeTokens.g.cs" Link="ReopeTokens.g.cs" />

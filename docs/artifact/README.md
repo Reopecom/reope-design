@@ -193,14 +193,26 @@ Tools use the semantic tokens: the names in [Token names](#token-names). Never t
 
 With no `data-theme`, the page follows the operating system's light or dark setting.
 
-**WPF.** `ReopeTokens` holds typed values: `Color`, `double` sizes in device-independent units, `TimeSpan` and `int`. The WPF package will build brushes, styles and a theme switch from them. Until then, read them directly:
+**WPF.** Reference `Reope.Design.Wpf` and theme the window. Standard controls pick up the styles; colours and sizes are resources named after the tokens.
 
 ```csharp
-using System.Windows.Media;
-using Reope.Design;
+window.ApplyReopeTheme();
+```
 
-var fill = new SolidColorBrush(ReopeTokens.Light.Accent);
-button.Height = ReopeTokens.Compact.ControlHeight;
+```xml
+<Border Background="{DynamicResource Reope.SurfaceRaisedBrush}">
+  <Button Content="Renumber" Style="{DynamicResource Reope.Button.Primary}" />
+</Border>
+```
+
+The logo is one image used as a mask, so it takes the theme's logo colour:
+
+```xml
+<Rectangle Width="16" Height="24" Fill="{DynamicResource Reope.LogoBrush}">
+  <Rectangle.OpacityMask>
+    <ImageBrush ImageSource="reope-logo-small.png" Stretch="Uniform" />
+  </Rectangle.OpacityMask>
+</Rectangle>
 ```
 
 **TypeScript.** For charts and scripts that need values, not CSS:

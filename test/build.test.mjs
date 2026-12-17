@@ -174,3 +174,15 @@ test('the WPF package holds no hex colour, font name or px value outside the gen
   assert.ok(files.length, 'package sources found');
   for (const f of files) assert.doesNotMatch(readFileSync(join(dir, f), 'utf8'), /#[0-9a-fA-F]{6}\b|FromArgb|FromRgb|"IBM Plex/, f);
 });
+
+test('the WPF package packs for both targets', { skip: !hasDotnet }, () => {
+  build({ tokensDir: join(root, 'tokens'), outDir: join(root, 'dist') });
+  const nuget = mkdtempSync(join(tmpdir(), 'reope-nuget-'));
+  const run = spawnSync('dotnet', ['pack', join(root, 'packages/wpf/Reope.Design.Wpf'), '-o', nuget], { encoding: 'utf8' });
+  assert.equal(run.status, 0, run.stdout);
+  const pkg = join(nuget, 'Reope.Design.Wpf.1.0.0-preview.1.nupkg');
+  assert.ok(existsSync(pkg), readdirSync(nuget).join(', '));
+  // A nupkg is a zip, and a zip stores its file names uncompressed.
+  const zip = readFileSync(pkg).toString('latin1');
+  for (const f of ['lib/net48/Reope.Design.Wpf.dll', 'lib/net8.0-windows7.0/Reope.Design.Wpf.dll', 'README.md', 'licenses/IBM-Plex-OFL.txt']) assert.ok(zip.includes(f), f);
+});
