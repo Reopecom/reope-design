@@ -4,3 +4,4 @@ export { Checkbox, Field, Select, type FieldProps } from './Field';
 export { Confirm, Dialog, type ConfirmProps, type DialogProps } from './Dialog';
 export { Menu, type MenuItem } from './Menu';
 export { Table, type Column, type TableProps } from './Table';
+export { Tabs, type Tab } from './Tabs';
