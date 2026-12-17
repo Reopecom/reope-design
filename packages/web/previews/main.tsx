@@ -1,0 +1,151 @@
+// The preview pages: each component in both themes, in every state, with sample data. A page calls
+// ReopePreviews.show('<Name>'); ?density=compact switches density.
+import { render, type ComponentChildren } from 'preact';
+import { useState } from 'preact/hooks';
+import { Button, Checkbox, Confirm, Dialog, EmptyState, Field, Menu, Message, Onboarding, Select, Table, Tabs, type Step } from '../src/preact';
+
+
+type Door = { mark: string; level: string; wall: string; door: string };
+const doors: Door[] = [
+  { mark: 'D-104', level: 'Level 01', wall: 'EI 60', door: 'None' },
+  { mark: 'D-117', level: 'Level 01', wall: 'EI 60', door: 'EI 30' },
+  { mark: 'D-203', level: 'Level 02, plant room mezzanine', wall: 'EI 90', door: 'None' },
+];
+const columns = [
+  { header: 'Mark', cell: (d: Door) => d.mark },
+  { header: 'Level', cell: (d: Door) => d.level, clip: true },
+  { header: 'Wall', cell: (d: Door) => d.wall, num: true },
+  { header: 'Door', cell: (d: Door) => d.door, num: true },
+];
+const steps: [Step, ...Step[]] = [
+  { title: 'Describe a check', text: 'Say what to check in your model, in plain words.' },
+  { title: 'Read the result', text: 'The tool reads the model and changes nothing until you press the main button.' },
+  { title: 'Fix with one button', text: 'The main button names what it changes. Undo in Revit takes it back.' },
+];
+
+const State = ({ name, children }: { name: string; children: ComponentChildren }) => (
+  <section class="stack"><h3>{name}</h3><div class="actions">{children}</div></section>
+);
+
+function DialogStates() {
+  const [open, setOpen] = useState<'' | 'dialog' | 'confirm'>('');
+  return (
+    <>
+      <State name="Closed: the buttons that open them">
+        <Button onClick={() => setOpen('dialog')}>Export sheets…</Button>
+        <Button onClick={() => setOpen('confirm')}>Delete setup…</Button>
+      </State>
+      <Dialog open={open === 'dialog'} title="Export 42 sheets" onClose={() => setOpen('')}
+        actions={<><Button variant="primary" onClick={() => setOpen('')}>Export 42 sheets</Button><Button onClick={() => setOpen('')}>Cancel</Button></>}>
+        <p>The sheets go to C:\Projects\Sample\Sheets as PDF files, one per sheet.</p>
+      </Dialog>
+      <Confirm open={open === 'confirm'} title="Delete the setup “Room numbers to doors”?" text="It is removed from this computer, and the 2 tasks that use it stop running. You can't undo this."
+        action="Delete setup" onConfirm={() => setOpen('')} onCancel={() => setOpen('')} />
+    </>
+  );
+}
+
+function OnboardingStates() {
+  const [panel, setPanel] = useState(true);
+  const [modal, setModal] = useState(false);
+  return (
+    <>
+      <section class="stack"><h3>Panel, three steps</h3>
+        <Onboarding open={panel} variant="panel" steps={steps} finishLabel="Start building" onFinish={() => setPanel(false)} onSkip={() => setPanel(false)} />
+        {!panel && <Button onClick={() => setPanel(true)}>Show the intro again</Button>}
+      </section>
+      <section class="stack"><h3>Panel, one step</h3>
+        <Onboarding open variant="panel" steps={[{ title: 'What this tool does', text: 'It checks that doors in fire rated walls have a rating, and changes nothing until you set one.' }]}
+          finishLabel="Got it" onFinish={() => {}} onSkip={() => {}} />
+      </section>
+      <State name="Modal">
+        <Button onClick={() => setModal(true)}>Show the intro</Button>
+        <Onboarding open={modal} variant="modal" steps={steps} finishLabel="Start building" onFinish={() => setModal(false)} onSkip={() => setModal(false)} />
+      </State>
+    </>
+  );
+}
+
+const previews: Record<string, () => ComponentChildren> = {
+  Button: () => (
+    <>
+      <State name="Variants"><Button variant="primary">Set all 15 ratings</Button><Button>Run again</Button><Button variant="subtle">Export the list</Button><Button variant="danger">Delete setup</Button></State>
+      <State name="With an icon, and icon only"><Button icon="download">Export CSV</Button><Button variant="subtle" icon="settings" aria-label="Settings" /><Button variant="subtle" icon="circle-help" aria-label="Help" /></State>
+      <State name="Busy and disabled"><Button variant="primary" busy>Setting 15 ratings…</Button><Button variant="primary" disabled>Set all 15 ratings</Button><Button disabled>Run again</Button></State>
+    </>
+  ),
+  Field: () => (
+    <>
+      <Field label="Setup name"><input value="Room numbers to doors" /></Field>
+      <Field label="Within" hint="How far a door can be from a room and still match."><input value="10" inputMode="numeric" class="num" /></Field>
+      <Field label="Within" error="Enter a distance from 1 to 1000 mm."><input value="0" inputMode="numeric" class="num" /></Field>
+      <Field label="Disabled"><input value="Read only while it runs" disabled /></Field>
+    </>
+  ),
+  Select: () => (
+    <>
+      <Select label="Copy from"><option>Rooms</option><option>Spaces</option><option>Areas</option></Select>
+      <Select label="Copy to" error="Pick what to copy to."><option>Choose…</option><option>Doors</option></Select>
+      <Select label="Disabled" disabled><option>Nearest element</option></Select>
+    </>
+  ),
+  Checkbox: () => (
+    <div>
+      <Checkbox label="Skip elements that already have a value" checked />
+      <Checkbox label="Skip in-place families" />
+      <Checkbox label="Clear values with no match" hint="Empties the value on doors with no room. Undo in Revit takes it back." />
+      <Checkbox label="Disabled" disabled />
+    </div>
+  ),
+  Dialog: () => <DialogStates />,
+  Menu: () => (
+    <State name="Closed; open it with its button or the keyboard">
+      <span>Room numbers to doors</span>
+      <Menu label="More actions for Room numbers to doors" items={[{ label: 'Rename setup', onSelect: () => {} }, { label: 'Duplicate setup', onSelect: () => {} }, { label: 'Delete setup…', onSelect: () => {}, danger: true }]} />
+    </State>
+  ),
+  Table: () => (
+    <>
+      <section class="group"><header><h2>Doors, read only</h2></header><div class="flush scroll-x"><Table rows={doors} columns={columns} rowId={(d) => d.mark} /></div></section>
+      <section class="group"><header><h2>Doors, selectable</h2></header><Table rows={doors} columns={columns} rowId={(d) => d.mark} selectable /></section>
+    </>
+  ),
+  Tabs: () => (
+    <Tabs label="Setup" tabs={[
+      { id: 'elements', label: 'Elements', panel: <p>Copy from rooms to doors, matched by the nearest element.</p> },
+      { id: 'parameters', label: 'Parameters', panel: <p>4 parameters: Number, Name, Department and Fire compartment.</p> },
+      { id: 'tasks', label: 'Tasks', panel: <EmptyState title="No tasks yet" text="Add this setup as a task to run several setups in one go." action={<Button>Add as task</Button>} /> },
+    ]} />
+  ),
+  Message: () => (
+    <>
+      <Message tone="info">Reads 214 doors. Nothing changes until you set ratings.</Message>
+      <Message tone="warning">15 doors need a rating. <a href="#">Show all in model</a></Message>
+      <Message tone="success">Linked 176 of 182 doors. 6 have no room within 10 mm and were left as they were. Undo in Revit takes back the whole run.</Message>
+      <Message tone="danger">Not run, and nothing changed. Fix Within, then run again.</Message>
+    </>
+  ),
+  EmptyState: () => (
+    <section class="group"><EmptyState title="No tasks yet" text="Add this setup as a task to run several setups in one go." action={<Button>Add as task</Button>} /></section>
+  ),
+  Onboarding: () => <OnboardingStates />,
+};
+
+/** Draws one component's states twice, light and dark, side by side. */
+export function show(name: string) {
+  const query = new URLSearchParams(location.search);
+  document.documentElement.dataset.density = query.get('density') ?? 'comfortable';
+  const states = previews[name];
+  const root = document.body.appendChild(document.createElement('div'));
+  render(
+    <main class="preview">
+      <h1>{name} <span class="muted">(sample data)</span></h1>
+      <div class="themes">
+        {(['light', 'dark'] as const).map((t) => (
+          <div data-theme={t} class="stack" key={t}><h2>{t === 'light' ? 'Light' : 'Dark'}</h2>{states()}</div>
+        ))}
+      </div>
+    </main>,
+    root,
+  );
+}

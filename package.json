@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node build/build.mjs",
+    "build": "node build/build.mjs && vite build --config packages/web/vite.config.mjs",
     "test": "node --test \"test/**/*.test.mjs\" && vitest run",
     "test:web": "vitest run"
   },
