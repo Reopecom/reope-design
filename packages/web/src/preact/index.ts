@@ -6,3 +6,4 @@ export { Menu, type MenuItem } from './Menu';
 export { Table, type Column, type TableProps } from './Table';
 export { Tabs, type Tab } from './Tabs';
 export { EmptyState, Message } from './Message';
+export { Onboarding, type OnboardingProps, type Step } from './Onboarding';
