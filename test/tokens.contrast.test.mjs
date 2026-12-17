@@ -87,3 +87,43 @@ test('the reference CSS never colours text with a category colour', () => {
   const textUses = css.split(/[;{}]/).filter((d) => /^\s*(color|-webkit-text-fill-color)\s*:/.test(d) && /--cat\b|--reope-category-/.test(d));
   assert.deepEqual(textUses.map((d) => d.trim()), []);
 });
+
+const tokenValues = () => Object.fromEntries(resolveTokens(root).tokens.map((t) => [t.name, t.value]));
+const oklabDistance = (a, b) => { const oklab = converter('oklab'); const [x, y] = [oklab(a), oklab(b)]; return 100 * Math.hypot(x.l - y.l, x.a - y.a, x.b - y.b); };
+
+test('disabled-bg differs from control-hover in both themes', () => {
+  const v = tokenValues();
+  for (const th of ['light', 'dark']) {
+    const d = oklabDistance(v['disabled-bg'][th], v['control-hover'][th]);
+    assert.ok(d >= 2, `disabled-bg and control-hover are ${d.toFixed(1)} apart in ${th}, need 2`);
+  }
+});
+
+test('tooltips have one colour pair', () => {
+  const v = tokenValues();
+  for (const n of ['tooltip-bg', 'tooltip-text']) for (const th of ['light', 'dark']) assert.ok(v[n]?.[th], `${n} in ${th}`);
+  const pairs = JSON.parse(readFileSync(`${root}/contrast-pairs.json`, 'utf8'));
+  assert.ok(pairs.some((p) => p.fg === 'tooltip-text' && p.bg === 'tooltip-bg' && p.min === 4.5), 'pair tooltip-text on tooltip-bg');
+  const readme = readFileSync(new URL('../docs/artifact/README.md', import.meta.url), 'utf8');
+  for (const line of readme.split(/\n|(?<=\.) /).filter((l) => /tooltip/i.test(l)))
+    assert.doesNotMatch(line, /`(surface-raised|surface-inverse|text-inverse|surface|text)`/, line);
+  assert.match(readme, /`tooltip-bg`/);
+});
+
+test('category solids share one lightness band per theme', () => {
+  const oklch = converter('oklch');
+  const v = tokenValues();
+  const ls = Object.keys(v).filter((n) => /^category-[a-z]+$/.test(n)).map((n) => [n, oklch(v[n].dark).l]);
+  const spread = Math.max(...ls.map((x) => x[1])) - Math.min(...ls.map((x) => x[1]));
+  assert.ok(spread <= 0.12, `dark category L spread ${spread.toFixed(3)}: ${ls.map(([n, l]) => `${n} ${l.toFixed(3)}`).join(', ')}`);
+});
+
+test('brand olive is not the first category in dark', () => {
+  const first = resolveTokens(root).tokens.find((t) => /^category-[a-z]+$/.test(t.name));
+  assert.notEqual(first.name, 'category-olive');
+  // The Dokk comp draws its largest series in the first category, not in olive (R26-F28).
+  const dokk = readFileSync(new URL('../review/comps/dokk-admin.html', import.meta.url), 'utf8');
+  const series = [...dokk.matchAll(/\['[\d.]+', '(\w+)', \[([\d, ]+)\]\]/g)].map((m) => [m[1], m[2].split(',').reduce((a, b) => a + Number(b), 0)]);
+  assert.ok(series.length >= 3, 'chart series found');
+  assert.notEqual(series.sort((a, b) => b[1] - a[1])[0][0], 'olive');
+});

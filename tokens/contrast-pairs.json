@@ -12,6 +12,7 @@
  {"fg":"text","bg":"input-bg","min":4.5},
  {"fg":"text-muted","bg":"input-bg","min":4.5},
  {"fg":"text-inverse","bg":"surface-inverse","min":4.5},
+ {"fg":"tooltip-text","bg":"tooltip-bg","min":4.5},
  {"fg":"danger-text","bg":"danger-tint","min":4.5},
  {"fg":"text","bg":"danger-tint","min":4.5},
  {"fg":"warning-text","bg":"warning-tint","min":4.5},

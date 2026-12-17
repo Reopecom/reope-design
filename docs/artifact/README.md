@@ -49,7 +49,8 @@ Cards sit on a light grey ground in light theme and on near-black in dark. A thi
 | Window and page ground | `surface` (`#f4f4f2` light, `#100f0e` dark) |
 | Cards, title bars, inputs, popovers | `surface-raised`, `border`, `shadow-card` |
 | Card corners | `radius-lg` (comfortable), `radius-md` (compact) |
-| Menus, tooltips, dialogs | `surface-raised`, `shadow-popover` |
+| Menus, dialogs | `surface-raised`, `shadow-popover` |
+| Tooltips | `tooltip-bg`, `tooltip-text` |
 | Hovered rows, wells inside a card | `surface` |
 | Selected row | `selection`, with its check box ticked |
 
@@ -65,7 +66,7 @@ Cards sit on a light grey ground in light theme and on near-black in dark. A thi
 
 **States.** Buttons use `control-hover` and `control-pressed`. The main button uses `accent-hover` and `accent-pressed`, and a destructive button uses `danger-hover` and `danger-pressed`. Fields use `input-bg`, with `input-border-hover` on hover. A disabled control uses `disabled-bg`, `disabled-border` and `text-disabled`, including the main button. A disabled control must never look like it can be clicked.
 
-**Overlays.** `scrim` goes behind a modal dialog. Tooltips and toasts use `surface-inverse` with `text-inverse`.
+**Overlays.** `scrim` goes behind a modal dialog. Tooltips use `tooltip-bg` with `tooltip-text`, and nothing else. Toasts use `surface-inverse` with `text-inverse`.
 
 **Running, failed, delete, done.** The review comps draw each of these once (`states.html`):
 

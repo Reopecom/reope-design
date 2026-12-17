@@ -98,10 +98,10 @@
   "disabled-bg": {
     "$type": "color",
     "$value": {
-      "light": "{neutral.light.3}",
-      "dark": "{neutral.dark.4}"
+      "light": "{neutral.light.1}",
+      "dark": "{neutral.dark.2}"
     },
-    "$description": "Disabled control background."
+    "$description": "Disabled control background. Apart from control-hover, so a disabled button never looks hovered."
   },
   "disabled-border": {
     "$type": "color",
@@ -165,7 +165,7 @@
       "light": "{neutral.light.12}",
       "dark": "{neutral.dark.12}"
     },
-    "$description": "Tooltips and toasts: the inverse of the theme."
+    "$description": "Toasts: the inverse of the theme. Tooltips use tooltip-bg."
   },
   "text-inverse": {
     "$type": "color",
@@ -174,6 +174,22 @@
       "dark": "{neutral.dark.1}"
     },
     "$description": "Text and icons on surface-inverse."
+  },
+  "tooltip-bg": {
+    "$type": "color",
+    "$value": {
+      "light": "{surface-inverse}",
+      "dark": "{surface-inverse}"
+    },
+    "$description": "Tooltip background. The one tooltip colour, together with tooltip-text."
+  },
+  "tooltip-text": {
+    "$type": "color",
+    "$value": {
+      "light": "{text-inverse}",
+      "dark": "{text-inverse}"
+    },
+    "$description": "Tooltip text and icons, on tooltip-bg."
   },
   "scrim": {
     "$type": "color",
@@ -367,21 +383,21 @@
     },
     "$description": "Chart axis lines and ticks (3:1)."
   },
-  "category-olive": {
+  "category-blue": {
     "$type": "color",
     "$value": {
-      "light": "{category.light.olive}",
-      "dark": "{category.dark.olive}"
+      "light": "{category.light.blue}",
+      "dark": "{category.dark.blue}"
     },
-    "$description": "Categorical olive: chart series, legend keys, and the mark on tags and groups. Never text colour, never status, never the only cue."
+    "$description": "Categorical blue: chart series, legend keys, and the mark on tags and groups. Never text colour, never status, never the only cue."
   },
-  "category-olive-tint": {
+  "category-blue-tint": {
     "$type": "color",
     "$value": {
-      "light": "{category.light.olive-tint}",
-      "dark": "{category.dark.olive-tint}"
+      "light": "{category.light.blue-tint}",
+      "dark": "{category.dark.blue-tint}"
     },
-    "$description": "Categorical olive tint: area backgrounds behind olive content."
+    "$description": "Categorical blue tint: area backgrounds behind blue content."
   },
   "category-burgundy": {
     "$type": "color",
@@ -398,22 +414,6 @@
       "dark": "{category.dark.burgundy-tint}"
     },
     "$description": "Categorical burgundy tint: area backgrounds behind burgundy content."
-  },
-  "category-blue": {
-    "$type": "color",
-    "$value": {
-      "light": "{category.light.blue}",
-      "dark": "{category.dark.blue}"
-    },
-    "$description": "Categorical blue: chart series, legend keys, and the mark on tags and groups. Never text colour, never status, never the only cue."
-  },
-  "category-blue-tint": {
-    "$type": "color",
-    "$value": {
-      "light": "{category.light.blue-tint}",
-      "dark": "{category.dark.blue-tint}"
-    },
-    "$description": "Categorical blue tint: area backgrounds behind blue content."
   },
   "category-plum": {
     "$type": "color",
@@ -446,6 +446,22 @@
       "dark": "{category.dark.teal-tint}"
     },
     "$description": "Categorical teal tint: area backgrounds behind teal content."
+  },
+  "category-olive": {
+    "$type": "color",
+    "$value": {
+      "light": "{category.light.olive}",
+      "dark": "{category.dark.olive}"
+    },
+    "$description": "Categorical olive: chart series, legend keys, and the mark on tags and groups. Never text colour, never status, never the only cue."
+  },
+  "category-olive-tint": {
+    "$type": "color",
+    "$value": {
+      "light": "{category.light.olive-tint}",
+      "dark": "{category.dark.olive-tint}"
+    },
+    "$description": "Categorical olive tint: area backgrounds behind olive content."
   },
   "logo": {
     "$type": "color",

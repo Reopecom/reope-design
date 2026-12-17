@@ -186,3 +186,21 @@ test('the WPF package packs for both targets', { skip: !hasDotnet }, () => {
   const zip = readFileSync(pkg).toString('latin1');
   for (const f of ['lib/net48/Reope.Design.Wpf.dll', 'lib/net8.0-windows7.0/Reope.Design.Wpf.dll', 'README.md', 'licenses/IBM-Plex-OFL.txt']) assert.ok(zip.includes(f), f);
 });
+
+test('every text size has a line height', () => {
+  const css = read('reope-tokens.css'), tsOut = read('tokens.ts'), cs = read('ReopeTokens.g.cs');
+  const sizes = semantic.filter((t) => t.name.startsWith('text-size-')).map((t) => t.name.slice('text-size-'.length));
+  assert.ok(sizes.length >= 7);
+  for (const s of sizes) {
+    assert.match(css, new RegExp(`--reope-line-height-${s}: \\d+px;`), `css ${s}`);
+    assert.ok(tsOut.includes(`${toCamel(`line-height-${s}`)}: "`), `ts ${s}`);
+    assert.match(cs, new RegExp(`public const double ${toCSharpName(`line-height-${s}`)} = \\d+;`), `C# ${s}`);
+  }
+});
+
+test('font weights reach every output', () => {
+  assert.match(read('reope-tokens.css'), /--reope-font-weight-regular: 400;/);
+  assert.match(read('reope-tokens.css'), /--reope-font-weight-semibold: 600;/);
+  assert.match(read('tokens.ts'), /fontWeightSemibold: 600,/);
+  assert.match(read('ReopeTokens.g.cs'), /public const int FontWeightSemibold = 600;/);
+});

@@ -1,5 +1,4 @@
 // tokens.json in the shape the Claude Design System artifact reads (lists, not DTCG maps).
-const lineHeight = (px) => `${Math.ceil((parseFloat(px) * 1.4) / 4) * 4}px`;
 // The web files in fonts/ (see fonts/fonts.css). The artifact keeps them flat under fonts/.
 const fonts = [
   ['IBM Plex Sans', '400', 'IBMPlexSans-Regular.woff2'],
@@ -15,6 +14,7 @@ export function artifact({ tokens, themes, densities }) {
   const group = (prefix) => tokens.filter((t) => t.name.startsWith(prefix) && t.layer !== 'primitive').sort((a, b) => parseFloat(a.value) - parseFloat(b.value)).map((t) => entry(t));
   const font = (n) => tokens.find((t) => t.name === `font-${n}`)?.value;
   const sizes = tokens.filter((t) => t.name.startsWith('text-size-'));
+  const lineHeight = (t) => tokens.find((l) => l.name === t.name.replace('text-size-', 'line-height-')).value;
   // The page has no density mode, so each density token shows once per density.
   const perDensity = tokens.filter((t) => t.mode === 'density').flatMap((t) => densities.map((d) => ({ name: `${t.name}-${d}`, value: t.value[d], usage: `${t.usage} ${d[0].toUpperCase()}${d.slice(1)} density.` })));
   return {
@@ -27,7 +27,7 @@ export function artifact({ tokens, themes, densities }) {
       groups: [{
         name: 'UI',
         family: 'sans',
-        styles: sizes.map((t) => ({ name: t.name.replace('text-size-', ''), fontSize: t.value, lineHeight: lineHeight(t.value), fontWeight: parseFloat(t.value) >= 15 ? 600 : 400, usage: t.usage })),
+        styles: sizes.map((t) => ({ name: t.name.replace('text-size-', ''), fontSize: t.value, lineHeight: lineHeight(t), fontWeight: parseFloat(t.value) >= 15 ? 600 : 400, usage: t.usage })),
       }],
     },
     spacing: { tokens: group('space-') },

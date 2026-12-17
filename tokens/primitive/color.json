@@ -603,7 +603,7 @@
       },
       "plum": {
         "$type": "color",
-        "$value": "#d4c8ff",
+        "$value": "#cab5fb",
         "$description": "Categorical plum, dark theme. Shared by every brand."
       },
       "plum-tint": {
@@ -613,7 +613,7 @@
       },
       "teal": {
         "$type": "color",
-        "$value": "#4ce1b6",
+        "$value": "#4adfb4",
         "$description": "Categorical teal, dark theme. Shared by every brand."
       },
       "teal-tint": {

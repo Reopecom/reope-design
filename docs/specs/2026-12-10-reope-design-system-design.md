@@ -111,8 +111,10 @@ One PR changes tokens, outputs, docs and skill together.
   | olive | `#525000` | `#b69e16` |
   | burgundy | `#7d2a3e` (exact brand burgundy) | `#e7768a` |
   | blue | `#004671` | `#37a8ec` |
-  | plum | `#6a4fa9` | `#d4c8ff` |
-  | teal | `#027d6c` | `#4ce1b6` |
+  | plum | `#6a4fa9` | `#cab5fb` |
+  | teal | `#027d6c` | `#4adfb4` |
+
+  Since 2026-12-17 the dark solids share one lightness band (OKLCH L within 0.12, R21-F25), so dark plum and teal moved down from `#d4c8ff` and `#4ce1b6`. `tools/search-dark-plum.mjs` found the plum. Series take the categories in token order: blue, burgundy, plum, teal, olive. Olive comes last, so the largest series never reads as the brand (R26-F28).
 
   The same family feeds data visualisation (§6.7, item 9).
 - **Other families.** Type scale (fixed rem/px, ratio ~1.125–1.2, 13–14px base), spacing (4px base), radius, elevation, motion (150–250ms, state changes only; reduced motion respected), density: compact (24px controls) for docked Revit panes, comfortable (28px) for web pages and large tool windows. Values and reasons in `docs/decisions/0002-direction.md`.
