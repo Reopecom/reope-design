@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net48;net8.0-windows</TargetFrameworks>
+    <UseWPF>true</UseWPF>
+    <LangVersion>7.3</LangVersion>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <PackageId>Reope.Design.WebView</PackageId>
+    <Version>1.0.0-preview.1</Version>
+    <Authors>Reope</Authors>
+    <Company>Reope</Company>
+    <Description>The C# halves of the Reope Design System's coupled Revit components for WebViewCore pages: theme, progress with Cancel.</Description>
+    <PackageTags>reope;webview2;design-system;revit</PackageTags>
+    <RepositoryUrl>https://github.com/Reopecom/reope-design</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- build: WebViewCore's targets build and embed frontends, which this library has none of. -->
+    <PackageReference Include="WebViewCore" Version="2.3.0" ExcludeAssets="build" />
+    <ProjectReference Include="../../../wpf/Reope.Design.Wpf/Reope.Design.Wpf.csproj" />
+  </ItemGroup>
+</Project>
