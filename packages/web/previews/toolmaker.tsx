@@ -107,7 +107,7 @@ export function toolmaker() {
   const theme = (query.get('t') === 'dark' ? 'dark' : 'light') as Theme;
   const variant = (query.get('variant') === 'modal' ? 'modal' : 'panel') as Variant;
   document.documentElement.dataset.theme = theme;
-  document.documentElement.dataset.density = 'compact';
+  document.documentElement.dataset.density = query.get('density') ?? 'comfortable';
   if (query.has('pane')) {
     document.body.replaceChildren();
     document.body.className = 'window';
@@ -115,6 +115,6 @@ export function toolmaker() {
     return;
   }
   const frame = document.querySelector<HTMLIFrameElement>('iframe')!;
-  frame.src = `${location.pathname.split('/').pop()}?pane&t=${theme}&variant=${variant}`;
+  frame.src = `${location.pathname.split('/').pop()}?pane&t=${theme}&variant=${variant}&density=${document.documentElement.dataset.density}`;
   render(<Controls frame={frame} />, document.getElementById('controls')!);
 }
