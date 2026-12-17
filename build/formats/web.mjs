@@ -1,4 +1,4 @@
-// dist/reope.css for @reopecom/design: fonts, tokens and the component CSS in one file. Icons and the logo are
+// dist/reope.css for @reopecom/design: fonts, tokens, the component CSS and the ToolMaker aliases in one file. Icons and the logo are
 // data: URLs, because browsers refuse a CSS mask from a file:// URL, and a tool page must work opened from disk.
 export const FONTS = [
   ['IBM Plex Sans', 400, 'IBMPlexSans-Regular.woff2'],
@@ -9,7 +9,7 @@ export const FONTS = [
 const svgUrl = (svg) => `url("data:image/svg+xml,${svg.replace(/<!--[\s\S]*?-->/g, '').replace(/\s+/g, ' ').replace(/> </g, '><').trim()
   .replace(/[%#<>"]/g, (c) => encodeURIComponent(c))}")`;
 
-export function reopeCss({ tokenCss, src, icons, logoPng, version }) {
+export function reopeCss({ tokenCss, src, aliases, icons, logoPng, version }) {
   const fonts = FONTS.map(([family, weight, file]) => `@font-face { font-family: "${family}"; font-weight: ${weight}; font-display: swap; src: url("fonts/${file}") format("woff2"); }`);
   const iconRules = icons.map(([name, svg]) => `[data-i="${name}"] { --src: ${svgUrl(svg)}; }`);
   return [
@@ -20,6 +20,6 @@ export function reopeCss({ tokenCss, src, icons, logoPng, version }) {
     src.replace(/url\(reope-logo-small\.png\)/g, `url("data:image/png;base64,${logoPng.toString('base64')}")`),
     '/* Icons: <span class="i" data-i="name"></span>, names in packages/web/src/icons.json. */',
     ...iconRules,
-    '',
+    aliases,
   ].join('\n');
 }

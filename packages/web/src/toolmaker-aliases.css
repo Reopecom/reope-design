@@ -1,0 +1,23 @@
+/* ToolMaker's old variable names, kept for all of major version 1 so archived tools keep rendering.
+   Declared on every element that sets a theme or density too: a custom property declared on :root alone resolves
+   there once, so a nested data-theme would keep the outer values. No !important, so a tool's own CSS loaded
+   after reope.css still wins. */
+:root, [data-theme], [data-density] {
+  --bg: var(--reope-surface);
+  --surface: var(--reope-surface-raised);
+  --surface-alt: var(--reope-surface);
+  --text: var(--reope-text);
+  --text-dim: var(--reope-text-muted);
+  --border: var(--reope-border);
+  --accent: var(--reope-accent);
+  --accent-hover: var(--reope-accent-hover);
+  --accent-soft: var(--reope-selection);
+  --accent-text: var(--reope-accent-text);
+  --on-accent: var(--reope-on-accent);
+  --error: var(--reope-danger-text);
+  --warning: var(--reope-warning-text);
+  --success: var(--reope-success-text);
+  --code-bg: var(--reope-surface);
+  --code-text: var(--reope-text);
+  --font: var(--reope-font-sans);
+}

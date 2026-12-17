@@ -8,7 +8,8 @@ import { build } from '../build/build.mjs';
 
 const root = new URL('..', import.meta.url).pathname.replace(/^\/(\w:)/, '$1');
 const web = mkdtempSync(join(tmpdir(), 'reope-web-'));
-build({ tokensDir: join(root, 'tokens'), outDir: mkdtempSync(join(tmpdir(), 'reope-tokens-')), webOutDir: web });
+const out = mkdtempSync(join(tmpdir(), 'reope-tokens-'));
+build({ tokensDir: join(root, 'tokens'), outDir: out, webOutDir: web });
 const dist = (f) => readFileSync(join(web, f), 'utf8');
 const css = dist('reope.css');
 const src = readFileSync(join(root, 'packages/web/src/reope.css'), 'utf8');
@@ -82,4 +83,41 @@ test('every icon the comps, components and previews name ships in reope.css', ()
   scan('packages/web/previews', /\.(html|tsx?)$/);
   assert.ok(names.size > 10, [...names].join(' '));
   for (const n of names) assert.match(css, new RegExp(`\\[data-i="${n}"\\] \\{ --src: url\\("data:image/svg\\+xml,`), n);
+});
+
+// Task 3: ToolMaker's old names and the tokens module.
+const ALIASES = { bg: 'surface', surface: 'surface-raised', 'surface-alt': 'surface', text: 'text', 'text-dim': 'text-muted', border: 'border',
+  accent: 'accent', 'accent-hover': 'accent-hover', 'accent-soft': 'selection', 'accent-text': 'accent-text', 'on-accent': 'on-accent',
+  error: 'danger-text', warning: 'warning-text', success: 'success-text', 'code-bg': 'surface', 'code-text': 'text', font: 'font-sans' };
+const aliasRule = () => rules(css).find(([, d]) => /--bg:/.test(d)) ?? [];
+
+test('every old ToolMaker name is aliased', () => {
+  const [, decls] = aliasRule();
+  assert.ok(decls, 'an alias block');
+  assert.equal(Object.keys(ALIASES).length, 17);
+  for (const [old, now] of Object.entries(ALIASES)) assert.match(decls, new RegExp(`(^|\\s)--${old}: var\\(--reope-${now}\\);`), old);
+});
+
+test('tool_override_after_reope_css_wins', () => {
+  const [, decls] = aliasRule();
+  assert.doesNotMatch(decls, /!important/);
+  assert.ok(css.lastIndexOf('--bg:') > css.lastIndexOf('--reope-surface:'), 'aliases come after the tokens');
+});
+
+test('aliases_follow_nested_theme', () => {
+  const [sel] = aliasRule();
+  assert.equal(sel, ':root, [data-theme], [data-density]');
+});
+
+test('tokens.js exports both themes', async () => {
+  const { tokens } = await import(`file:///${join(web, 'tokens.js').replace(/\\/g, '/')}`);
+  assert.equal(tokens.light.surface, '#f4f4f2');
+  assert.equal(tokens.dark.surface, '#100f0e');
+  assert.equal(tokens.compact.controlHeight, '24px');
+  assert.equal(tokens.scale.fontWeightSemibold, 600);
+  const dts = dist('tokens.d.ts');
+  assert.match(dts, /export declare const tokens: \{/);
+  assert.match(dts, /readonly surface: "#f4f4f2";/);
+  assert.match(dts, /export type ReopeTheme = 'light' \| 'dark';/);
+  assert.equal(dist('tokens.ts'), readFileSync(join(out, 'tokens.ts'), 'utf8'));
 });

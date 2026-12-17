@@ -6,7 +6,7 @@ import { resolveTokens } from './resolve.mjs';
 import { checkContrast } from './contrast.mjs';
 import { checkUnique, toCSharpName, toCamel } from './names.mjs';
 import { css } from './formats/css.mjs';
-import { ts } from './formats/ts.mjs';
+import { ts, tokensJs, tokensDts } from './formats/ts.mjs';
 import { csharp } from './formats/csharp.mjs';
 import { artifact } from './formats/artifact.mjs';
 import { designManual } from './formats/design-manual.mjs';
@@ -43,7 +43,7 @@ export function build({ tokensDir, outDir, bookPath = BOOK, webOutDir }) {
   if (webOutDir) buildWeb(resolved, webOutDir);
 }
 
-// packages/web/dist: the self-contained reope.css with its font files and licences.
+// packages/web/dist: the self-contained reope.css with its font files and licences, and the tokens module.
 function buildWeb(resolved, dir) {
   mkdirSync(join(dir, 'fonts'), { recursive: true });
   const fontFiles = readdirSync(FONTS, { recursive: true });
@@ -52,7 +52,10 @@ function buildWeb(resolved, dir) {
   copyFileSync(join(LUCIDE, 'LICENSE'), join(dir, 'LICENSE-lucide.txt'));
   const icons = JSON.parse(readFileSync(join(WEB, 'src/icons.json'), 'utf8')).map((n) => [n, readFileSync(join(LUCIDE, 'icons', `${n}.svg`), 'utf8')]);
   const { version } = JSON.parse(readFileSync(join(WEB, 'package.json'), 'utf8'));
-  writeFileSync(join(dir, 'reope.css'), reopeCss({ tokenCss: css(resolved), src: readFileSync(join(WEB, 'src/reope.css'), 'utf8'), icons, logoPng: readFileSync(LOGO), version }));
+  writeFileSync(join(dir, 'reope.css'), reopeCss({ tokenCss: css(resolved), src: readFileSync(join(WEB, 'src/reope.css'), 'utf8'), aliases: readFileSync(join(WEB, 'src/toolmaker-aliases.css'), 'utf8'), icons, logoPng: readFileSync(LOGO), version }));
+  writeFileSync(join(dir, 'tokens.ts'), ts(resolved));
+  writeFileSync(join(dir, 'tokens.js'), tokensJs(resolved));
+  writeFileSync(join(dir, 'tokens.d.ts'), tokensDts(resolved));
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
