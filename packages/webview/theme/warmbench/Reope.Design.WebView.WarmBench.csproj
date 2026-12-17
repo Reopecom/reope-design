@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Runs inside an open Revit 2025:  warmbench <this output>/Reope.Design.WebView.WarmBench.dll
+       Build with -p:RevitVersion=2025. Needs the WarmBench repo checked out beside this one, and `npm run build` for reope.css. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <IsPackable>false</IsPackable>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+    <RevitDir Condition="'$(RevitDir)' == ''">C:\Program Files\Autodesk\Revit 2025</RevitDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="NUnit" Version="4.2.2" />
+    <Reference Include="RevitAPI" HintPath="$(RevitDir)\RevitAPI.dll" Private="false" />
+    <Reference Include="RevitAPIUI" HintPath="$(RevitDir)\RevitAPIUI.dll" Private="false" />
+    <ProjectReference Include="../../../../../WarmBench/src/WarmBench.Contracts/WarmBench.Contracts.csproj" />
+    <ProjectReference Include="../csharp/Reope.Design.WebView.csproj" />
+    <Compile Include="../../progress/warmbench/*.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Served by WebViewCore from this assembly: file:///EmbeddedAssets/<page>. -->
+    <EmbeddedResource Include="EmbeddedAssets/**" />
+    <EmbeddedResource Include="../../../web/dist/reope.css" Link="EmbeddedAssets/new/reope.css" />
+  </ItemGroup>
+</Project>

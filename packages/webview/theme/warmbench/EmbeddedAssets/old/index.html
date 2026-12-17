@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Old page</title>
+<script>
+  // A page built before the theme pair: WebViewCore's dispatcher with no $theme listener and no theme query handling.
+  window.seen = { received: [], errors: [] };
+  addEventListener('error', function (e) { seen.errors.push(String(e.message)); });
+  var error = console.error;
+  console.error = function () { seen.errors.push([].join.call(arguments, ' ')); error.apply(console, arguments); };
+  var listeners = {};
+  window.dispatchWebViewEvent = function (m) {
+    seen.received.push(m.header + ' ' + JSON.stringify(m.payload));
+    (listeners[m.header] || []).forEach(function (f) { f(m); });
+  };
+</script>
+</head>
+<body><p>Old page</p></body>
+</html>
