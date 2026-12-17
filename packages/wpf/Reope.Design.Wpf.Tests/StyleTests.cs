@@ -262,6 +262,32 @@ namespace Reope.Design.Wpf.Tests
             Assert.That(w.CommandBindings.Cast<System.Windows.Input.CommandBinding>().Count(b => b.Command == SystemCommands.CloseWindowCommand), Is.EqualTo(1));
         }
 
+        [Test]
+        public void selected_tab_does_not_make_its_page_semibold()
+        {
+            var text = new TextBlock { Text = "page" };
+            var tabs = new TabControl();
+            tabs.Items.Add(new TabItem { Header = "One", Content = text });
+            Render(tabs);
+            var header = Find<ContentPresenter>(tabs).First(p => Equals(p.Content, "One"));
+            Assert.That(System.Windows.Documents.TextElement.GetFontWeight(header), Is.EqualTo(FontWeights.SemiBold));
+            Assert.That(text.FontWeight, Is.EqualTo(FontWeights.Normal));
+        }
+
+        [TestCase(typeof(TextBox))]
+        [TestCase(typeof(NumberBox))]
+        public void field_padding_is_applied_once(System.Type type)
+        {
+            var box = (TextBox)System.Activator.CreateInstance(type);
+            box.Text = "1";
+            box.Width = 120;
+            box.HorizontalAlignment = HorizontalAlignment.Left;
+            Render(box);
+            box.UpdateLayout();
+            // 8 of padding, the hairline, and WPF's own 2 for the caret.
+            Assert.That(box.GetRectFromCharacterIndex(0).X, Is.InRange(8, 12));
+        }
+
         [TestCase(ReopeStyles.MessageDanger)]
         [TestCase(ReopeStyles.MessageWarning)]
         public void messages_render(string style)

@@ -141,7 +141,7 @@
         <ControlTemplate TargetType="TextBox">
           <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"
                   CornerRadius="{DynamicResource Reope.CornerSm}" SnapsToDevicePixels="True">
-            <ScrollViewer x:Name="PART_ContentHost" Focusable="False" Margin="{TemplateBinding Padding}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+            <ScrollViewer x:Name="PART_ContentHost" Focusable="False" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
           </Border>
         </ControlTemplate>
       </Setter.Value>
@@ -169,8 +169,8 @@
           <StackPanel>
             <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"
                     CornerRadius="{DynamicResource Reope.CornerSm}" MinHeight="{DynamicResource Reope.ControlHeight}" SnapsToDevicePixels="True">
-              <DockPanel Margin="{TemplateBinding Padding}">
-                <TextBlock DockPanel.Dock="Right" VerticalAlignment="Center" Text="{TemplateBinding Unit}" Foreground="{DynamicResource Reope.TextMutedBrush}" />
+              <DockPanel>
+                <TextBlock DockPanel.Dock="Right" Margin="{DynamicResource Reope.UnitMargin}" VerticalAlignment="Center" Text="{TemplateBinding Unit}" Foreground="{DynamicResource Reope.TextMutedBrush}" />
                 <ScrollViewer x:Name="PART_ContentHost" Focusable="False" VerticalAlignment="Center" />
               </DockPanel>
             </Border>
@@ -206,7 +206,7 @@
         <ControlTemplate TargetType="PasswordBox">
           <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"
                   CornerRadius="{DynamicResource Reope.CornerSm}" SnapsToDevicePixels="True">
-            <ScrollViewer x:Name="PART_ContentHost" Focusable="False" Margin="{TemplateBinding Padding}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+            <ScrollViewer x:Name="PART_ContentHost" Focusable="False" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
           </Border>
         </ControlTemplate>
       </Setter.Value>
@@ -777,8 +777,14 @@
       <Setter.Value>
         <ControlTemplate TargetType="TabItem">
           <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}">
-            <ContentPresenter ContentSource="Header" HorizontalAlignment="Center" VerticalAlignment="Center" RecognizesAccessKey="True" />
+            <ContentPresenter x:Name="Header" ContentSource="Header" HorizontalAlignment="Center" VerticalAlignment="Center" RecognizesAccessKey="True" />
           </Border>
+          <ControlTemplate.Triggers>
+            <!-- On the header only: a weight set on the TabItem is inherited by the whole page. -->
+            <Trigger Property="IsSelected" Value="True">
+              <Setter TargetName="Header" Property="TextElement.FontWeight" Value="SemiBold" />
+            </Trigger>
+          </ControlTemplate.Triggers>
         </ControlTemplate>
       </Setter.Value>
     </Setter>
@@ -789,7 +795,6 @@
       <Trigger Property="IsSelected" Value="True">
         <Setter Property="BorderBrush" Value="{DynamicResource Reope.TextBrush}" />
         <Setter Property="Foreground" Value="{DynamicResource Reope.TextBrush}" />
-        <Setter Property="FontWeight" Value="SemiBold" />
       </Trigger>
       <Trigger Property="IsEnabled" Value="False">
         <Setter Property="Foreground" Value="{DynamicResource Reope.TextDisabledBrush}" />

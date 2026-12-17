@@ -77,6 +77,7 @@ namespace Reope.Design.Wpf
             d["Reope.ButtonPadding"] = new Thickness(s3, 0, s3, 0);
             d["Reope.ButtonPaddingStrong"] = new Thickness(s4, 0, s4, 0);
             d["Reope.FieldPadding"] = new Thickness(s2, 0, s2, 0);
+            d["Reope.UnitMargin"] = new Thickness(0, 0, s2, 0);
             d["Reope.CellPadding"] = new Thickness(s2, s1 / 2, s2, s1 / 2);
             d["Reope.MessagePadding"] = new Thickness(s3, s2, s3, s2);
             d["Reope.PopupPadding"] = new Thickness(s1);
