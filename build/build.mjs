@@ -1,6 +1,6 @@
 // Resolves tokens/, fails on contrast or naming problems, and writes every platform output to dist/.
-import { mkdirSync, writeFileSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { mkdirSync, writeFileSync, readFileSync, readdirSync, copyFileSync } from 'node:fs';
+import { basename, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { resolveTokens } from './resolve.mjs';
 import { checkContrast } from './contrast.mjs';
@@ -13,6 +13,7 @@ import { designManual } from './formats/design-manual.mjs';
 import { brandBook } from './formats/brand-book.mjs';
 
 const BOOK = fileURLToPath(new URL('../docs/artifact/README.md', import.meta.url));
+const FONTS = fileURLToPath(new URL('../fonts', import.meta.url));
 
 export function build({ tokensDir, outDir, bookPath = BOOK }) {
   const resolved = resolveTokens(tokensDir);
@@ -32,6 +33,9 @@ export function build({ tokensDir, outDir, bookPath = BOOK }) {
   writeFileSync(join(outDir, 'artifact/tokens.json'), JSON.stringify(artifact(resolved), null, 2) + '\n');
   writeFileSync(join(outDir, 'design-manual/color.json'), JSON.stringify(designManual(resolved), null, 2) + '\n');
   writeFileSync(join(outDir, 'artifact/README.md'), brandBook(readFileSync(bookPath, 'utf8'), resolved));
+  mkdirSync(join(outDir, 'fonts'), { recursive: true });
+  for (const f of readdirSync(FONTS, { recursive: true }))
+    if (f.endsWith('.ttf')) copyFileSync(join(FONTS, f), join(outDir, 'fonts', basename(f)));
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

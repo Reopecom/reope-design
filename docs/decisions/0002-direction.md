@@ -63,3 +63,12 @@ The mockups are drawn in a browser. Plan 2 checks these in real Revit, and a pro
 - warm grey beside Revit's own dark theme
 - the near-white main button in dark theme
 - the olive title bar line beside Revit's own window frame
+
+## Checked in Revit
+
+The owner looked at the check window in Revit 2025.5, light and dark, on 2026-12-17.
+
+- **Zero next to Ø at 11 px, and the slashed zero in schedule values:** changed. The owner does not want the slashed zero. Atkinson has no setting for it, so the font is now IBM Plex Sans, with IBM Plex Mono for code.
+- **Warm grey beside Revit's dark theme:** kept.
+- **Near-white main button in dark:** kept.
+- **Olive title bar line beside Revit's window frame:** kept.

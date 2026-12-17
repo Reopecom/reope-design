@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Built against Revit 2025 (.NET 10) for now. XAML and images are embedded resources, not BAML, so WarmBench can byte-load the assembly. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <LangVersion>7.3</LangVersion>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <IsPackable>false</IsPackable>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+    <RevitDir Condition="'$(RevitDir)' == ''">C:\Program Files\Autodesk\Revit 2025</RevitDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="RevitAPI" HintPath="$(RevitDir)\RevitAPI.dll" Private="false" />
+    <Reference Include="RevitAPIUI" HintPath="$(RevitDir)\RevitAPIUI.dll" Private="false" />
+    <ProjectReference Include="../../packages/wpf/Reope.Design.Wpf/Reope.Design.Wpf.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Page Remove="**/*.xaml" />
+    <EmbeddedResource Include="CheckWindow.xaml" LogicalName="CheckWindow.xaml" />
+    <EmbeddedResource Include="../../review/comps/reope-logo-small.png" LogicalName="reope-logo-small.png" />
+  </ItemGroup>
+</Project>

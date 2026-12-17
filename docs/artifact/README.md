@@ -96,14 +96,14 @@ Every text and background pair above passes WCAG 2.2 AA in both themes. The toke
 
 ## Type
 
-One font for every tool: **Atkinson Hyperlegible Next**, Regular (400) and SemiBold (600). **Atkinson Hyperlegible Mono** is for code, IDs and paths. Both have the SIL Open Font Licence and ship with the system, so tools work offline.
+One font for every tool: **IBM Plex Sans**, Regular (400) and SemiBold (600). **IBM Plex Mono** is for code, IDs and paths. Both have the SIL Open Font Licence and ship with the system, so tools work offline.
 
 - Hierarchy comes from size, weight and colour. There is no second display or serif face.
 - Base size is 13 px (`md`). Titles are 17 px (`xl`); key figures are 24 px (`3xl`), or 20 px (`2xl`) in compact density.
 - Use tabular numbers in tables and number fields: `font-variant-numeric: tabular-nums` on the web, `Typography.NumeralAlignment="Tabular"` in WPF.
 - Sentence case everywhere.
-- The font draws zero with a slash. It has no setting to turn the slash off. Ø is wider and its slash goes outside the letter.
-- The font has no arrows (← →), no ⌀, ∅, ✓, ′ or ″, and no micro sign µ. Use icons for arrows and checks, and Greek μ for micro.
+- Zero has no slash, so it is not mistaken for Ø.
+- The fonts have no ⌀ or ∅. Use Ø for diameter. Use icons for arrows and checks.
 
 ## Density
 
@@ -193,14 +193,26 @@ Tools use the semantic tokens: the names in [Token names](#token-names). Never t
 
 With no `data-theme`, the page follows the operating system's light or dark setting.
 
-**WPF.** `ReopeTokens` holds typed values: `Color`, `double` sizes in device-independent units, `TimeSpan` and `int`. The WPF package will build brushes, styles and a theme switch from them. Until then, read them directly:
+**WPF.** Reference `Reope.Design.Wpf` and theme the window. Standard controls pick up the styles; colours and sizes are resources named after the tokens.
 
 ```csharp
-using System.Windows.Media;
-using Reope.Design;
+window.ApplyReopeTheme();
+```
 
-var fill = new SolidColorBrush(ReopeTokens.Light.Accent);
-button.Height = ReopeTokens.Compact.ControlHeight;
+```xml
+<Border Background="{DynamicResource Reope.SurfaceRaisedBrush}">
+  <Button Content="Renumber" Style="{DynamicResource Reope.Button.Primary}" />
+</Border>
+```
+
+The logo is one image used as a mask, so it takes the theme's logo colour:
+
+```xml
+<Rectangle Width="16" Height="24" Fill="{DynamicResource Reope.LogoBrush}">
+  <Rectangle.OpacityMask>
+    <ImageBrush ImageSource="reope-logo-small.png" Stretch="Uniform" />
+  </Rectangle.OpacityMask>
+</Rectangle>
 ```
 
 **TypeScript.** For charts and scripts that need values, not CSS:
@@ -242,6 +254,5 @@ Every semantic token, with its name in CSS, C# and TypeScript and its value in e
 
 These are checked inside Revit in the next plan. A problem there reopens the pick.
 
-- The slashed zero next to Ø at 11 px. Clear in a WPF test window on 2026-12-14.
 - Warm grey next to Revit's own dark theme.
 - The near-white main button in dark theme.

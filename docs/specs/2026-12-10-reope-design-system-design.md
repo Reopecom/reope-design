@@ -120,7 +120,7 @@ One PR changes tokens, outputs, docs and skill together.
 
 ### 6.3 Typography
 
-- **One UI font** for every tool surface, OFL-licensed and bundled. **Atkinson Hyperlegible Next**, with Atkinson Hyperlegible Mono. Picked 2026-12-14 over IBM Plex Sans and Inter; still to be checked inside Revit.
+- **One UI font** for every tool surface, OFL-licensed and bundled. **IBM Plex Sans**, with IBM Plex Mono. Atkinson Hyperlegible Next was picked 2026-12-14 and replaced 2026-12-17, after the check inside Revit, because of its slashed zero.
 - Tabular numerals in tables and numeric fields. Sentence case in UI text (not the deck's uppercase).
 - A mono face for code, IDs and paths (the chosen family's mono, or a system mono fallback).
 - No second display or serif face. Hierarchy comes from size, weight and colour within the one family.

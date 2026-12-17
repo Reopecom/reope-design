@@ -19,7 +19,7 @@
 - Both themes and both densities (comfortable, compact) for every style. Compact is for panes docked in Revit.
 - Styles set defaults only. A tool that sets `Background` on one control still wins (no `Setter` in a template trigger that overrides a local value).
 - Button templates are custom: a flat border bound to the templated parent. The default template's triggers override `Background`.
-- Fonts load from embedded TTF streams: Atkinson Hyperlegible Next (Regular, SemiBold) and Atkinson Hyperlegible Mono. OFL.
+- Fonts load from embedded TTF streams: IBM Plex Sans (Regular, SemiBold) and IBM Plex Mono (Atkinson until the owner's Revit check, 2026-12-17). OFL.
 - Windows high contrast: when `SystemParameters.HighContrast` is true, styles fall back to `SystemColors` keys.
 - Focus: a 2 px ink outline (`focus-ring`, `focus-ring-width`, `focus-ring-offset`) on every focusable control, via `FocusVisualStyle`.
 - Look-and-feel calls are the owner's. Claude lists small details it decided.
@@ -53,7 +53,7 @@
   - `public static class ReopeResources { ResourceDictionary Build(ReopeThemeKind theme, ReopeDensity density); internal ResourceDictionary Build(ReopeThemeKind theme, ReopeDensity density, bool highContrast); }`. The public overload reads `SystemParameters.HighContrast`. Tests see internals through `InternalsVisibleTo`. Keys: `Reope.<Name>Brush` (frozen `SolidColorBrush`), `Reope.<Name>` (double), `Reope.FontSans`, `Reope.FontMono` (`FontFamily`).
   - `public static class WindowExtensions { void ApplyReopeTheme(this Window w, ReopeDensity density = Comfortable, bool lightOnly = false); void ApplyReopeTheme(this Application app, ReopeDensity density = Comfortable, bool lightOnly = false); }`
 
-- [ ] **Step 1.1: Write the failing node test** in `test/build.test.mjs`: `the WPF package holds no hex colour, font name or px value outside the generated file`. It reads every `*.cs` and `*.xaml` under `packages/wpf/Reope.Design.Wpf/` except `ReopeTokens.g.cs` and asserts no match for `/#[0-9a-fA-F]{6}\b|FromArgb|FromRgb|"Atkinson/`.
+- [ ] **Step 1.1: Write the failing node test** in `test/build.test.mjs`: `the WPF package holds no hex colour, font name or px value outside the generated file`. It reads every `*.cs` and `*.xaml` under `packages/wpf/Reope.Design.Wpf/` except `ReopeTokens.g.cs` and asserts no match for `/#[0-9a-fA-F]{6}\b|FromArgb|FromRgb|"IBM Plex/`.
 - [ ] **Step 1.2: Write the failing NUnit tests** in `ThemeTests.cs` (run on an STA thread):
   - `build_has_a_brush_for_every_colour_token`: for each public static field of `ReopeTokens.Light`, `Build(Light, Comfortable)` contains `Reope.<Field>Brush`, and the brush colour equals the field.
   - `dark_brushes_differ_from_light`: `Reope.SurfaceBrush` differs between `Build(Light,…)` and `Build(Dark,…)`.

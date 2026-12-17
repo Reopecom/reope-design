@@ -2,9 +2,9 @@
 const lineHeight = (px) => `${Math.ceil((parseFloat(px) * 1.4) / 4) * 4}px`;
 // The web files in fonts/ (see fonts/fonts.css). The artifact keeps them flat under fonts/.
 const fonts = [
-  ['Atkinson Hyperlegible Next', '400', 'AtkinsonHyperlegibleNext-Regular.woff2'],
-  ['Atkinson Hyperlegible Next', '600', 'AtkinsonHyperlegibleNext-SemiBold.woff2'],
-  ['Atkinson Hyperlegible Mono', '400', 'AtkinsonHyperlegibleMono-Regular.woff2'],
+  ['IBM Plex Sans', '400', 'IBMPlexSans-Regular.woff2'],
+  ['IBM Plex Sans', '600', 'IBMPlexSans-SemiBold.woff2'],
+  ['IBM Plex Mono', '400', 'IBMPlexMono-Regular.woff2'],
 ].map(([family, weight, file]) => ({ family, weight, style: 'normal', file: `fonts/${file}` }));
 
 export function artifact({ tokens, themes, densities }) {

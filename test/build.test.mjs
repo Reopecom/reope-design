@@ -19,6 +19,10 @@ test('writes the four outputs', () => {
   for (const f of ['reope-tokens.css', 'tokens.ts', 'ReopeTokens.g.cs', 'artifact/tokens.json']) assert.ok(existsSync(join(out, f)), f);
 });
 
+test('the three TTF files are copied to fonts/ for the WPF package', () => {
+  assert.deepEqual(readdirSync(join(out, 'fonts')).sort(), ['IBMPlexMono-Regular.ttf', 'IBMPlexSans-Regular.ttf', 'IBMPlexSans-SemiBold.ttf']);
+});
+
 test('css has light, dark and prefers-color-scheme blocks with every semantic token', () => {
   const css = read('reope-tokens.css');
   assert.match(css, /:root, \[data-theme="light"\] \{/);
@@ -58,9 +62,9 @@ test('artifact tokens use the list shape with legal names and hex colours', () =
 test('artifact tokens list the bundled web fonts, shadows and row heights', () => {
   const a = JSON.parse(read('artifact/tokens.json'));
   assert.deepEqual(a.type.fonts.map((f) => `${f.family} ${f.weight} ${f.file}`), [
-    'Atkinson Hyperlegible Next 400 fonts/AtkinsonHyperlegibleNext-Regular.woff2',
-    'Atkinson Hyperlegible Next 600 fonts/AtkinsonHyperlegibleNext-SemiBold.woff2',
-    'Atkinson Hyperlegible Mono 400 fonts/AtkinsonHyperlegibleMono-Regular.woff2',
+    'IBM Plex Sans 400 fonts/IBMPlexSans-Regular.woff2',
+    'IBM Plex Sans 600 fonts/IBMPlexSans-SemiBold.woff2',
+    'IBM Plex Mono 400 fonts/IBMPlexMono-Regular.woff2',
   ]);
   const bundled = readdirSync(join(root, 'fonts'), { recursive: true }).map((p) => basename(p));
   for (const f of a.type.fonts) assert.ok(bundled.includes(basename(f.file)), f.file);
@@ -94,7 +98,7 @@ test('C# scales have WPF types: double for sizes, TimeSpan, int, font names with
   assert.match(cs, /public const double TextSizeMd = 13;/);
   assert.match(cs, /public static readonly TimeSpan DurationFast = TimeSpan\.FromMilliseconds\(150\);/);
   assert.match(cs, /public const int ZIndexDialog = 30;/);
-  assert.match(cs, /public const string FontSans = "Atkinson Hyperlegible Next, Segoe UI";/);
+  assert.match(cs, /public const string FontSans = "IBM Plex Sans, Segoe UI";/);
   assert.match(cs, /EasingStandard = \(0\.2, 0, 0, 1\);/);
   assert.match(cs, /ShadowCard = \(0, 1, 3, Color\.FromArgb\(0x12, 0x00, 0x00, 0x00\)\);/);
   assert.doesNotMatch(cs, /= "\d+(px|ms)"/, 'no CSS strings left');
@@ -162,4 +166,23 @@ test('the page brand book lists every semantic token with its CSS, C# and TS nam
     assert.ok(row.includes(`\`${toCSharpName(t.name)}\``) && row.includes(`\`${toCamel(t.name)}\``), `${t.name} names`);
   }
   assert.ok(!md.includes('--reope-neutral-light-1`'), 'primitives stay out of the table');
+});
+
+test('the WPF package holds no hex colour, font name or px value outside the generated file', () => {
+  const dir = join(root, 'packages/wpf/Reope.Design.Wpf');
+  const files = readdirSync(dir, { recursive: true }).filter((f) => /\.(cs|xaml)$/.test(f) && !/(^|[\\/])(bin|obj)[\\/]/.test(f) && basename(f) !== 'ReopeTokens.g.cs');
+  assert.ok(files.length, 'package sources found');
+  for (const f of files) assert.doesNotMatch(readFileSync(join(dir, f), 'utf8'), /#[0-9a-fA-F]{6}\b|FromArgb|FromRgb|"IBM Plex/, f);
+});
+
+test('the WPF package packs for both targets', { skip: !hasDotnet }, () => {
+  build({ tokensDir: join(root, 'tokens'), outDir: join(root, 'dist') });
+  const nuget = mkdtempSync(join(tmpdir(), 'reope-nuget-'));
+  const run = spawnSync('dotnet', ['pack', join(root, 'packages/wpf/Reope.Design.Wpf'), '-o', nuget], { encoding: 'utf8' });
+  assert.equal(run.status, 0, run.stdout);
+  const pkg = join(nuget, 'Reope.Design.Wpf.1.0.0-preview.1.nupkg');
+  assert.ok(existsSync(pkg), readdirSync(nuget).join(', '));
+  // A nupkg is a zip, and a zip stores its file names uncompressed.
+  const zip = readFileSync(pkg).toString('latin1');
+  for (const f of ['lib/net48/Reope.Design.Wpf.dll', 'lib/net8.0-windows7.0/Reope.Design.Wpf.dll', 'README.md', 'licenses/IBM-Plex-OFL.txt']) assert.ok(zip.includes(f), f);
 });
