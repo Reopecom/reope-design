@@ -43,7 +43,7 @@ A tool with its own hard-coded colours looks broken in dark. Adopt it in two ste
 
 ## Styles
 
-Applied by default: `Button`, `TextBox`, `PasswordBox`, `ComboBox`, `CheckBox`, `RadioButton`, `Label`, `ListBox`, `ListView` (with a `GridView`), `TreeView`, `DataGrid`, `TabControl`, `ProgressBar`, `ScrollBar`, `ToolTip`. A value you set on a control wins over the style.
+Applied by default: `Button`, `TextBox`, `PasswordBox`, `ComboBox`, `CheckBox`, `RadioButton`, `Label`, `ListBox`, `ListView`, `TreeView`, `DataGrid`, `TabControl`, `ProgressBar`, `ScrollBar`, `ToolTip`. A value you set on a control wins over the style.
 
 By key (constants on `ReopeStyles`):
 
@@ -61,6 +61,5 @@ A number with a range and a unit is `NumberBox` (`Minimum`, `Maximum`, `Unit`).
 ## Notes
 
 - A check box column in a `DataGrid`: use a `DataGridTemplateColumn` holding a `CheckBox`. `DataGridCheckBoxColumn` brings its own style and ignores this one.
-- A `ListView` without a `GridView` needs its own item style.
 - Windows high contrast is read when a window is themed. A window that is already open keeps its colours until it is reopened.
 - The gallery in `gallery/` shows every control in every state.

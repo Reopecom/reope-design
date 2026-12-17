@@ -288,6 +288,40 @@ namespace Reope.Design.Wpf.Tests
             Assert.That(box.GetRectFromCharacterIndex(0).X, Is.InRange(8, 12));
         }
 
+        [Test]
+        public void listview_without_a_gridview_shows_its_items()
+        {
+            var view = new ListView { Width = 200, Height = 100 };
+            view.Items.Add("Supply 100");
+            Render(view);
+            Assert.That(Find<TextBlock>(view).Any(t => t.Text == "Supply 100"));
+        }
+
+        [Test]
+        public void selected_tree_item_uses_the_text_colour_for_selection()
+        {
+            var item = new TreeViewItem { Header = "node", IsSelected = true };
+            var tree = new TreeView { Width = 200, Height = 100 };
+            tree.Items.Add(item);
+            var host = new StackPanel { Resources = new ResourceDictionary() };
+            host.Resources.MergedDictionaries.Add(ReopeResources.Build(ReopeThemeKind.Light, ReopeDensity.Comfortable, true));
+            host.Resources.MergedDictionaries.Add(ReopeResources.Controls());
+            host.Children.Add(tree);
+            Layout(host);
+            Assert.That(Of(item.Foreground), Is.EqualTo(SystemColors.HighlightTextColor));
+        }
+
+        [TestCase(typeof(CheckBox))]
+        [TestCase(typeof(RadioButton))]
+        public void long_toggle_label_wraps(System.Type type)
+        {
+            var text = new TextBlock { Text = "Skip elements that already have a number from an earlier run of the tool", TextWrapping = TextWrapping.Wrap };
+            var toggle = (ContentControl)System.Activator.CreateInstance(type);
+            toggle.Content = text;
+            Render(toggle);
+            Assert.That(text.ActualHeight, Is.GreaterThan(30));
+        }
+
         [TestCase(ReopeStyles.MessageDanger)]
         [TestCase(ReopeStyles.MessageWarning)]
         public void messages_render(string style)
