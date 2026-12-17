@@ -50,7 +50,7 @@ textarea { height: auto; padding: var(--reope-space-1-5) var(--reope-space-2); r
 input[type="checkbox"], input[type="radio"] { width: var(--reope-icon-size-sm); height: var(--reope-icon-size-sm); margin: 0; accent-color: var(--reope-accent); flex: none; }
 .check { display: flex; align-items: center; gap: var(--reope-space-2); min-height: var(--reope-target-min); }
 .field { display: grid; gap: var(--reope-space-1); min-width: 0; align-content: start; }
-.field > span:first-child { color: var(--reope-text-muted); font-size: var(--reope-text-size-sm); }
+.field > :first-child:is(span, label) { color: var(--reope-text-muted); font-size: var(--reope-text-size-sm); }
 .suffix { display: flex; align-items: center; gap: var(--reope-space-2); }
 .field .error { display: flex; gap: var(--reope-space-1-5); align-items: flex-start; color: var(--reope-danger-text); font-size: var(--reope-text-size-sm); }
 .field .error .i { width: var(--reope-icon-size-sm); height: var(--reope-icon-size-sm); margin-top: 1px; }
@@ -121,6 +121,34 @@ tbody tr.issue:hover { background: transparent; }
 .scrim { position: fixed; inset: 0; z-index: var(--reope-z-index-dialog); display: grid; place-items: center; padding: var(--reope-space-4); background: var(--reope-scrim); }
 .dialog { /* px: dialog width */ width: min(400px, 100%); display: grid; gap: var(--reope-space-3); padding: var(--reope-space-4); border: 1px solid var(--reope-border); border-radius: var(--reope-radius-lg); background: var(--reope-surface-raised); box-shadow: var(--reope-shadow-popover); }
 .dialog .actions { justify-content: flex-end; }
+/* The native dialog (Dialog, Confirm, a modal Onboarding): the same card, with the scrim as its backdrop. */
+dialog.dialog { color: var(--reope-text); max-height: calc(100% - 2 * var(--reope-space-4)); overflow: auto; }
+dialog.dialog:not([open]) { display: none; }
+dialog.dialog::backdrop { background: var(--reope-scrim); }
+
+/* Menu: a popover under the button that opens it; it flips above when there is no room below. */
+.menu { /* px: menu minimum width */ min-width: 160px; padding: var(--reope-space-1); border: 1px solid var(--reope-border); border-radius: var(--reope-radius-md); background: var(--reope-surface-raised); color: var(--reope-text); box-shadow: var(--reope-shadow-popover); }
+@supports (position-area: block-end) {
+  .menu { margin: 0; position-area: block-end span-inline-start; position-try-fallbacks: flip-block; }
+}
+.menu:popover-open { display: grid; gap: 2px; }
+.menu button { justify-content: flex-start; width: 100%; border-color: transparent; background: transparent; }
+.menu button:focus { background: var(--reope-control-hover); }
+.menu button.danger-text { color: var(--reope-danger-text); }
+
+/* Tabs: an ink line under the selected tab. The row scrolls sideways in a narrow pane. */
+.tabs [role="tablist"] { display: flex; gap: var(--reope-space-1); border-bottom: 1px solid var(--reope-border); overflow-x: auto; scrollbar-width: none; }
+.tabs [role="tab"] { flex: none; padding: 0 var(--reope-space-2); border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: transparent; }
+.tabs [role="tab"]:focus-visible { outline-offset: calc(-1 * var(--reope-focus-ring-width)); }
+.tabs [role="tab"][aria-selected="true"] { border-bottom-color: var(--reope-text); font-weight: var(--reope-font-weight-semibold); }
+.tabs [role="tabpanel"] { padding-top: var(--reope-space-3); }
+
+/* Onboarding: a few short steps in a card at the top of a pane, or in a dialog. The app decides when it shows. */
+.onboarding { display: grid; gap: var(--reope-space-2); align-content: start; }
+.group.onboarding > header { margin-bottom: 0; }
+.step-count { color: var(--reope-text-muted); font-size: var(--reope-text-size-sm); }
+.onboarding-actions { flex: 1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--reope-space-2); }
+.onboarding-actions .end { margin-left: auto; display: flex; gap: var(--reope-space-2); }
 .empty { display: grid; justify-items: center; align-content: center; gap: var(--reope-space-2); text-align: center; padding: var(--reope-space-4); }
 .empty p { max-width: 44ch; color: var(--reope-text-muted); }
 .actions { display: flex; flex-wrap: wrap; gap: var(--reope-space-2); }
@@ -219,6 +247,8 @@ td input:hover, td input:focus { border-color: var(--reope-border-strong); backg
   .cat-teal { --hc-fill: Canvas; }
   .day i, .legend i, .tip i { forced-color-adjust: none; background: var(--hc-fill); outline: 1px solid CanvasText; outline-offset: -1px; }
   .selbar, .said { outline: 1px solid CanvasText; }
+  .tabs [role="tab"] { border-bottom-color: Canvas; }
+  .tabs [role="tab"][aria-selected="true"] { border-bottom-color: Highlight; }
   .side a[aria-current] { outline: 1px solid CanvasText; }
   button.primary, button.danger, :is(input, select, textarea)[aria-invalid="true"] { border-width: 2px; }
   progress { forced-color-adjust: none; background: Canvas; outline: 1px solid CanvasText; }
