@@ -12,6 +12,9 @@ namespace Reope.Design.WebView.WarmBench
     /// </summary>
     sealed class WebViewHost : IDisposable
     {
+        /// <summary>True once the "new" page has run its DOMContentLoaded.</summary>
+        public const string Loaded = "!!(window.seen && seen.loadSurface)";
+
         readonly Thread thread;
         Window window;
         WebView2UserControl view;

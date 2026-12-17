@@ -13,5 +13,7 @@
     <PackageReference Include="NUnit" Version="4.3.2" />
     <PackageReference Include="NUnit3TestAdapter" Version="5.0.0" />
     <ProjectReference Include="../csharp/Reope.Design.WebView.csproj" />
+    <!-- One test assembly for the package: the other pairs' tests live beside their pair. -->
+    <Compile Include="../../progress/csharp.Tests/*.cs" />
   </ItemGroup>
 </Project>

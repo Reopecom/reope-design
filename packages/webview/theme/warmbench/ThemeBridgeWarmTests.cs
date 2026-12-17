@@ -7,8 +7,6 @@ namespace Reope.Design.WebView.WarmBench
     [TestFixture]
     public class ThemeBridgeWarmTests : RevitTestBase
     {
-        const string Loaded = "!!(window.seen && seen.loadSurface)";
-
         [SetUp]
         public void Reset() => ReopeTheme.Set(ReopeThemeKind.Light);
 
@@ -21,7 +19,7 @@ namespace Reope.Design.WebView.WarmBench
             ReopeTheme.Set(ReopeThemeKind.Dark);
             using (var host = new WebViewHost("new"))
             {
-                host.Until(Loaded);
+                host.Until(WebViewHost.Loaded);
                 var dark = Reope.Design.ReopeTokens.Dark.Surface;
                 // data-theme too: an OS in dark mode would give the dark surface even with no theme from Revit.
                 Assert.That(host.Eval("seen.loadTheme"), Is.EqualTo("\"dark\""));
@@ -34,7 +32,7 @@ namespace Reope.Design.WebView.WarmBench
         {
             using (var host = new WebViewHost("new"))
             {
-                host.Until(Loaded);
+                host.Until(WebViewHost.Loaded);
                 ReopeTheme.Set(ReopeThemeKind.Dark);
                 host.Until("document.documentElement.dataset.theme === 'dark'");
                 ReopeTheme.Set(ReopeThemeKind.Light);
@@ -47,11 +45,11 @@ namespace Reope.Design.WebView.WarmBench
         {
             using (var host = new WebViewHost("new"))
             {
-                host.Until(Loaded);
+                host.Until(WebViewHost.Loaded);
                 host.Undock();
                 ReopeTheme.Set(ReopeThemeKind.Dark);
                 host.Dock();
-                host.Until(Loaded);
+                host.Until(WebViewHost.Loaded);
                 Assert.That(host.Eval("seen.loadTheme"), Is.EqualTo("\"dark\""), "the rebuilt page loaded in the old theme");
                 ReopeTheme.Set(ReopeThemeKind.Light);
                 host.Until("document.documentElement.dataset.theme === 'light'");
@@ -63,7 +61,8 @@ namespace Reope.Design.WebView.WarmBench
         {
             using (var host = new WebViewHost("old"))
             {
-                host.Until("!!window.seen && document.readyState === 'complete'");
+                // The theme the bridge sends when the page loads, then the change.
+                host.Until("!!window.seen && seen.received.includes('$theme {\"theme\":\"light\"}')");
                 ReopeTheme.Set(ReopeThemeKind.Dark);
                 host.Until("seen.received.includes('$theme {\"theme\":\"dark\"}')");
                 Assert.That(host.Eval("seen.errors"), Is.EqualTo("[]"));

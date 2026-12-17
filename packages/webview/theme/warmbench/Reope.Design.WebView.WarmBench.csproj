@@ -16,6 +16,7 @@
     <Reference Include="RevitAPIUI" HintPath="$(RevitDir)\RevitAPIUI.dll" Private="false" />
     <ProjectReference Include="../../../../../WarmBench/src/WarmBench.Contracts/WarmBench.Contracts.csproj" />
     <ProjectReference Include="../csharp/Reope.Design.WebView.csproj" />
+    <Compile Include="../../progress/warmbench/*.cs" />
   </ItemGroup>
   <ItemGroup>
     <!-- Served by WebViewCore from this assembly: file:///EmbeddedAssets/<page>. -->

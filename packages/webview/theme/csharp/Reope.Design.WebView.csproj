@@ -18,5 +18,7 @@
     <!-- build: WebViewCore's targets build and embed frontends, which this library has none of. -->
     <PackageReference Include="WebViewCore" Version="2.3.0" ExcludeAssets="build" />
     <ProjectReference Include="../../../wpf/Reope.Design.Wpf/Reope.Design.Wpf.csproj" />
+    <!-- One package for all pairs: each pair's C# half lives beside its pair. -->
+    <Compile Include="../../progress/csharp/*.cs" />
   </ItemGroup>
 </Project>
