@@ -1,6 +1,6 @@
 // Resolves tokens/, fails on contrast or naming problems, and writes every platform output to dist/.
-import { mkdirSync, writeFileSync, readFileSync, readdirSync, copyFileSync } from 'node:fs';
-import { basename, join } from 'node:path';
+import { mkdirSync, writeFileSync, readFileSync, readdirSync, copyFileSync, existsSync } from 'node:fs';
+import { basename, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { resolveTokens } from './resolve.mjs';
 import { checkContrast } from './contrast.mjs';
@@ -12,6 +12,8 @@ import { artifact } from './formats/artifact.mjs';
 import { designManual } from './formats/design-manual.mjs';
 import { brandBook } from './formats/brand-book.mjs';
 import { reopeCss, FONTS as WEB_FONTS } from './formats/web.mjs';
+import { standalonePreview } from './formats/preview.mjs';
+import { designMd } from './formats/design-md.mjs';
 
 const BOOK = fileURLToPath(new URL('../docs/artifact/README.md', import.meta.url));
 const MANUAL = fileURLToPath(new URL('../docs/manual', import.meta.url));
@@ -20,7 +22,7 @@ const WEB = fileURLToPath(new URL('../packages/web', import.meta.url));
 const LUCIDE = fileURLToPath(new URL('../node_modules/lucide-static', import.meta.url));
 const LOGO = fileURLToPath(new URL('../review/comps/reope-logo-small.png', import.meta.url));
 
-export function build({ tokensDir, outDir, bookPath = BOOK, manualDir = MANUAL, webOutDir }) {
+export function build({ tokensDir, outDir, bookPath = BOOK, manualDir = MANUAL, webOutDir, previewsDir, designDir }) {
   const resolved = resolveTokens(tokensDir);
   const pairs = JSON.parse(readFileSync(join(tokensDir, 'contrast-pairs.json'), 'utf8'));
   const failures = checkContrast(resolved, pairs);
@@ -43,6 +45,30 @@ export function build({ tokensDir, outDir, bookPath = BOOK, manualDir = MANUAL, 
   for (const f of readdirSync(FONTS, { recursive: true }))
     if (f.endsWith('.ttf')) copyFileSync(join(FONTS, f), join(outDir, 'fonts', basename(f)));
   if (webOutDir) buildWeb(resolved, webOutDir);
+  if (previewsDir) buildPreviews(previewsDir, webOutDir, join(outDir, 'artifact/components'));
+  if (designDir) for (const [f, text] of Object.entries(designFiles(resolved))) {
+    mkdirSync(dirname(join(designDir, f)), { recursive: true });
+    writeFileSync(join(designDir, f), text);
+  }
+}
+
+// artifact/components/<Name>/preview.html: each component preview page with everything it loads inlined.
+// previews.js comes from the vite build, so `npm run build` runs vite first.
+function buildPreviews(previewsDir, webDir, dir) {
+  if (!existsSync(join(webDir, 'previews.js'))) throw new Error(`${join(webDir, 'previews.js')} is missing: run vite build first`);
+  const css = readFileSync(join(webDir, 'reope.css'), 'utf8'), script = readFileSync(join(webDir, 'previews.js'), 'utf8');
+  const font = (f) => readFileSync(join(webDir, 'fonts', f));
+  // Component pages only: their names start with a capital, as the component does. Mockups like onboarding-toolmaker stay out.
+  for (const f of readdirSync(previewsDir).filter((f) => /^[A-Z]\w*\.html$/.test(f))) {
+    mkdirSync(join(dir, f.slice(0, -5)), { recursive: true });
+    writeFileSync(join(dir, f.slice(0, -5), 'preview.html'), standalonePreview(readFileSync(join(previewsDir, f), 'utf8'), { css, script, font }));
+  }
+}
+
+// DESIGN.md and .impeccable/design.json at the repo root, for Impeccable and other agents.
+export function designFiles(resolved) {
+  const components = readFileSync(join(MANUAL, '03-components.md'), 'utf8');
+  return designMd(resolved, { book: readFileSync(BOOK, 'utf8'), components });
 }
 
 // packages/web/dist: the self-contained reope.css with its font files and licences, and the tokens module.
@@ -62,8 +88,8 @@ function buildWeb(resolved, dir) {
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   try {
-    build({ tokensDir: 'tokens', outDir: 'dist', webOutDir: join(WEB, 'dist') });
-    console.log('Built dist/ and packages/web/dist/');
+    build({ tokensDir: 'tokens', outDir: 'dist', webOutDir: join(WEB, 'dist'), previewsDir: join(WEB, 'previews'), designDir: '.' });
+    console.log('Built dist/, packages/web/dist/, DESIGN.md and .impeccable/design.json');
   } catch (e) {
     console.error(e.message);
     process.exit(1);

@@ -2,7 +2,8 @@
 // ReopePreviews.show('<Name>'); ?density=compact switches density. The ToolMaker mockup is in toolmaker.tsx.
 import { render, type ComponentChildren } from 'preact';
 import { useState } from 'preact/hooks';
-import { Button, Checkbox, Confirm, Dialog, EmptyState, Field, FirstRunBanner, HelpDrawer, Menu, Message, Onboarding, Select, Table, Tabs, type Step } from '../src/preact';
+import { Button, Checkbox, Confirm, Dialog, EmptyState, Field, FirstRunBanner, HelpDrawer, Icon, Menu, Message, Onboarding, Select, Table, Tabs, type Step } from '../src/preact';
+import icons from '../src/icons.json';
 
 export { toolmaker } from './toolmaker';
 
@@ -43,6 +44,17 @@ function DialogStates() {
       <Confirm open={open === 'confirm'} title="Delete the setup “Room numbers to doors”?" text="It is removed from this computer, and the 2 tasks that use it stop running. You can't undo this."
         action="Delete setup" onConfirm={() => setOpen('')} onCancel={() => setOpen('')} />
     </>
+  );
+}
+
+function ConfirmStates() {
+  const [open, setOpen] = useState(false);
+  return (
+    <State name="Closed: the button that opens it">
+      <Button onClick={() => setOpen(true)}>Delete setup…</Button>
+      <Confirm open={open} title="Delete the setup “Room numbers to doors”?" text="It is removed from this computer, and the 2 tasks that use it stop running. You can't undo this."
+        action="Delete setup" onConfirm={() => setOpen(false)} onCancel={() => setOpen(false)} />
+    </State>
   );
 }
 
@@ -154,7 +166,13 @@ const previews: Record<string, () => ComponentChildren> = {
       <Checkbox label="Disabled" disabled />
     </div>
   ),
+  Icon: () => (
+    <State name="Every icon in reope.css, by name">
+      {icons.map((n) => <span key={n} class="tag" style={{ gap: 'var(--reope-space-1-5)' }}><Icon name={n} />{n}</span>)}
+    </State>
+  ),
   Dialog: () => <DialogStates />,
+  Confirm: () => <ConfirmStates />,
   Menu: () => (
     <State name="Closed; open it with its button or the keyboard">
       <span>Room numbers to doors</span>

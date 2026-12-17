@@ -5,7 +5,7 @@ Impeccable reviews and improves a UI with `/impeccable` commands.
 ### Set up a repository
 
 1. Run `/impeccable init`. It writes `PRODUCT.md`. Answer its questions yourself. Do not let it guess.
-2. Do not run `/impeccable document`. `DESIGN.md` and `.impeccable/design.json` come from this system's tokens. The generator is not built yet.
+2. Do not run `/impeccable document`. `DESIGN.md` and `.impeccable/design.json` come from this system's tokens. Copy both from the `reope-design` repository, where `npm run build` writes them. Do not edit them.
 3. Commit `PRODUCT.md`, `DESIGN.md`, `.impeccable/config.json`, `.impeccable/design.json` and `.impeccable/critique/ignore.md`.
 
 ### Improve a tool

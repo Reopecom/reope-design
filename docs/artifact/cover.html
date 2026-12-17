@@ -4,20 +4,20 @@
 <head>
 <meta charset="utf-8">
 <style>
-  html, body { margin: 0; background: var(--surface); }
-  .cover { position: relative; width: 960px; height: 288px; overflow: hidden; background: var(--surface); }
+  html, body { margin: 0; background: var(--surface, #f4f4f2); }
+  .cover { position: relative; width: 960px; height: 288px; overflow: hidden; background: var(--surface, #f4f4f2); }
   svg { position: absolute; inset: 0; }
-  .olive { fill: var(--brand-olive); }
-  .burgundy { fill: var(--brand-burgundy); }
-  .gold { fill: var(--brand-gold); }
-  .ink { fill: var(--accent); }
-  .tint { fill: var(--olive-light-6); }
-  .card { fill: var(--surface-raised); stroke: var(--border); stroke-width: 1; }
-  .block { rx: var(--radius-lg); }
-  .unit { rx: var(--radius-sm); }
+  .olive { fill: var(--brand-olive, #8b7d3b); }
+  .burgundy { fill: var(--brand-burgundy, #7d2a3e); }
+  .gold { fill: var(--brand-gold, #cf8a29); }
+  .ink { fill: var(--accent, #211f1b); }
+  .tint { fill: var(--olive-light-6, #e3d594); }
+  .card { fill: var(--surface-raised, #ffffff); stroke: var(--border, #d7d4ce); stroke-width: 1; }
+  .block { rx: var(--radius-lg, 8px); }
+  .unit { rx: var(--radius-sm, 4px); }
   .name { position: absolute; left: 48px; bottom: 40px; max-width: 440px; }
-  h1 { margin: 0; font: 600 88px/0.92 var(--font-sans); color: var(--text); }
-  p { margin: 12px 0 0; font: 400 14px/20px var(--font-sans); color: var(--text-muted); }
+  h1 { margin: 0; font: 600 88px/0.92 var(--font-sans, "IBM Plex Sans", "Segoe UI", system-ui, sans-serif); color: var(--text, #211f1b); }
+  p { margin: 12px 0 0; font: 400 14px/20px var(--font-sans, "IBM Plex Sans", "Segoe UI", system-ui, sans-serif); color: var(--text-muted, #4f4d48); }
 </style>
 </head>
 <body>

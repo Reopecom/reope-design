@@ -4,7 +4,8 @@ import { mkdtempSync, readFileSync, existsSync, readdirSync, writeFileSync, cpSy
 import { spawnSync } from 'node:child_process';
 import { join, basename } from 'node:path';
 import { tmpdir } from 'node:os';
-import { build } from '../build/build.mjs';
+import { build as vite } from 'vite';
+import { build, designFiles } from '../build/build.mjs';
 import { resolveTokens } from '../build/resolve.mjs';
 import { toCSharpName, toCamel } from '../build/names.mjs';
 
@@ -258,4 +259,61 @@ test('font weights reach every output', () => {
   assert.match(read('reope-tokens.css'), /--reope-font-weight-semibold: 600;/);
   assert.match(read('tokens.ts'), /fontWeightSemibold: 600,/);
   assert.match(read('ReopeTokens.g.cs'), /public const int FontWeightSemibold = 600;/);
+});
+
+// Plan 5, Task 2: component previews for the artifact, and a cover that renders outside it (R21-F27).
+const exported = [...readFileSync(join(root, 'packages/web/src/preact/index.ts'), 'utf8').matchAll(/^export \{([^}]*)\}/gm)]
+  .flatMap((m) => m[1].split(',')).map((s) => s.trim()).filter((s) => s && !s.startsWith('type '));
+const artifactOut = mkdtempSync(join(tmpdir(), 'reope-artifact-'));
+const webOut = mkdtempSync(join(tmpdir(), 'reope-web-'));
+await vite({ configFile: join(root, 'packages/web/vite.config.mjs'), build: { outDir: webOut }, logLevel: 'silent' });
+build({ tokensDir: join(root, 'tokens'), outDir: artifactOut, webOutDir: webOut, previewsDir: join(root, 'packages/web/previews') });
+const preview = (n) => readFileSync(join(artifactOut, 'artifact/components', n, 'preview.html'), 'utf8');
+
+test('every_preact_component_has_an_artifact_preview', () => {
+  assert.ok(exported.length >= 15, exported.join(', '));
+  for (const n of exported) {
+    assert.ok(existsSync(join(artifactOut, 'artifact/components', n, 'preview.html')), n);
+    assert.ok(preview(n).includes(`ReopePreviews.show('${n}')`), `${n} shows itself`);
+  }
+});
+
+test('previews_are_self_contained', () => {
+  for (const n of exported) {
+    const page = preview(n);
+    assert.doesNotMatch(page, /\s(?:href|src)\s*=\s*(?!["']?(?:data:|#))/i, `${n}: a relative href or src`);
+    assert.doesNotMatch(page, /url\(\s*(?!["']?data:)/, `${n}: a url() outside data:`);
+    assert.match(page, /@font-face[^}]*url\("data:font\/woff2;base64,/, `${n}: fonts inlined`);
+    assert.match(page, /ReopePreviews/, `${n}: script inlined`);
+  }
+});
+
+test('cover_renders_without_artifact_runtime', () => {
+  const cover = readFileSync(join(root, 'docs/artifact/cover.html'), 'utf8');
+  const tokens = resolveTokens(join(root, 'tokens')).tokens;
+  const uses = [...cover.matchAll(/var\(\s*--([\w-]+)\s*(?:,\s*([^)]*))?\)/g)];
+  assert.ok(uses.length, 'cover uses tokens');
+  // The fallback is the token's light value, so the cover looks the same outside the artifact.
+  for (const [, name, fallback] of uses) {
+    const t = tokens.find((t) => t.name === name);
+    assert.ok(t, `--${name} is a token`);
+    assert.equal(fallback?.trim(), String(typeof t.value === 'object' ? t.value.light : t.value), `--${name} fallback`);
+  }
+});
+
+// Plan 5, Task 4: DESIGN.md and its Impeccable sidecar come from the tokens.
+test('design_md_matches_generated', () => {
+  for (const [f, text] of Object.entries(designFiles(resolveTokens(join(root, 'tokens')))))
+    assert.equal(readFileSync(join(root, f), 'utf8'), text, `${f} differs from a fresh build: run npm run build, never edit it`);
+});
+
+test('design_json_lists_every_semantic_colour', () => {
+  const { colorMeta } = JSON.parse(readFileSync(join(root, '.impeccable/design.json'), 'utf8')).extensions;
+  const md = readFileSync(join(root, 'DESIGN.md'), 'utf8');
+  for (const t of semantic.filter((t) => t.type === 'color')) {
+    for (const [key, value] of [[t.name, t.value.light], [`${t.name}-dark`, t.value.dark]]) {
+      assert.ok(colorMeta[key], `colorMeta ${key}`);
+      assert.ok(md.includes(`\n  ${key}: "${value}"\n`), `DESIGN.md colors ${key}`);
+    }
+  }
 });
