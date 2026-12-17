@@ -31,17 +31,24 @@ Object.assign(HTMLElement.prototype, {
   togglePopover(this: HTMLElement) { toggle(this, !this.hasAttribute('data-popover-open')); },
 });
 
-// The browser's Escape: cancel on the top modal dialog, light dismiss on an open popover.
+// The browser's Escape: light dismiss on an open popover, else cancel on the top modal dialog. The dialog's cancel is
+// a default action, as in the browser: it comes after the keydown has gone through the page, and only if no one
+// cancelled it, so stopping propagation alone does not keep a dialog open.
 document.addEventListener('keydown', (e) => {
-  if (e.key !== 'Escape') return;
+  if (e.key !== 'Escape' || e.defaultPrevented) return;
   const pop = document.querySelector<HTMLElement>('[data-popover-open]');
   if (pop) return toggle(pop, false);
-  const dialog = [...document.querySelectorAll('dialog[open]')].pop() as HTMLDialogElement | undefined;
-  if (!dialog) return;
-  const cancel = new Event('cancel', { cancelable: true });
-  dialog.dispatchEvent(cancel);
-  if (!cancel.defaultPrevented) dialog.close();
 });
+window.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape' || document.querySelector('[data-popover-open]')) return;
+  queueMicrotask(() => {
+    const dialog = [...document.querySelectorAll('dialog[open]')].pop() as HTMLDialogElement | undefined;
+    if (!dialog || e.defaultPrevented) return;
+    const cancel = new Event('cancel', { cancelable: true });
+    dialog.dispatchEvent(cancel);
+    if (!cancel.defaultPrevented) dialog.close();
+  });
+}, true);
 // A popovertarget button toggles its popover, as in the browser.
 document.addEventListener('click', (e) => {
   const id = (e.target as Element).closest?.('[popovertarget]')?.getAttribute('popovertarget');

@@ -38,6 +38,7 @@ namespace Reope.Design.Gallery
             Add(tabs, "Progress and messages", Progress());
             Add(tabs, "Dialogs", Dialogs());
             Add(tabs, "Title bars", TitleBars());
+            Add(tabs, "First run and help", FirstRun());
 
             var root = new DockPanel();
             root.SetResourceReference(Panel.BackgroundProperty, "Reope.SurfaceBrush");
@@ -201,6 +202,40 @@ namespace Reope.Design.Gallery
             page.Children.Add(Frame("Renumber ducts (sample tool window)", new TextBlock { Text = "Tool content", Margin = new Thickness(16) }));
             page.Children.Add(Frame("Pick a level (sample dialog)", new TextBlock { Text = "Dialog content", Margin = new Thickness(16) }));
             return page;
+        }
+
+        // The same text for the banner and the drawer, as a tool gives both.
+        const string Does = "Renumbers the selected ducts by level and system.";
+        const string Changes = "Changes the Mark of each duct. Undo in Revit takes the numbers back.";
+        static readonly Uri Docs = new Uri("https://docs.example.com/renumber-ducts#numbers");
+
+        static StackPanel FirstRun()
+        {
+            var page = new StackPanel();
+            var banner = new FirstRunBanner { IsOpen = true, Does = Does, Changes = Changes };
+            var again = new Button { Content = "Show the banner again", HorizontalAlignment = HorizontalAlignment.Left, Visibility = Visibility.Collapsed };
+            banner.Dismissed += (s, e) => again.Visibility = Visibility.Visible;
+            again.Click += (s, e) => { banner.IsOpen = true; again.Visibility = Visibility.Collapsed; };
+            var first = new StackPanel { Width = 320, HorizontalAlignment = HorizontalAlignment.Left };
+            first.Children.Add(banner);
+            first.Children.Add(again);
+            page.Children.Add(Card("First run, at the narrowest pane (sample)", first));
+            page.Children.Add(Row(State("Help or F1 opens the drawer", Tool(false)), State("Drawer open", Tool(true))));
+            return page;
+        }
+
+        // A tool at the narrowest pane: title bar with Help, and the drawer over the content below it.
+        static UIElement Tool(bool open)
+        {
+            var body = new Grid { Height = 220 };
+            var content = new StackPanel { Margin = new Thickness(16) };
+            content.Children.Add(new TextBox { Text = "D-0100", Width = 120, HorizontalAlignment = HorizontalAlignment.Left });
+            content.Children.Add(new TextBlock { Text = "42 ducts on Plan 02.", Margin = new Thickness(0, 8, 0, 0) });
+            body.Children.Add(content);
+            body.Children.Add(new HelpDrawer { IsOpen = open, Does = Does, Changes = Changes, DocsUrl = Docs });
+            var frame = (FrameworkElement)Frame("Renumber ducts", body);
+            frame.Width = 320;
+            return frame;
         }
 
         static UIElement Frame(string title, UIElement body)

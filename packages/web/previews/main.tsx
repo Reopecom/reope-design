@@ -2,7 +2,7 @@
 // ReopePreviews.show('<Name>'); ?density=compact switches density. The ToolMaker mockup is in toolmaker.tsx.
 import { render, type ComponentChildren } from 'preact';
 import { useState } from 'preact/hooks';
-import { Button, Checkbox, Confirm, Dialog, EmptyState, Field, Menu, Message, Onboarding, Select, Table, Tabs, type Step } from '../src/preact';
+import { Button, Checkbox, Confirm, Dialog, EmptyState, Field, FirstRunBanner, HelpDrawer, Menu, Message, Onboarding, Select, Table, Tabs, type Step } from '../src/preact';
 
 export { toolmaker } from './toolmaker';
 
@@ -62,6 +62,62 @@ function OnboardingStates() {
       <State name="Modal">
         <Button onClick={() => setModal(true)}>Show the intro</Button>
         <Onboarding open={modal} variant="modal" steps={steps} finishLabel="Start building" onFinish={() => setModal(false)} onSkip={() => setModal(false)} />
+      </State>
+    </>
+  );
+}
+
+// The same text for the first-run banner and the help drawer, as an app gives both.
+const intro = {
+  does: 'Checks that doors in fire rated walls have a rating.',
+  changes: 'Reads the model and changes nothing until you press Set ratings. Undo in Revit takes the ratings back.',
+};
+const docsUrl = 'https://docs.example.com/door-ratings#set-ratings';
+
+function FirstRunBannerStates() {
+  const [open, setOpen] = useState(true);
+  return (
+    <>
+      <section class="stack"><h3>First run, above the tool's content</h3>
+        <FirstRunBanner open={open} {...intro} onDismiss={() => setOpen(false)} />
+        {open ? <p>214 doors in fire rated walls.</p> : <Button onClick={() => setOpen(true)}>Show the banner again</Button>}
+      </section>
+      <section class="stack"><h3>Second run and later: no banner</h3>
+        <FirstRunBanner open={false} {...intro} onDismiss={() => {}} />
+        <p>214 doors in fire rated walls.</p>
+      </section>
+    </>
+  );
+}
+
+/** A small tool: title bar with Help, and the drawer over the content below it, so Help stays in reach. */
+function HelpTool({ initiallyOpen = false }: { initiallyOpen?: boolean }) {
+  const [help, setHelp] = useState(initiallyOpen);
+  return (
+    <div class="tool">
+      <div class="bar"><h1>Door ratings</h1><span class="end"><Button variant="subtle" icon="circle-help" aria-label="Help" aria-expanded={help} onClick={() => setHelp(true)} /></span></div>
+      <div class="tool-body">
+        <div class="stack">
+          <Field label="Prefix"><input value="D-" /></Field>
+          <p>214 doors in fire rated walls. 15 need a rating.</p>
+        </div>
+        <HelpDrawer open={help} {...intro} docsUrl={docsUrl} onOpen={() => setHelp(true)} onClose={() => setHelp(false)} />
+      </div>
+    </div>
+  );
+}
+
+function HelpDrawerStates() {
+  const [dialog, setDialog] = useState(false);
+  return (
+    <>
+      <section class="stack"><h3>Closed: Help or F1 opens it</h3><HelpTool /></section>
+      <section class="stack"><h3>Open</h3><HelpTool initiallyOpen /></section>
+      <State name="In a dialog: Escape closes the drawer, not the dialog">
+        <Button onClick={() => setDialog(true)}>Open the tool in a dialog…</Button>
+        <Dialog open={dialog} title="Door ratings" onClose={() => setDialog(false)} actions={<Button onClick={() => setDialog(false)}>Close</Button>}>
+          <HelpTool />
+        </Dialog>
       </State>
     </>
   );
@@ -130,6 +186,8 @@ const previews: Record<string, () => ComponentChildren> = {
     <section class="group"><EmptyState title="No tasks yet" text="Add this setup as a task to run several setups in one go." action={<Button>Add as task</Button>} /></section>
   ),
   Onboarding: () => <OnboardingStates />,
+  FirstRunBanner: () => <FirstRunBannerStates />,
+  HelpDrawer: () => <HelpDrawerStates />,
 };
 
 /** Draws one component's states twice, light and dark, side by side. */

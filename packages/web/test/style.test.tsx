@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
 import { render } from '@testing-library/preact';
-import { Button, Checkbox, Confirm, Dialog, EmptyState, Field, Menu, Message, Onboarding, Select, Table, Tabs } from '../src/preact';
+import { Button, Checkbox, Confirm, Dialog, EmptyState, Field, FirstRunBanner, HelpDrawer, Menu, Message, Onboarding, Select, Table, Tabs } from '../src/preact';
 
 it('no_component_sets_style', () => {
   const { container } = render(
@@ -17,6 +17,8 @@ it('no_component_sets_style', () => {
       <Message tone="info">Info</Message>
       <EmptyState title="Empty" text="Nothing yet." />
       <Onboarding open variant="panel" steps={[{ title: 'One', text: 'Text' }, { title: 'Two', text: 'Text' }]} finishLabel="Done" onFinish={() => {}} onSkip={() => {}} />
+      <FirstRunBanner open does="Does" changes="Changes" onDismiss={() => {}} />
+      <HelpDrawer open does="Does" changes="Changes" docsUrl="https://docs.example.com" onOpen={() => {}} onClose={() => {}} />
     </div>,
   );
   expect(document.body.querySelectorAll('[style]')).toHaveLength(0);

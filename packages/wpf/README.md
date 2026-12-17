@@ -58,6 +58,13 @@ By key (constants on `ReopeStyles`):
 
 A number with a range and a unit is `NumberBox` (`Minimum`, `Maximum`, `Unit`).
 
+## First run and help
+
+Two controls, built in code. They only display: the tool decides when it is the first run and stores **Got it**.
+
+- `FirstRunBanner` (`IsOpen`, `Does`, `Changes`, `Dismissed`): the banner at the top of the tool on its first run. **Got it** hides it and raises `Dismissed`.
+- `HelpDrawer` (`IsOpen`, `Does`, `Changes`, `DocsUrl`): the same text and a link to the docs, over the right side of the `Grid` that holds the tool's content. `ApplicationCommands.Help` opens it, so the `Reope.TitleBar` **Help** button and F1 open the same drawer. Escape closes the drawer, not the dialog around it, and focus goes back to where it was.
+
 ## Notes
 
 - A check box column in a `DataGrid`: use a `DataGridTemplateColumn` holding a `CheckBox`. `DataGridCheckBoxColumn` brings its own style and ignores this one.
