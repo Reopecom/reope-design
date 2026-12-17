@@ -41,6 +41,8 @@ input:not([type="checkbox"], [type="radio"]), select, textarea {
   width: 100%; height: var(--reope-control-height); padding: 0 var(--reope-space-2); border: 1px solid var(--reope-border-strong); border-radius: var(--reope-radius-sm); background: var(--reope-input-bg);
 }
 :is(input, select, textarea):enabled:hover { border-color: var(--reope-input-border-hover); }
+/* A number field is as wide as its numbers, not its column (R26-F29). */
+input:is([type="number"], [inputmode="numeric"], [inputmode="decimal"], .num) { max-width: calc(8ch + 2 * var(--reope-space-2)); }
 [aria-invalid="true"] { border-color: var(--reope-border-invalid) !important; }
 :is(input, select, textarea):disabled { color: var(--reope-text-disabled); background: var(--reope-disabled-bg); border-color: var(--reope-disabled-border); }
 textarea { height: auto; padding: var(--reope-space-1-5) var(--reope-space-2); resize: none; display: block; }
@@ -74,6 +76,8 @@ tbody tr.selected, tbody tr.selected:hover { background: var(--reope-selection);
 /* Row check box: the selection cue that is not colour, and the way to pick several rows. */
 :is(th, td).pick { width: 1px; padding-right: 0; }
 td.clip { max-width: 0; width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* The full text shows while the row has keyboard focus, not only on hover (R26-F38). */
+td.clip:focus-within, tr:focus-within > td.clip { white-space: normal; overflow-wrap: anywhere; }
 td button.icon { height: var(--reope-target-min); width: var(--reope-target-min); vertical-align: middle; }
 tr.issue th { color: var(--reope-text); padding-top: var(--reope-space-2); }
 tr.issue th a { float: right; font-weight: var(--reope-font-weight-regular); }
@@ -115,7 +119,7 @@ tbody tr.issue:hover { background: transparent; }
 
 /* Modal confirm: scrim behind, one question, the safe button takes focus. */
 .scrim { position: fixed; inset: 0; z-index: var(--reope-z-index-dialog); display: grid; place-items: center; padding: var(--reope-space-4); background: var(--reope-scrim); }
-.dialog { /* px: dialog width */ width: min(400px, 100%); display: grid; gap: var(--reope-space-3); padding: var(--reope-space-4); border: 1px solid transparent; border-radius: var(--reope-radius-lg); background: var(--reope-surface-raised); box-shadow: var(--reope-shadow-popover); }
+.dialog { /* px: dialog width */ width: min(400px, 100%); display: grid; gap: var(--reope-space-3); padding: var(--reope-space-4); border: 1px solid var(--reope-border); border-radius: var(--reope-radius-lg); background: var(--reope-surface-raised); box-shadow: var(--reope-shadow-popover); }
 .dialog .actions { justify-content: flex-end; }
 .empty { display: grid; justify-items: center; align-content: center; gap: var(--reope-space-2); text-align: center; padding: var(--reope-space-4); }
 .empty p { max-width: 44ch; color: var(--reope-text-muted); }
@@ -191,6 +195,8 @@ td input:hover, td input:focus { border-color: var(--reope-border-strong); backg
 /* Narrow pane: tighter cells, so short values still fit beside a scrollbar. */
 @media (max-width: 360px) {
   :not(.flush) > table :is(th, td) { padding-inline: var(--reope-space-1); }
+  /* The main button takes the whole row in a narrow docked pane; the others wrap below it (R26-F14). */
+  .actions > button.primary { flex: 1 1 100%; }
 }
 @media (max-width: 760px) {
   .split, .shell { grid-template-columns: minmax(0, 1fr); }
@@ -212,7 +218,7 @@ td input:hover, td input:focus { border-color: var(--reope-border-strong); backg
   .cat-plum { /* px: pattern */ --hc-fill: radial-gradient(circle, CanvasText 1px, Canvas 1.5px) 0 0 / 4px 4px; }
   .cat-teal { --hc-fill: Canvas; }
   .day i, .legend i, .tip i { forced-color-adjust: none; background: var(--hc-fill); outline: 1px solid CanvasText; outline-offset: -1px; }
-  .selbar { outline: 1px solid CanvasText; }
+  .selbar, .said { outline: 1px solid CanvasText; }
   .side a[aria-current] { outline: 1px solid CanvasText; }
   button.primary, button.danger, :is(input, select, textarea)[aria-invalid="true"] { border-width: 2px; }
   progress { forced-color-adjust: none; background: Canvas; outline: 1px solid CanvasText; }

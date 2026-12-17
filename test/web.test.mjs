@@ -121,3 +121,36 @@ test('tokens.js exports both themes', async () => {
   assert.match(dts, /export type ReopeTheme = 'light' \| 'dark';/);
   assert.equal(dist('tokens.ts'), readFileSync(join(out, 'tokens.ts'), 'utf8'));
 });
+
+// Task 4: shared accessibility and layout fixes (R26).
+const comps = readdirSync(join(root, 'review/comps')).filter((f) => f.endsWith('.html')).map((f) => [f, readFileSync(join(root, 'review/comps', f), 'utf8')]);
+const forced = block(src, src.indexOf('@media (forced-colors: active)'));
+
+test('progress_label_is_status', () => {
+  let n = 0;
+  for (const [f, html] of comps) for (const [, id] of html.matchAll(/<progress[^>]*aria-labelledby="([^"]+)"/g)) {
+    n++;
+    assert.match(html, new RegExp(`<[^>]*\\bid="${id}"[^>]*\\brole="status"|<[^>]*\\brole="status"[^>]*\\bid="${id}"`), `${f}: #${id} is announced`);
+  }
+  assert.ok(n >= 2);
+});
+
+test('number_field_capped', () => {
+  assert.match(src, /input:is\([^)]*\[inputmode="numeric"\][^)]*\)[^{]*\{[^}]*max-width:\s*calc\(8ch/);
+});
+
+test('dialog_has_dark_border', () => {
+  const [, decls] = rules(src).find(([sel]) => sel.split(',').map((s) => s.trim()).includes('.dialog')) ?? [];
+  assert.match(decls, /border:\s*1px solid var\(--reope-border(-strong)?\)/, 'the edge shows against the scrim in dark');
+});
+
+test('clipped_cells_reachable_by_focus', () => {
+  const rule = rules(src).find(([sel]) => /td\.clip:focus-within/.test(sel));
+  assert.ok(rule, 'a td.clip:focus-within rule');
+  assert.match(rule[1], /white-space:\s*normal/);
+});
+
+test('forced_colors_rules_cover_marks', () => {
+  for (const s of ['.said', 'progress', '[aria-invalid', '--hc-fill']) assert.ok(forced.includes(s), s);
+  assert.match(forced, /\.said[^{]*\{[^}]*CanvasText/, 'the chat bubble keeps an edge');
+});

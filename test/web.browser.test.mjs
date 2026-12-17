@@ -33,3 +33,18 @@ test('aliases_follow_nested_theme (in a browser)', { skip }, async () => {
   assert.equal(await p.eval('getComputedStyle(document.querySelector("#l")).backgroundColor'), 'rgb(244, 244, 242)');
   await p.close();
 });
+
+// R26-F14 and spec 6.7 item 6: nothing overflows at the narrowest docked pane, and the main button there is full width.
+for (const comp of ['toolmaker-panel.html', 'toolmaker-states.html']) test(`no_overflow_at_320: ${comp}`, { skip }, async () => {
+  for (const density of ['compact', 'comfortable']) for (const theme of ['light', 'dark']) {
+    const p = await browser.open(`${pathToFileURL(join(root, 'review/comps', comp)).href}?t=${theme}&density=${density}`, { width: 320, height: 700 });
+    // Only boxes a reader can see the edge of: a ghost button that bleeds into the pane padding is not an overflow.
+    const over = await p.eval(`[...document.querySelectorAll('body *')].filter((e) => !e.closest('.scroll-x, td.clip') && e.clientWidth > 0
+      && e.scrollWidth > e.clientWidth + 1 && ((s) => s.overflowX !== 'visible' || parseFloat(s.borderRightWidth) > 0 || s.backgroundColor !== 'rgba(0, 0, 0, 0)'
+        || /^(BUTTON|INPUT|SELECT|TEXTAREA|TD|TH)$/.test(e.tagName))(getComputedStyle(e))).map((e) => e.tagName.toLowerCase() + (e.className ? '.' + e.className : '') + ' ' + e.scrollWidth + '>' + e.clientWidth)`);
+    assert.deepEqual(over, [], `${comp} ${theme} ${density}`);
+    const widths = await p.eval(`[...document.querySelectorAll('.actions > button.primary')].map((b) => [b.offsetWidth, b.parentElement.clientWidth])`);
+    for (const [b, row] of widths) assert.equal(b, row, `${comp} ${theme} ${density}: main button fills its action row`);
+    await p.close();
+  }
+});
