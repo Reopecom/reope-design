@@ -53,7 +53,7 @@ namespace Reope.Design.Gallery.WarmBench
                     new System.Windows.Media.Typeface(f, FontStyles.Normal, FontWeights.Normal, FontStretches.Normal).TryGetGlyphTypeface(out var g);
                     return g == null ? "none" : string.Join(",", g.FamilyNames.Values);
                 });
-                Assert.That(font, Does.StartWith("Atkinson"), "embedded font did not load");
+                Assert.That(font, Does.StartWith("IBM Plex"), "embedded font did not load");
                 foreach (var theme in new[] { ReopeThemeKind.Light, ReopeThemeKind.Dark })
                 {
                     ReopeTheme.Set(theme);

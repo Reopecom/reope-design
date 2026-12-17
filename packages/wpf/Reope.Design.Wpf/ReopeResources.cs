@@ -57,8 +57,8 @@ namespace Reope.Design.Wpf
             // Registers the pack: scheme in hosts that never created a WPF Application.
             _ = System.IO.Packaging.PackUriHelper.UriSchemePack;
             _ = Application.Current;
-            var assembly = typeof(ReopeResources).Assembly.GetName().Name;
-            return new FontFamily(new Uri("pack://application:,,,/" + assembly + ";component/fonts/"), "./#" + families);
+            var assembly = typeof(ReopeResources).Assembly.GetName();
+            return new FontFamily(new Uri("pack://application:,,,/" + assembly.Name + ";v" + assembly.Version + ";component/fonts/"), "./#" + families);
         }
     }
 }

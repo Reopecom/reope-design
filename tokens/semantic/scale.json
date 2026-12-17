@@ -2,12 +2,12 @@
   "font": {
     "sans": {
       "$type": "fontFamily",
-      "$value": "\"Atkinson Hyperlegible Next\", \"Segoe UI\", system-ui, sans-serif",
+      "$value": "\"IBM Plex Sans\", \"Segoe UI\", system-ui, sans-serif",
       "$description": "UI font. Picked 2026-12-14."
     },
     "mono": {
       "$type": "fontFamily",
-      "$value": "\"Atkinson Hyperlegible Mono\", \"Cascadia Mono\", Consolas, monospace",
+      "$value": "\"IBM Plex Mono\", \"Cascadia Mono\", Consolas, monospace",
       "$description": "Code, IDs, paths."
     }
   },

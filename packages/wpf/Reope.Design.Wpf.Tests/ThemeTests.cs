@@ -50,6 +50,17 @@ namespace Reope.Design.Wpf.Tests
             Assert.That(ReopeResources.Build(ReopeThemeKind.Light, ReopeDensity.Comfortable, false)["Reope.ControlHeight"], Is.EqualTo(28.0));
         }
 
+        // Revit loads every add-in into one process: without the version, WPF takes the fonts
+        // from whichever copy of this assembly was loaded first.
+        [Test]
+        public void font_uris_name_the_assembly_version()
+        {
+            var version = typeof(ReopeResources).Assembly.GetName().Version;
+            var d = ReopeResources.Build(ReopeThemeKind.Light, ReopeDensity.Comfortable, false);
+            foreach (var key in new[] { "Reope.FontSans", "Reope.FontMono" })
+                Assert.That(((FontFamily)d[key]).BaseUri.OriginalString, Does.Contain(";v" + version + ";component/"), key);
+        }
+
         [Test]
         public void fonts_resolve_from_the_embedded_files()
         {
@@ -59,7 +70,7 @@ namespace Reope.Design.Wpf.Tests
                 var family = (FontFamily)d[key];
                 var face = new Typeface(family, FontStyles.Normal, FontWeights.Normal, FontStretches.Normal);
                 Assert.That(face.TryGetGlyphTypeface(out var glyphs), key);
-                Assert.That(glyphs.FamilyNames.Values.Any(n => n.StartsWith("Atkinson")), key);
+                Assert.That(glyphs.FamilyNames.Values.Any(n => n.StartsWith("IBM Plex")), key);
             }
         }
 
