@@ -55,6 +55,8 @@ namespace Reope.Design.Wpf
                 Targets.Add(target);
             }
             Merge(target);
+            if (!resources.MergedDictionaries.Any(m => m.Contains(ReopeStyles.Window)))
+                resources.MergedDictionaries.Add(ReopeResources.Controls());
         }
 
         static void Merge(Target t)
