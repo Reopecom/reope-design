@@ -1,9 +1,10 @@
 // The preview pages: each component in both themes, in every state, with sample data. A page calls
-// ReopePreviews.show('<Name>'); ?density=compact switches density.
+// ReopePreviews.show('<Name>'); ?density=compact switches density. The ToolMaker mockup is in toolmaker.tsx.
 import { render, type ComponentChildren } from 'preact';
 import { useState } from 'preact/hooks';
 import { Button, Checkbox, Confirm, Dialog, EmptyState, Field, Menu, Message, Onboarding, Select, Table, Tabs, type Step } from '../src/preact';
 
+export { toolmaker } from './toolmaker';
 
 type Door = { mark: string; level: string; wall: string; door: string };
 const doors: Door[] = [

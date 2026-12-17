@@ -72,6 +72,8 @@ export async function launch() {
     await evaluate('document.fonts.ready.then(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))))');
     const settle = () => evaluate('new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))');
     return {
+      /** Raw DevTools call on this page's session, for what the helpers below do not cover. */
+      send: s,
       eval: evaluate,
       settle,
       /** Clicks the middle of the first element matching the selector with a real mouse event. */
