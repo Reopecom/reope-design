@@ -2,3 +2,4 @@
 export { Button, Icon, type ButtonProps } from './Button';
 export { Checkbox, Field, Select, type FieldProps } from './Field';
 export { Confirm, Dialog, type ConfirmProps, type DialogProps } from './Dialog';
+export { Menu, type MenuItem } from './Menu';
