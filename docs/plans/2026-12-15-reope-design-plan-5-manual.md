@@ -39,11 +39,32 @@ Adds the §6.7 sections the brand book lacks: Icons (UI set and ribbon spec), Co
 - [ ] **Step 1.1: Write failing tests:** `manual_names_only_real_tokens` (every backticked token-like name in `docs/manual/` exists in the resolved tokens), `every_section_of_6_7_exists` (the 15 headings), `names_come_from_names_json` (ToolMaker, Dokk, NightRunner, Reope spelled as in `content/names.json`), `numbers_rule_present` (the Content section has "Units, numbers and dates" with thousands separator, decimal mark, mm and date format).
 - [ ] **Step 1.1b: Add the review checklist** to the Content section (no tests; `humanizer` and review check it): one name per concept, as in `content/names.json` (R26-F8, "Tool" not "App"); a button that opens a window ends in "…"; a write shows the undo line before and after; a failure names the fix as well as the skip; a count of problem elements offers "Show N in model".
 - [ ] **Step 1.1c: Move one-product rules out of the brand book.** List the rules in `docs/artifact/README.md` that only ToolMaker uses (for example "Set all" while rows are selected, "Stop and undo"), show the list to the owner, and after their OK move them to `docs/backlog/product-findings.md` for ToolMaker's docs. Republishing the artifact needs the owner's OK.
+- [ ] **Step 1.1d: Add a "First run and help" section** (not in §6.7; add its heading to the Step 1.1 test). It states:
+  - **First run.** A compact, non-blocking banner at the top of the tool: what the tool does, what it changes, **Got it**. It stops showing after **Got it** or the first finished run. A cancelled or failed run does not count. No spotlight tours. The same text stays in the help drawer.
+  - **Second run and later.** No banner. Fields open with the user's last-used settings.
+  - **Help.** The **Help** button and F1 open the same drawer inside the tool, never a second modal. The drawer links to the exact docs page or section for that dialog or tab. This replaces "opens its docs" in the Help rule in `docs/artifact/README.md`; change that line in the same commit.
+  - **Before a write.** Show what will change, with counts ("Will change 42 walls on 3 levels"). Where geometry is hard to explain, a small diagram, open on the first run.
+  - **Is it the first run?** Stored locally, per user and per tool, with the last-used settings. Works offline. Never decided from usage data.
+  - **How much is it used?** Usage counts go to Dokk. Never send model names, file paths or project data. Usage per person is personal data (GDPR). Before writing this part, check what Dokk and the Revit SDK track today; describe only what exists and list the rest as open.
+  - **Implementation** (storage, a shared first-run helper) belongs in the SDK docs. The manual states the behaviour and links there.
 - [ ] **Step 1.2: Run `npm test`.** Expected: FAIL.
 - [ ] **Step 1.3: Write the sections.** Units, numbers and dates: thin space as the thousands separator in UI (`10 770`, as the Dokk comp), point as the decimal mark, units after a space (`10 mm`), dates as `12 Dec` within a year and `12 Dec 2026` otherwise, times `14:02`. Mark this rule for the owner to confirm.
 - [ ] **Step 1.4: Run `npm test` and `npm run build`.** Expected: PASS.
 - [ ] **Step 1.5: Run the `humanizer` and `technical-writing` checks** on each section and fix what they find.
 - [ ] **Step 1.6: Commit** per two or three sections.
+
+### Task 1b: Shared first-run banner and help drawer
+
+Builds the parts that Step 1.1d describes, once, so no app draws its own. Comes before Task 2, so both get an artifact preview, and before plan 6, so the pilots can use them.
+
+**Files:** `packages/web/src/preact/FirstRunBanner.tsx`, `HelpDrawer.tsx`, their tests in `packages/web/test/` and previews in `packages/web/previews/`; `packages/wpf/Reope.Design.Wpf/` (the same two controls, tests in `Reope.Design.Wpf.Tests`, both shown in the gallery add-in). They only display: the app says whether it is the first run and stores **Got it**.
+
+- [ ] **Step 1b.1: Write failing tests** on web and WPF: `banner_got_it_raises_dismiss`, `banner_hidden_when_not_first_run`, `help_button_and_f1_open_the_same_drawer`, `escape_closes_drawer_not_dialog` (and focus goes back to where it was), `drawer_links_to_the_given_docs_url`.
+- [ ] **Step 1b.2: Run `npx vitest run` and `dotnet test packages/wpf/Reope.Design.Wpf.Tests`.** Expected: FAIL.
+- [ ] **Step 1b.3: Implement both controls** with the existing tokens and styles.
+- [ ] **Step 1b.4: Run the tests again.** Expected: PASS.
+- [ ] **Step 1b.5: Show the owner** both controls in both themes and at the narrowest pane.
+- [ ] **Step 1b.6: Commit** `feat: shared first-run banner and help drawer`.
 
 ### Task 2: Artifact components and cover
 

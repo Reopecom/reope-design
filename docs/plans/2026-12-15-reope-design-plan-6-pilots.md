@@ -19,6 +19,8 @@
 - Comps in `review/comps/` are frozen reference since 2026-12-16 (guarded by the test `the comp set is frozen`). They change only to link the package CSS and to show a system fix. New screens, states and product copy go to the pilots (plan 6).
 - Before-and-after screenshots: same data, same size, both themes. Client data never leaves the machine; use ToolMaker's screenshot archive only for local comparison, and fictional data for anything shown outside.
 
+- Each pilot also tests onboarding, with the manual's "First run and help" section and the shared banner and help drawer (plan 5 steps 1.1d and 1b). Before showing the owner, check in both themes: first run shows the banner; **Got it** or a finished run hides it, also after a restart; a cancelled or failed run does not; last-used settings come back; **Help** and F1 open the drawer with the right docs link. Where a rule does not fit the surface (ToolMaker chat, Dokk web), do not bend it locally: record it for Task 4.
+
 ## Review Focus
 
 1. **An archived ToolMaker tool with its own `--accent`.** It must keep its colour. → Task 1 test `archived_tool_keeps_its_accent`.
@@ -68,7 +70,7 @@
 
 **Files (in this repo):** `docs/manual/` sections touched by what the pilots found; `docs/decisions/0003-pilots.md`.
 
-- [ ] **Step 4.1: Write `0003-pilots.md`:** what each pilot needed that the system lacked, each with the token, component or doc change it led to, and the Matrix Tool estimate.
+- [ ] **Step 4.1: Write `0003-pilots.md`:** what each pilot needed that the system lacked, each with the token, component or doc change it led to, and the Matrix Tool estimate. Include how onboarding worked on each surface, and update the "First run and help" section where a surface needs its own version.
 - [ ] **Step 4.2: Add any missing token or component** through plans 2–3's tasks (test first), not locally in a pilot.
 - [ ] **Step 4.3: Commit** `docs: what the pilots taught`.
 
