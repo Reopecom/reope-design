@@ -23,7 +23,8 @@
   "peerDependencies": {
     "preact": "^10.0.0",
     "@preact/signals": "^2.9.0",
-    "@reopecom/web-view-core": "^2.1.1"
+    "@reopecom/web-view-core": "^2.1.1",
+    "events": "^3.3.0"
   },
   "peerDependenciesMeta": {
     "preact": {
@@ -33,6 +34,9 @@
       "optional": true
     },
     "@reopecom/web-view-core": {
+      "optional": true
+    },
+    "events": {
       "optional": true
     }
   },

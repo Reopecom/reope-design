@@ -1,6 +1,6 @@
 # Reope.Design.WebView and @reopecom/design/revit
 
-The coupled Revit components: parts of a WebViewCore page that need a C# half in the add-in and a web half in the page. Both halves of a pair live in `packages/webview/<pair>/` and change in one PR. The C# halves ship as the `Reope.Design.WebView` NuGet (`net48`, `net8.0-windows`, no Revit reference). The web halves ship in `@reopecom/design/revit` and need `@reopecom/web-view-core` and `@preact/signals` beside it.
+The coupled Revit components: parts of a WebViewCore page that need a C# half in the add-in and a web half in the page. Both halves of a pair live in `packages/webview/<pair>/` and change in one PR. The C# halves ship as the `Reope.Design.WebView` NuGet (`net48`, `net8.0-windows`, no Revit reference). The web halves ship in `@reopecom/design/revit` and need `@reopecom/web-view-core`, `@preact/signals` and `events` beside it (web-view-core imports Node's `events` without depending on it, so a browser bundle without the package throws on load).
 
 | Pair | C# half | Web half |
 |---|---|---|
@@ -16,7 +16,7 @@ The coupled Revit components: parts of a WebViewCore page that need a C# half in
    ```
 
    ```sh
-   npm install @reopecom/design @reopecom/web-view-core @preact/signals
+   npm install @reopecom/design @reopecom/web-view-core @preact/signals events
    ```
 
 2. Theme. In C#, attach the bridge on the view's UI thread, before the view loads:
