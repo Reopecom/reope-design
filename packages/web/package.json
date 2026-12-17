@@ -1,0 +1,30 @@
+{
+  "name": "@reopecom/design",
+  "version": "1.0.0-preview.1",
+  "description": "Reope Design System for the web: reope.css, typed tokens and Preact components. Works offline.",
+  "type": "module",
+  "exports": {
+    "./reope.css": "./dist/reope.css",
+    "./tokens": {
+      "types": "./dist/tokens.d.ts",
+      "default": "./dist/tokens.js"
+    },
+    "./preact": "./src/preact/index.ts"
+  },
+  "files": [
+    "dist",
+    "src/preact"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
+  "peerDependencies": {
+    "preact": "^10.0.0"
+  },
+  "peerDependenciesMeta": {
+    "preact": {
+      "optional": true
+    }
+  },
+  "license": "SEE LICENSE IN LICENSE"
+}

@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 
 const dir = new URL('../review/comps/', import.meta.url);
-const css = readFileSync(new URL('reope-draft.css', dir), 'utf8');
+const css = readFileSync(new URL('../packages/web/src/reope.css', import.meta.url), 'utf8');
 const pages = readdirSync(dir).filter((f) => f.endsWith('.html')).map((f) => [f, readFileSync(new URL(f, dir), 'utf8')]);
 
 test('a selected row shows a checked box, not only a tint', () => {
@@ -238,4 +238,12 @@ test('Enter: the brand book says text cells take Enter, so it never runs a write
 // Comps are frozen reference as of 2026-12-16: new screens, states or product copy go to the pilots (plan 6).
 test('the comp set is frozen', () => {
   assert.deepEqual(pages.map(([n]) => n).sort(), ['dokk-admin.html', 'index.html', 'states.html', 'toolmaker-panel.html', 'toolmaker-states.html', 'wpf-tool.html']);
+});
+
+test('comps link the package CSS and draw icons from it, not from a CDN', () => {
+  for (const [f, html] of pages) if (f !== 'index.html') {
+    assert.match(html, /<link rel="stylesheet" href="\.\.\/\.\.\/packages\/web\/dist\/reope\.css">/, f);
+    assert.doesNotMatch(html, /reope-draft\.css|reope-tokens\.css|fonts\.css/, f);
+  }
+  assert.doesNotMatch(readFileSync(new URL('comp.js', dir), 'utf8'), /https?:\/\//);
 });

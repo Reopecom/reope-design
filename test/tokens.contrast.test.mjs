@@ -83,7 +83,7 @@ test('category colours come no closer to a status colour than they are today (4.
 });
 
 test('the reference CSS never colours text with a category colour', () => {
-  const css = readFileSync(new URL('../review/comps/reope-draft.css', import.meta.url), 'utf8');
+  const css = readFileSync(new URL('../packages/web/src/reope.css', import.meta.url), 'utf8');
   const textUses = css.split(/[;{}]/).filter((d) => /^\s*(color|-webkit-text-fill-color)\s*:/.test(d) && /--cat\b|--reope-category-/.test(d));
   assert.deepEqual(textUses.map((d) => d.trim()), []);
 });

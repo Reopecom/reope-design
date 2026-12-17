@@ -128,6 +128,11 @@
       "$value": "32px",
       "$description": "Between sections."
     },
+    "1-5": {
+      "$type": "dimension",
+      "$value": "6px",
+      "$description": "Icon to label inside buttons, tags, legends and messages."
+    },
     "2-5": {
       "$type": "dimension",
       "$value": "10px",
@@ -150,6 +155,23 @@
       "$value": "8px",
       "$description": "Cards, dialogs."
     }
+  },
+  "icon-size": {
+    "sm": {
+      "$type": "dimension",
+      "$value": "14px",
+      "$description": "Small icons beside small text, and check boxes."
+    },
+    "md": {
+      "$type": "dimension",
+      "$value": "16px",
+      "$description": "Icons in buttons, bars and messages."
+    }
+  },
+  "target-min": {
+    "$type": "dimension",
+    "$value": "24px",
+    "$description": "Smallest pointer target, also inside table rows (WCAG 2.2 target size)."
   },
   "shadow": {
     "card": {

@@ -11,11 +11,15 @@ import { csharp } from './formats/csharp.mjs';
 import { artifact } from './formats/artifact.mjs';
 import { designManual } from './formats/design-manual.mjs';
 import { brandBook } from './formats/brand-book.mjs';
+import { reopeCss, FONTS as WEB_FONTS } from './formats/web.mjs';
 
 const BOOK = fileURLToPath(new URL('../docs/artifact/README.md', import.meta.url));
 const FONTS = fileURLToPath(new URL('../fonts', import.meta.url));
+const WEB = fileURLToPath(new URL('../packages/web', import.meta.url));
+const LUCIDE = fileURLToPath(new URL('../node_modules/lucide-static', import.meta.url));
+const LOGO = fileURLToPath(new URL('../review/comps/reope-logo-small.png', import.meta.url));
 
-export function build({ tokensDir, outDir, bookPath = BOOK }) {
+export function build({ tokensDir, outDir, bookPath = BOOK, webOutDir }) {
   const resolved = resolveTokens(tokensDir);
   const pairs = JSON.parse(readFileSync(join(tokensDir, 'contrast-pairs.json'), 'utf8'));
   const failures = checkContrast(resolved, pairs);
@@ -36,12 +40,25 @@ export function build({ tokensDir, outDir, bookPath = BOOK }) {
   mkdirSync(join(outDir, 'fonts'), { recursive: true });
   for (const f of readdirSync(FONTS, { recursive: true }))
     if (f.endsWith('.ttf')) copyFileSync(join(FONTS, f), join(outDir, 'fonts', basename(f)));
+  if (webOutDir) buildWeb(resolved, webOutDir);
+}
+
+// packages/web/dist: the self-contained reope.css with its font files and licences.
+function buildWeb(resolved, dir) {
+  mkdirSync(join(dir, 'fonts'), { recursive: true });
+  const fontFiles = readdirSync(FONTS, { recursive: true });
+  for (const [, , file] of WEB_FONTS) copyFileSync(join(FONTS, fontFiles.find((f) => basename(f) === file)), join(dir, 'fonts', file));
+  for (const family of ['ibm-plex-sans', 'ibm-plex-mono']) copyFileSync(join(FONTS, family, 'OFL.txt'), join(dir, 'fonts', `OFL-${family}.txt`));
+  copyFileSync(join(LUCIDE, 'LICENSE'), join(dir, 'LICENSE-lucide.txt'));
+  const icons = JSON.parse(readFileSync(join(WEB, 'src/icons.json'), 'utf8')).map((n) => [n, readFileSync(join(LUCIDE, 'icons', `${n}.svg`), 'utf8')]);
+  const { version } = JSON.parse(readFileSync(join(WEB, 'package.json'), 'utf8'));
+  writeFileSync(join(dir, 'reope.css'), reopeCss({ tokenCss: css(resolved), src: readFileSync(join(WEB, 'src/reope.css'), 'utf8'), icons, logoPng: readFileSync(LOGO), version }));
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   try {
-    build({ tokensDir: 'tokens', outDir: 'dist' });
-    console.log('Built dist/');
+    build({ tokensDir: 'tokens', outDir: 'dist', webOutDir: join(WEB, 'dist') });
+    console.log('Built dist/ and packages/web/dist/');
   } catch (e) {
     console.error(e.message);
     process.exit(1);
