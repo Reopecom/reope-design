@@ -1,11 +1,12 @@
 import { toCSharpName, toCamel } from '../names.mjs';
 
-// The brand book for the Design System page: docs/artifact/README.md with the token name tables filled in at its marker.
+// The brand book for the Design System page: docs/artifact/README.md with the token name tables filled in at its marker,
+// then the manual sections (docs/manual/*.md) in the order given.
 const MARKER = '<!-- token-names -->';
 const cell = (s) => String(s).replace(/\|/g, '\\|');
 const code = (s) => `\`${cell(s)}\``;
 
-export function brandBook(source, { tokens, themes, densities }) {
+export function brandBook(source, { tokens, themes, densities }, sections = []) {
   if (!source.includes(MARKER)) throw new Error(`docs/artifact/README.md has no ${MARKER} line`);
   const pub = tokens.filter((t) => t.layer !== 'primitive');
   const cap = (s) => s[0].toUpperCase() + s.slice(1);
@@ -27,5 +28,5 @@ export function brandBook(source, { tokens, themes, densities }) {
     table('Density', 'density', densities, densities.map((k) => `\`ReopeTokens.${cap(k)}.<name>\``).join(' or '), densities.map((k) => `\`tokens.${k}.<name>\``).join(' or ')),
     table('Scales', undefined, null, '`ReopeTokens.Scale.<name>`', '`tokens.scale.<name>`'),
   ].join('\n\n');
-  return source.replace(MARKER, tables);
+  return [source.replace(MARKER, tables).trimEnd(), ...sections.map((s) => s.trim())].join('\n\n') + '\n';
 }

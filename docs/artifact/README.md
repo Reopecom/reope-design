@@ -33,7 +33,7 @@ The source is the `reope-design` repository. Change a value there and publish ag
 - Messages say what happened and what to do next, with counts and names where they help: "Exported 42 sheets".
 - Anything that changes the model says how to undo it, before and after: "Undo in Revit takes back the whole run."
 - Keys: the main button takes Enter (WPF `IsDefault`), Close and Cancel take Esc (`IsCancel`), and each WPF button and label has an access key (Alt and a letter). In a chat pane, Enter sends and Shift+Enter adds a line, and the main result action takes Ctrl+Enter. Text cells in tables take Enter to finish the edit, so Enter in them never runs a write. On the web, mark keys with `aria-keyshortcuts`, and the tooltip names them: "Run (Enter)".
-- Every tool has a Help button (`circle-help`) in its title bar, last before Close, that opens its docs. A field that needs explaining gets a hint line under it in `text-muted`, linked with `aria-describedby`.
+- Every tool has a Help button (`circle-help`) in its title bar, last before Close. The Help button and F1 open the same help drawer inside the tool, never a second window, and the drawer links to the docs for that dialog or tab (see [First run and help](#first-run-and-help)). A field that needs explaining gets a hint line under it in `text-muted`, linked with `aria-describedby`.
 - Sentence case. One or two short sentences per message.
 - No exclamation marks, hype or emoji.
 - UI text is English and kept ready for translation.

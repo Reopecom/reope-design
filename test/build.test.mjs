@@ -168,6 +168,61 @@ test('the page brand book lists every semantic token with its CSS, C# and TS nam
   assert.ok(!md.includes('--reope-neutral-light-1`'), 'primitives stay out of the table');
 });
 
+const manualDir = join(root, 'docs/manual');
+const manual = () => readdirSync(manualDir).filter((f) => f.endsWith('.md')).map((f) => [f, readFileSync(join(manualDir, f), 'utf8')]);
+const section = (md, heading) => {
+  const at = md.indexOf(`\n${heading}\n`);
+  if (at < 0) return '';
+  const level = heading.match(/^#+/)[0];
+  const next = md.slice(at + heading.length + 2).search(new RegExp(`^#{1,${level.length}} `, 'm'));
+  return next < 0 ? md.slice(at) : md.slice(at, at + heading.length + 2 + next);
+};
+
+test('every section of spec 6.7, and First run and help, is a heading in the page, and no heading repeats', () => {
+  const md = read('artifact/README.md');
+  const h2 = md.split('\n').filter((l) => l.startsWith('## '));
+  for (const s of ['Principles', 'Foundations', 'Icons', 'Components', 'Revit patterns', 'Layout templates', 'Content', 'Help and documentation',
+    'Data visualisation', 'Accessibility', 'Bend rules', 'Brand swap', 'Versioning and migration', 'Adoption guide', 'Working with Impeccable', 'First run and help'])
+    assert.ok(h2.includes(`## ${s}`), s);
+  assert.deepEqual(h2.filter((h, i) => h2.indexOf(h) !== i), [], 'repeated headings');
+});
+
+test('the manual names only real tokens', () => {
+  const tokens = resolveTokens(join(root, 'tokens')).tokens.map((t) => t.name);
+  const names = new Set(tokens), families = new Set(tokens.map((n) => n.split('-')[0])), cs = new Set(tokens.map(toCSharpName));
+  const found = manual();
+  assert.ok(found.length, 'manual sections found');
+  for (const [f, md] of found) {
+    for (const [, n] of md.matchAll(/--reope-([a-z0-9]+(?:-[a-z0-9]+)*)/g)) assert.ok(names.has(n), `${f}: --reope-${n}`);
+    for (const [, n] of md.matchAll(/\bReope\.([A-Z][A-Za-z0-9]*)Brush\b/g)) assert.ok(cs.has(n), `${f}: Reope.${n}Brush`);
+    // A bare name with a token family's first part, such as `text-muted`. Single words are left out: `title` and `icon` are props too.
+    for (const [, n] of md.matchAll(/`([a-z][a-z0-9]*(?:-[a-z0-9]+)+)`/g)) if (families.has(n.split('-')[0])) assert.ok(names.has(n), `${f}: ${n}`);
+  }
+});
+
+test('product and company names are spelled as in content/names.json', () => {
+  const { company, products } = JSON.parse(readFileSync(join(root, 'content/names.json'), 'utf8'));
+  const found = manual();
+  assert.ok(found.length, 'manual sections found');
+  for (const [f, md] of found) {
+    const prose = md.replace(/```[\s\S]*?```/g, '').replace(/`[^`\n]*`/g, '').replace(/\]\([^)]*\)/g, ']');
+    for (const name of [...company, ...products])
+      for (const [m] of prose.matchAll(new RegExp(`\\b${name}\\b`, 'gi'))) assert.equal(m, name, `${f}: ${m}`);
+  }
+});
+
+test('the content section has the units, numbers and dates rule, marked for the owner', () => {
+  const s = section(read('artifact/README.md'), '### Units, numbers and dates');
+  assert.ok(s, 'heading');
+  for (const t of ['10 770', 'decimal', '10 mm', '12 Dec', '12 Dec 2026', '14:02', 'To be confirmed by the owner']) assert.ok(s.toLowerCase().includes(t.toLowerCase()), t);
+});
+
+test('the Help rule opens the help drawer, not a second window', () => {
+  const line = read('artifact/README.md').split('\n').find((l) => l.includes('Help button'));
+  assert.match(line, /F1/);
+  assert.match(line, /drawer/);
+});
+
 test('the WPF package holds no hex colour, font name or px value outside the generated file', () => {
   const dir = join(root, 'packages/wpf/Reope.Design.Wpf');
   const files = readdirSync(dir, { recursive: true }).filter((f) => /\.(cs|xaml)$/.test(f) && !/(^|[\\/])(bin|obj)[\\/]/.test(f) && basename(f) !== 'ReopeTokens.g.cs');

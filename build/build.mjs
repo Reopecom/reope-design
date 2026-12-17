@@ -14,12 +14,13 @@ import { brandBook } from './formats/brand-book.mjs';
 import { reopeCss, FONTS as WEB_FONTS } from './formats/web.mjs';
 
 const BOOK = fileURLToPath(new URL('../docs/artifact/README.md', import.meta.url));
+const MANUAL = fileURLToPath(new URL('../docs/manual', import.meta.url));
 const FONTS = fileURLToPath(new URL('../fonts', import.meta.url));
 const WEB = fileURLToPath(new URL('../packages/web', import.meta.url));
 const LUCIDE = fileURLToPath(new URL('../node_modules/lucide-static', import.meta.url));
 const LOGO = fileURLToPath(new URL('../review/comps/reope-logo-small.png', import.meta.url));
 
-export function build({ tokensDir, outDir, bookPath = BOOK, webOutDir }) {
+export function build({ tokensDir, outDir, bookPath = BOOK, manualDir = MANUAL, webOutDir }) {
   const resolved = resolveTokens(tokensDir);
   const pairs = JSON.parse(readFileSync(join(tokensDir, 'contrast-pairs.json'), 'utf8'));
   const failures = checkContrast(resolved, pairs);
@@ -36,7 +37,8 @@ export function build({ tokensDir, outDir, bookPath = BOOK, webOutDir }) {
   writeFileSync(join(outDir, 'ReopeTokens.g.cs'), csharp(resolved));
   writeFileSync(join(outDir, 'artifact/tokens.json'), JSON.stringify(artifact(resolved), null, 2) + '\n');
   writeFileSync(join(outDir, 'design-manual/color.json'), JSON.stringify(designManual(resolved), null, 2) + '\n');
-  writeFileSync(join(outDir, 'artifact/README.md'), brandBook(readFileSync(bookPath, 'utf8'), resolved));
+  const manual = readdirSync(manualDir).filter((f) => f.endsWith('.md')).sort().map((f) => readFileSync(join(manualDir, f), 'utf8'));
+  writeFileSync(join(outDir, 'artifact/README.md'), brandBook(readFileSync(bookPath, 'utf8'), resolved, manual));
   mkdirSync(join(outDir, 'fonts'), { recursive: true });
   for (const f of readdirSync(FONTS, { recursive: true }))
     if (f.endsWith('.ttf')) copyFileSync(join(FONTS, f), join(outDir, 'fonts', basename(f)));
