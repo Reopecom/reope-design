@@ -1,0 +1,5 @@
+[
+  { "header": "$progress", "direction": "to-page", "fields": { "done": "integer, 0 to total", "total": "integer, 0 or more", "label": "string, verb first: \"Linking doors\"" }, "since": "1.0.0-preview.1" },
+  { "header": "$progress-end", "direction": "to-page", "fields": { "message": "string", "tone": "\"info\" | \"success\" | \"warning\" | \"danger\"" }, "since": "1.0.0-preview.1" },
+  { "header": "$cancel", "direction": "to-host", "fields": {}, "since": "1.0.0-preview.1" }
+]

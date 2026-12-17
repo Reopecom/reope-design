@@ -1,0 +1,3 @@
+[
+  { "header": "$theme", "direction": "to-page", "fields": { "theme": "\"light\" | \"dark\"" }, "since": "1.0.0-preview.1" }
+]
