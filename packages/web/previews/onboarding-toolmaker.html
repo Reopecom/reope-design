@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ToolMaker first-run intro: mockup (sample data)</title>
+<link rel="stylesheet" href="../dist/reope.css">
+<style>
+  /* Mockup frame only. The pane inside the iframe is this same page with ?pane. Run npm run build first. */
+  .page { max-width: 760px; padding: var(--reope-space-4); }
+  .page > p { max-width: 60ch; }
+  .controls { align-items: center; gap: var(--reope-space-2) var(--reope-space-6); }
+  .controls fieldset { display: flex; gap: var(--reope-space-3); align-items: center; margin: 0; padding: 0; border: 0; }
+  .controls legend { float: left; margin-right: var(--reope-space-1); color: var(--reope-text-muted); }
+  iframe { display: block; width: 360px; max-width: 100%; height: 640px; border: 1px solid var(--reope-border-strong); }
+  iframe.narrow { width: 320px; }
+</style>
+<script src="../dist/previews.js"></script>
+</head>
+<body>
+<div class="stack page">
+  <h1>ToolMaker first-run intro <span class="muted">(mockup, sample data)</span></h1>
+  <p class="muted">The Onboarding component from @reopecom/design in a ToolMaker pane. All data is sample data. ToolMaker decides when it is the first run and stores Skip or Start building; this mockup shows the intro on every load. Help in the pane shows it again.</p>
+  <div id="controls"></div>
+  <iframe title="ToolMaker pane (sample data)"></iframe>
+</div>
+<script>ReopePreviews.toolmaker();</script>
+</body>
+</html>

@@ -48,6 +48,55 @@
       "$description": "Key figures."
     }
   },
+  "line-height": {
+    "xs": {
+      "$type": "dimension",
+      "$value": "16px",
+      "$description": "Line height for text-size-xs. Captions, badges."
+    },
+    "sm": {
+      "$type": "dimension",
+      "$value": "16px",
+      "$description": "Line height for text-size-sm. Dense tables, hints, code."
+    },
+    "md": {
+      "$type": "dimension",
+      "$value": "20px",
+      "$description": "Line height for text-size-md. Body headings and controls."
+    },
+    "lg": {
+      "$type": "dimension",
+      "$value": "20px",
+      "$description": "Line height for text-size-lg. Section headings."
+    },
+    "xl": {
+      "$type": "dimension",
+      "$value": "24px",
+      "$description": "Line height for text-size-xl. Window and page titles."
+    },
+    "2xl": {
+      "$type": "dimension",
+      "$value": "28px",
+      "$description": "Line height for text-size-2xl. Web page titles. Key figures in compact density."
+    },
+    "3xl": {
+      "$type": "dimension",
+      "$value": "32px",
+      "$description": "Line height for text-size-3xl. Key figures."
+    }
+  },
+  "font-weight": {
+    "regular": {
+      "$type": "number",
+      "$value": 400,
+      "$description": "Body text, labels, links."
+    },
+    "semibold": {
+      "$type": "number",
+      "$value": 600,
+      "$description": "Headings, the main button, key figures, table headers."
+    }
+  },
   "space": {
     "1": {
       "$type": "dimension",
@@ -58,11 +107,6 @@
       "$type": "dimension",
       "$value": "8px",
       "$description": "Between related controls. Between cards in compact density."
-    },
-    "2-5": {
-      "$type": "dimension",
-      "$value": "10px",
-      "$description": "Card padding above a title, and all card padding in compact density."
     },
     "3": {
       "$type": "dimension",
@@ -83,6 +127,16 @@
       "$type": "dimension",
       "$value": "32px",
       "$description": "Between sections."
+    },
+    "1-5": {
+      "$type": "dimension",
+      "$value": "6px",
+      "$description": "Icon to label inside buttons, tags, legends and messages."
+    },
+    "2-5": {
+      "$type": "dimension",
+      "$value": "10px",
+      "$description": "Card padding above a title, and all card padding in compact density."
     }
   },
   "radius": {
@@ -101,6 +155,23 @@
       "$value": "8px",
       "$description": "Cards, dialogs."
     }
+  },
+  "icon-size": {
+    "sm": {
+      "$type": "dimension",
+      "$value": "14px",
+      "$description": "Small icons beside small text, and check boxes."
+    },
+    "md": {
+      "$type": "dimension",
+      "$value": "16px",
+      "$description": "Icons in buttons, bars and messages."
+    }
+  },
+  "target-min": {
+    "$type": "dimension",
+    "$value": "24px",
+    "$description": "Smallest pointer target, also inside table rows (WCAG 2.2 target size)."
   },
   "shadow": {
     "card": {

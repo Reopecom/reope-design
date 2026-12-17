@@ -1,0 +1,257 @@
+/* reope.css: plain elements carry the look; classes only add structure. Sizes come from tokens; a rule that
+   needs a raw px value says why in a "px:" comment. */
+* { box-sizing: border-box; }
+html { height: 100%; }
+body { margin: 0; min-height: 100%; background: var(--reope-surface); color: var(--reope-text); font: var(--reope-text-size-md)/1.45 var(--reope-font-sans); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, ul, dl, dd { margin: 0; }
+p { text-wrap: pretty; }
+ul { padding: 0; list-style: none; }
+h1 { font-size: var(--reope-text-size-xl); line-height: var(--reope-line-height-xl); font-weight: var(--reope-font-weight-semibold); text-wrap: balance; }
+h2 { font-size: var(--reope-text-size-lg); line-height: var(--reope-line-height-lg); font-weight: var(--reope-font-weight-semibold); }
+h3 { font-size: var(--reope-text-size-md); line-height: var(--reope-line-height-md); font-weight: var(--reope-font-weight-semibold); }
+::selection { background: var(--reope-text); color: var(--reope-surface); }
+:focus-visible { outline: var(--reope-focus-ring-width) solid var(--reope-focus-ring); outline-offset: var(--reope-focus-ring-offset); }
+a { color: var(--reope-accent-text); text-underline-offset: 2px; }
+.muted { color: var(--reope-text-muted); }
+.num { font-variant-numeric: tabular-nums; text-align: right; }
+code { font: var(--reope-text-size-sm)/var(--reope-line-height-sm) var(--reope-font-mono); }
+
+button, input, select, textarea { font: inherit; color: inherit; }
+button {
+  height: var(--reope-control-height); padding: 0 var(--reope-space-3); display: inline-flex; align-items: center; justify-content: center; gap: var(--reope-space-1-5); white-space: nowrap;
+  border: 1px solid var(--reope-border-strong); border-radius: var(--reope-radius-sm); background: var(--reope-surface-raised); cursor: pointer;
+  transition: background var(--reope-duration-fast) var(--reope-easing-standard), border-color var(--reope-duration-fast) var(--reope-easing-standard);
+}
+button:enabled:hover { background: var(--reope-control-hover); }
+button:enabled:active { background: var(--reope-control-pressed); }
+button.primary { background: var(--reope-accent); border-color: var(--reope-accent); color: var(--reope-on-accent); font-weight: var(--reope-font-weight-semibold); padding: 0 var(--reope-space-4); }
+button.primary:enabled:hover { background: var(--reope-accent-hover); border-color: var(--reope-accent-hover); }
+button.primary:enabled:active { background: var(--reope-accent-pressed); border-color: var(--reope-accent-pressed); }
+button.subtle { background: transparent; border-color: transparent; }
+/* Danger: only for the action that destroys something, inside its confirm. */
+button.danger { background: var(--reope-danger); border-color: var(--reope-danger); color: var(--reope-on-danger); font-weight: var(--reope-font-weight-semibold); padding: 0 var(--reope-space-4); }
+button.danger:enabled:hover { background: var(--reope-danger-hover); border-color: var(--reope-danger-hover); }
+button.danger:enabled:active { background: var(--reope-danger-pressed); border-color: var(--reope-danger-pressed); }
+/* After the variants, so a disabled main button never looks enabled. */
+button:disabled { color: var(--reope-text-disabled); border-color: var(--reope-disabled-border); background: var(--reope-disabled-bg); cursor: default; }
+button.subtle:disabled { background: transparent; border-color: transparent; }
+button[aria-busy="true"] { cursor: progress; }
+button.icon { width: var(--reope-control-height); padding: 0; flex: none; }
+input:not([type="checkbox"], [type="radio"]), select, textarea {
+  width: 100%; height: var(--reope-control-height); padding: 0 var(--reope-space-2); border: 1px solid var(--reope-border-strong); border-radius: var(--reope-radius-sm); background: var(--reope-input-bg);
+}
+:is(input, select, textarea):enabled:hover { border-color: var(--reope-input-border-hover); }
+/* A number field is as wide as its numbers, not its column (R26-F29). */
+input:is([type="number"], [inputmode="numeric"], [inputmode="decimal"], .num) { max-width: calc(8ch + 2 * var(--reope-space-2)); }
+[aria-invalid="true"] { border-color: var(--reope-border-invalid) !important; }
+:is(input, select, textarea):disabled { color: var(--reope-text-disabled); background: var(--reope-disabled-bg); border-color: var(--reope-disabled-border); }
+textarea { height: auto; padding: var(--reope-space-1-5) var(--reope-space-2); resize: none; display: block; }
+::placeholder { color: var(--reope-text-muted); opacity: 1; }
+input[type="checkbox"], input[type="radio"] { width: var(--reope-icon-size-sm); height: var(--reope-icon-size-sm); margin: 0; accent-color: var(--reope-accent); flex: none; }
+.check { display: flex; align-items: center; gap: var(--reope-space-2); min-height: var(--reope-target-min); }
+.field { display: grid; gap: var(--reope-space-1); min-width: 0; align-content: start; }
+.field > :first-child:is(span, label) { color: var(--reope-text-muted); font-size: var(--reope-text-size-sm); }
+.suffix { display: flex; align-items: center; gap: var(--reope-space-2); }
+.field .error { display: flex; gap: var(--reope-space-1-5); align-items: flex-start; color: var(--reope-danger-text); font-size: var(--reope-text-size-sm); }
+.field .error .i { width: var(--reope-icon-size-sm); height: var(--reope-icon-size-sm); margin-top: 1px; }
+.field .readonly { display: flex; align-items: center; min-height: var(--reope-control-height); }
+.check + .hint { display: block; padding-left: calc(var(--reope-icon-size-sm) + var(--reope-space-2)); margin-bottom: var(--reope-space-1); }
+.field .hint, .check + .hint { color: var(--reope-text-muted); font-size: var(--reope-text-size-sm); }
+
+progress { appearance: none; display: block; width: 100%; height: var(--reope-progress-height); border: 0; border-radius: 2px; overflow: hidden; background: var(--reope-progress-track); }
+progress::-webkit-progress-bar { background: var(--reope-progress-track); }
+progress::-webkit-progress-value { background: var(--reope-progress-fill); }
+progress::-moz-progress-bar { background: var(--reope-progress-fill); }
+.progress { /* px: flex basis, wraps the progress row under its button below 200 px */ flex: 1 1 200px; display: grid; gap: var(--reope-space-1); min-width: 0; }
+
+table { width: 100%; border-collapse: collapse; }
+th, td { height: var(--reope-row-height); padding: 2px var(--reope-space-2); text-align: left; white-space: nowrap; border-bottom: 1px solid var(--reope-border); }
+th { font-size: var(--reope-text-size-sm); font-weight: var(--reope-font-weight-semibold); color: var(--reope-text-muted); white-space: nowrap; }
+th.num { text-align: right; }
+tbody tr:last-child td { border-bottom: 0; }
+.flush :is(th, td):first-child { padding-left: var(--reope-card-padding); }
+.flush :is(th, td):last-child { padding-right: var(--reope-card-padding); }
+tbody tr:hover { background: var(--reope-surface); }
+tbody tr.selected, tbody tr.selected:hover { background: var(--reope-selection); }
+/* Row check box: the selection cue that is not colour, and the way to pick several rows. */
+:is(th, td).pick { width: 1px; padding-right: 0; }
+td.clip { max-width: 0; width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* The full text shows while the row has keyboard focus, not only on hover (R26-F38). */
+td.clip:focus-within, tr:focus-within > td.clip { white-space: normal; overflow-wrap: anywhere; }
+td button.icon { height: var(--reope-target-min); width: var(--reope-target-min); vertical-align: middle; }
+tr.issue th { color: var(--reope-text); padding-top: var(--reope-space-2); }
+tr.issue th a { float: right; font-weight: var(--reope-font-weight-regular); }
+tr.issue .i { width: var(--reope-icon-size-sm); height: var(--reope-icon-size-sm); margin-right: var(--reope-space-1-5); vertical-align: -2px; color: var(--reope-warning-text); }
+tbody tr.issue:hover { background: transparent; }
+.scroll-x { overflow-x: auto; }
+
+.i { width: var(--reope-icon-size-md); height: var(--reope-icon-size-md); flex: none; display: inline-block; background: currentColor; -webkit-mask: var(--src) center / contain no-repeat; mask: var(--src) center / contain no-repeat; }
+.bar { display: flex; align-items: center; gap: var(--reope-space-2); min-height: var(--reope-bar-height); padding: var(--reope-space-1-5) var(--reope-pane-padding); background: var(--reope-surface-raised); color: var(--reope-text); border-bottom: 2px solid var(--reope-title-bar-line); }
+.bar h1 { font-size: var(--reope-text-size-lg); line-height: var(--reope-line-height-lg); }
+/* Small logo: strokes thickened for 16-32 px; coloured by the logo token, and by the system text colour in high contrast. */
+.logo { /* px: the small logo's design height */ display: block; flex: none; height: 24px; aspect-ratio: 63 / 96; background: var(--reope-logo); -webkit-mask: url(reope-logo-small.png) center / contain no-repeat; mask: url(reope-logo-small.png) center / contain no-repeat; }
+.bar .end { margin-left: auto; display: flex; gap: 2px; align-items: center; }
+.group { background: var(--reope-surface-raised); border: 1px solid var(--reope-border); border-radius: var(--reope-card-radius); box-shadow: var(--reope-shadow-card); padding: var(--reope-card-padding-top) var(--reope-card-padding) var(--reope-card-padding); min-width: 0; }
+.group > header { display: flex; align-items: center; gap: var(--reope-space-2); min-height: var(--reope-line-height-md); margin-bottom: var(--reope-space-2); }
+.group > header .end { margin-left: auto; display: flex; }
+.group > header button { margin-block: calc(-1 * var(--reope-space-1)); } /* a button must not push the title down */
+.group > .flush { margin: 0 calc(-1 * var(--reope-card-padding)) calc(-1 * var(--reope-card-padding)); }
+.figures { display: flex; gap: var(--reope-space-2) var(--reope-figure-gap); flex-wrap: wrap; }
+.figures div { display: flex; flex-direction: column-reverse; min-width: 0; }
+.figures dt { color: var(--reope-text-muted); font-size: var(--reope-text-size-sm); }
+.figures dd { font-size: var(--reope-figure-size); line-height: 1.2; font-weight: var(--reope-font-weight-semibold); font-variant-numeric: tabular-nums; }
+.tag { display: inline-flex; align-items: center; height: var(--reope-line-height-md); padding: 0 var(--reope-space-1-5); border-radius: var(--reope-radius-sm); border: 1px solid var(--reope-border); font-size: var(--reope-text-size-sm); white-space: nowrap; }
+/* Inline message: on its status tint, with an icon in the status text colour, so colour is never the only cue. */
+.message { display: flex; gap: var(--reope-space-2); align-items: flex-start; padding: var(--reope-space-1-5) var(--reope-space-2); border-radius: var(--reope-radius-sm); }
+.message .i { margin-top: 1px; }
+.message.danger { background: var(--reope-danger-tint); }
+.message.warning { background: var(--reope-warning-tint); }
+.message.success { background: var(--reope-success-tint); }
+.message.info { background: var(--reope-info-tint); }
+.message.danger .i { color: var(--reope-danger-text); }
+.message.warning .i { color: var(--reope-warning-text); }
+.message.success .i { color: var(--reope-success-text); }
+.message.info .i { color: var(--reope-info-text); }
+/* Actions for the selected rows sit right above them, on the same tint, and name how many they touch. */
+.selbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--reope-space-2); padding: var(--reope-space-1) var(--reope-space-2); border-radius: var(--reope-radius-sm); background: var(--reope-selection); }
+.selbar select { width: auto; }
+.selbar .actions { flex-wrap: nowrap; align-items: center; }
+
+/* Modal confirm: scrim behind, one question, the safe button takes focus. */
+.scrim { position: fixed; inset: 0; z-index: var(--reope-z-index-dialog); display: grid; place-items: center; padding: var(--reope-space-4); background: var(--reope-scrim); }
+.dialog { /* px: dialog width */ width: min(400px, 100%); display: grid; gap: var(--reope-space-3); padding: var(--reope-space-4); border: 1px solid var(--reope-border); border-radius: var(--reope-radius-lg); background: var(--reope-surface-raised); box-shadow: var(--reope-shadow-popover); }
+.dialog .actions { justify-content: flex-end; }
+/* The native dialog (Dialog, Confirm, a modal Onboarding): the same card, with the scrim as its backdrop. */
+dialog.dialog { color: var(--reope-text); max-height: calc(100% - 2 * var(--reope-space-4)); overflow: auto; }
+dialog.dialog:not([open]) { display: none; }
+dialog.dialog::backdrop { background: var(--reope-scrim); }
+
+/* Menu: a popover under the button that opens it; it flips above when there is no room below. */
+.menu { /* px: menu minimum width */ min-width: 160px; padding: var(--reope-space-1); border: 1px solid var(--reope-border); border-radius: var(--reope-radius-md); background: var(--reope-surface-raised); color: var(--reope-text); box-shadow: var(--reope-shadow-popover); }
+@supports (position-area: block-end) {
+  .menu { margin: 0; position-area: block-end span-inline-start; position-try-fallbacks: flip-block; }
+}
+.menu:popover-open { display: grid; gap: 2px; }
+.menu button { justify-content: flex-start; width: 100%; border-color: transparent; background: transparent; }
+.menu button:focus { background: var(--reope-control-hover); }
+.menu button.danger-text { color: var(--reope-danger-text); }
+
+/* Tabs: an ink line under the selected tab. The row scrolls sideways in a narrow pane. */
+.tabs [role="tablist"] { display: flex; gap: var(--reope-space-1); border-bottom: 1px solid var(--reope-border); overflow-x: auto; scrollbar-width: none; }
+.tabs [role="tab"] { flex: none; padding: 0 var(--reope-space-2); border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: transparent; }
+.tabs [role="tab"]:focus-visible { outline-offset: calc(-1 * var(--reope-focus-ring-width)); }
+.tabs [role="tab"][aria-selected="true"] { border-bottom-color: var(--reope-text); font-weight: var(--reope-font-weight-semibold); }
+.tabs [role="tabpanel"] { padding-top: var(--reope-space-3); }
+
+/* Onboarding: a few short steps in a card at the top of a pane, or in a dialog. The app decides when it shows. */
+.onboarding { display: grid; gap: var(--reope-space-2); align-content: start; }
+.group.onboarding > header { margin-bottom: 0; }
+.step-count { color: var(--reope-text-muted); font-size: var(--reope-text-size-sm); }
+.onboarding-actions { flex: 1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--reope-space-2); }
+.onboarding-actions .end { margin-left: auto; display: flex; gap: var(--reope-space-2); }
+.empty { display: grid; justify-items: center; align-content: center; gap: var(--reope-space-2); text-align: center; padding: var(--reope-space-4); }
+.empty p { max-width: 44ch; color: var(--reope-text-muted); }
+.actions { display: flex; flex-wrap: wrap; gap: var(--reope-space-2); }
+.stack { display: grid; gap: var(--reope-card-gap); align-content: start; }
+.stack > * { min-width: 0; }
+
+/* Tool window and docked pane: header, scrolling middle, footer that stays. */
+.window { height: 100vh; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+.window > main { overflow: auto; scrollbar-width: thin; scrollbar-color: var(--reope-scrollbar-thumb) transparent; padding: var(--reope-pane-padding); }
+.window > footer { display: flex; flex-wrap: wrap; align-items: center; gap: var(--reope-space-2); padding: var(--reope-pane-padding) var(--reope-pane-padding); border-top: 1px solid var(--reope-border); background: var(--reope-surface-raised); }
+.window > footer .end { margin-left: auto; display: flex; gap: var(--reope-space-2); }
+
+/* Density comes from the tokens: comfortable by default, compact where data-density="compact". */
+
+.cat-olive { --cat: var(--reope-category-olive); }
+.cat-burgundy { --cat: var(--reope-category-burgundy); }
+.cat-blue { --cat: var(--reope-category-blue); }
+.cat-plum { --cat: var(--reope-category-plum); }
+.cat-teal { --cat: var(--reope-category-teal); }
+/* A category is a mark, never text colour, so it cannot be read as a status. */
+.tag[class*="cat-"] { gap: var(--reope-space-1-5); }
+.tag[class*="cat-"]::before { /* px: mark size */ content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--cat); flex: none; }
+
+/* ToolMaker chat pane */
+.said { justify-self: end; max-width: 85%; padding: var(--reope-space-2) var(--reope-space-3); border-radius: var(--reope-radius-lg); background: var(--reope-surface); border: 1px solid var(--reope-border); }
+details.steps summary { cursor: pointer; color: var(--reope-text-muted); }
+details.steps ul { padding: var(--reope-space-1) 0 0 var(--reope-space-4); color: var(--reope-text-muted); display: grid; gap: 2px; }
+.next ul { margin: var(--reope-space-1) calc(-1 * var(--reope-space-2)) 0; }
+.next button { width: 100%; height: auto; min-height: var(--reope-control-height); padding: var(--reope-space-1) var(--reope-space-2); justify-content: flex-start; text-align: left; white-space: normal; }
+.composer { width: 100%; display: grid; grid-template-columns: 1fr auto; gap: var(--reope-space-2); align-items: end; }
+
+/* Dokk admin page */
+.bar nav { display: flex; gap: var(--reope-space-1); margin-left: var(--reope-space-4); }
+.bar nav a { color: inherit; text-decoration: none; padding: var(--reope-space-1) var(--reope-space-2); border-radius: var(--reope-radius-sm); }
+.bar nav a:hover, .side a:hover { background: var(--reope-control-hover); }
+.bar nav a[aria-current] { font-weight: var(--reope-font-weight-semibold); text-decoration: underline 2px var(--reope-text); text-underline-offset: var(--reope-space-1-5); }
+.shell { /* px: page shell widths: side nav, page width, page padding */ display: grid; grid-template-columns: 184px minmax(0, 1fr); gap: var(--reope-space-6); max-width: 1240px; margin: 0 auto; padding: 20px 20px 40px; }
+.shell h1 { font-size: var(--reope-text-size-2xl); line-height: var(--reope-line-height-2xl); }
+.side ul { display: grid; gap: 2px; }
+.side a { display: flex; align-items: center; gap: var(--reope-space-2); height: var(--reope-row-height); padding: 0 var(--reope-space-2); color: inherit; text-decoration: none; border-radius: var(--reope-radius-sm); }
+.side a[aria-current] { background: var(--reope-selection); font-weight: var(--reope-font-weight-semibold); }
+.filters { display: flex; flex-wrap: wrap; gap: var(--reope-space-2) var(--reope-space-3); align-items: end; }
+.filters .field { /* px: filter field width */ width: 160px; }
+.legend { display: flex; flex-wrap: wrap; gap: var(--reope-space-1) var(--reope-space-4); font-size: var(--reope-text-size-sm); }
+.legend span { display: inline-flex; align-items: center; gap: var(--reope-space-1-5); }
+.legend i, .tip i { /* px: mark size */ width: 10px; height: 10px; border-radius: 2px; background: var(--cat); }
+.chart {
+  /* px: chart geometry: plot height and room for the axis labels */
+  position: relative; height: 180px; margin: 16px 0 20px 40px; display: flex; align-items: flex-end; gap: 2px; border-bottom: 1px solid var(--reope-chart-axis);
+  background: linear-gradient(var(--reope-chart-grid) 0 0) 0 0 / 100% 1px no-repeat, linear-gradient(var(--reope-chart-grid) 0 0) 0 50% / 100% 1px no-repeat;
+}
+.chart .y { position: absolute; right: calc(100% + var(--reope-space-2)); transform: translateY(-50%); font-size: var(--reope-text-size-xs); color: var(--reope-text-muted); font-variant-numeric: tabular-nums; }
+.chart .day, .chart .day:hover { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; border-radius: 0; background: none; cursor: default; position: relative; flex-direction: column; justify-content: flex-end; gap: 2px; }
+.day i { /* px: bar width */ width: min(24px, 80%); background: var(--cat); }
+.day i:first-child { border-radius: var(--reope-radius-sm) var(--reope-radius-sm) 0 0; }
+.day:hover i { opacity: .85; }
+.day b { position: absolute; top: calc(100% + var(--reope-space-1)); font-weight: var(--reope-font-weight-regular); font-size: var(--reope-text-size-xs); color: var(--reope-text-muted); }
+.tip { /* px: tooltip min width */ position: absolute; z-index: var(--reope-z-index-tooltip); bottom: var(--reope-space-2); pointer-events: none; min-width: 136px; padding: var(--reope-space-2) var(--reope-space-2-5); display: grid; gap: 2px; background: var(--reope-tooltip-bg); color: var(--reope-tooltip-text); border-radius: var(--reope-radius-md); box-shadow: var(--reope-shadow-popover); font-size: var(--reope-text-size-sm); }
+.tip span { display: flex; align-items: center; gap: var(--reope-space-1-5); }
+.tip span b { margin-left: auto; font-variant-numeric: tabular-nums; }
+
+/* WPF tool window, drawn in the browser */
+.caption { /* px: Windows caption height */ display: flex; align-items: center; height: 32px; padding-left: var(--reope-pane-padding); background: var(--reope-surface-raised); color: var(--reope-text); border-bottom: 2px solid var(--reope-title-bar-line); }
+.caption button + button { margin-left: 0; }
+.caption button { /* px: Windows caption buttons */ margin-left: auto; height: 31px; width: 44px; border: 0; border-radius: 0; background: transparent; }
+.split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--reope-card-gap); align-items: start; }
+.wide { grid-column: 1 / -1; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--reope-space-3); }
+td input:not([type="checkbox"]) { /* px: fits a compact row, text lines up with the column */ height: 22px; padding: 0 var(--reope-space-1); margin-left: -5px; border-color: var(--reope-border); background: var(--reope-input-bg); }
+td input:hover, td input:focus { border-color: var(--reope-border-strong); background: var(--reope-input-bg); }
+
+/* Narrow pane: tighter cells, so short values still fit beside a scrollbar. */
+@media (max-width: 360px) {
+  :not(.flush) > table :is(th, td) { padding-inline: var(--reope-space-1); }
+  /* The main button takes the whole row in a narrow docked pane; the others wrap below it (R26-F14). */
+  .actions > button.primary { flex: 1 1 100%; }
+}
+@media (max-width: 760px) {
+  .split, .shell { grid-template-columns: minmax(0, 1fr); }
+  .side ul { display: flex; flex-wrap: wrap; }
+  .shell { padding: var(--reope-space-3); gap: var(--reope-space-4); }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* Windows high contrast. The system picks every colour; keep what colour alone was carrying. */
+@media (forced-colors: active) {
+  .i, .logo { forced-color-adjust: none; background: CanvasText; }
+  :is(button, a) .i { background: ButtonText; }
+  a .i { background: LinkText; }
+  button:disabled .i { background: GrayText; }
+  /* Colour is gone here, so each series gets its own pattern, the same in bars, legend and tooltip. */
+  .cat-olive { --hc-fill: CanvasText; }
+  .cat-burgundy { /* px: pattern */ --hc-fill: repeating-linear-gradient(45deg, CanvasText 0 2px, Canvas 0 5px); }
+  .cat-blue { /* px: pattern */ --hc-fill: repeating-linear-gradient(0deg, CanvasText 0 2px, Canvas 0 4px); }
+  .cat-plum { /* px: pattern */ --hc-fill: radial-gradient(circle, CanvasText 1px, Canvas 1.5px) 0 0 / 4px 4px; }
+  .cat-teal { --hc-fill: Canvas; }
+  .day i, .legend i, .tip i { forced-color-adjust: none; background: var(--hc-fill); outline: 1px solid CanvasText; outline-offset: -1px; }
+  .selbar, .said { outline: 1px solid CanvasText; }
+  .tabs [role="tab"] { border-bottom-color: Canvas; }
+  .tabs [role="tab"][aria-selected="true"] { border-bottom-color: Highlight; }
+  .side a[aria-current] { outline: 1px solid CanvasText; }
+  button.primary, button.danger, :is(input, select, textarea)[aria-invalid="true"] { border-width: 2px; }
+  progress { forced-color-adjust: none; background: Canvas; outline: 1px solid CanvasText; }
+  progress::-webkit-progress-value { background: Highlight; }
+  .field .error .i, .message.danger .i { background: CanvasText; }
+}

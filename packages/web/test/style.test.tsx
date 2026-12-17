@@ -1,0 +1,24 @@
+import { expect, it } from 'vitest';
+import { render } from '@testing-library/preact';
+import { Button, Checkbox, Confirm, Dialog, EmptyState, Field, Menu, Message, Onboarding, Select, Table, Tabs } from '../src/preact';
+
+it('no_component_sets_style', () => {
+  const { container } = render(
+    <div>
+      <Button variant="primary" icon="plus" busy>Add</Button>
+      <Field label="Name" hint="Hint" error="Error"><input /></Field>
+      <Select label="Level"><option>Level 01</option></Select>
+      <Checkbox label="Skip" hint="Hint" />
+      <Dialog open title="Export" onClose={() => {}} actions={<Button>Close</Button>}>Body</Dialog>
+      <Confirm open title="Delete?" text="Gone." action="Delete setup" onConfirm={() => {}} onCancel={() => {}} />
+      <Menu label="More" items={[{ label: 'Rename', onSelect: () => {} }]} />
+      <Table rows={[{ id: 'a' }]} columns={[{ header: 'Id', cell: (r: { id: string }) => r.id }]} rowId={(r) => r.id} selectable />
+      <Tabs label="Tabs" tabs={[{ id: 'a', label: 'A', panel: 'A' }]} />
+      <Message tone="info">Info</Message>
+      <EmptyState title="Empty" text="Nothing yet." />
+      <Onboarding open variant="panel" steps={[{ title: 'One', text: 'Text' }, { title: 'Two', text: 'Text' }]} finishLabel="Done" onFinish={() => {}} onSkip={() => {}} />
+    </div>,
+  );
+  expect(document.body.querySelectorAll('[style]')).toHaveLength(0);
+  expect(container.innerHTML.length).toBeGreaterThan(500);
+});
