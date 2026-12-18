@@ -17,7 +17,8 @@
   </PropertyGroup>
   <ItemGroup>
     <None Include="../README.md" Pack="true" PackagePath="" />
-    <None Include="../../../fonts/ibm-plex-sans/OFL.txt" Pack="true" PackagePath="licenses/IBM-Plex-OFL.txt" />
+    <None Include="../../../fonts/inter/OFL.txt" Pack="true" PackagePath="licenses/Inter-OFL.txt" />
+    <None Include="../../../fonts/ibm-plex-mono/OFL.txt" Pack="true" PackagePath="licenses/IBM-Plex-Mono-OFL.txt" />
   </ItemGroup>
   <ItemGroup>
     <!-- Both come from `npm run build`. -->

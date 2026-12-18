@@ -35,7 +35,7 @@ test('reope.css has no URL outside the package', () => {
   const urls = [...css.matchAll(/url\(["']?([^"')]+)/g)].map((m) => m[1]);
   assert.ok(urls.length > 0);
   for (const u of urls) if (!u.startsWith('data:')) assert.ok(existsSync(join(web, u)), `${u} ships beside reope.css`);
-  for (const f of ['IBMPlexSans-Regular.woff2', 'IBMPlexSans-SemiBold.woff2', 'IBMPlexMono-Regular.woff2']) assert.match(css, new RegExp(`url\\("fonts/${f}"\\)`), f);
+  for (const f of ['Inter-Regular.woff2', 'Inter-SemiBold.woff2', 'IBMPlexMono-Regular.woff2']) assert.match(css, new RegExp(`url\\("fonts/${f}"\\)`), f);
 });
 
 test('prefers_dark_without_attribute', () => {

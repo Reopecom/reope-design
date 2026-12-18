@@ -65,12 +65,14 @@ namespace Reope.Design.Wpf.Tests
         public void fonts_resolve_from_the_embedded_files()
         {
             var d = ReopeResources.Build(ReopeThemeKind.Light, ReopeDensity.Comfortable, false);
-            foreach (var key in new[] { "Reope.FontSans", "Reope.FontMono" })
+            foreach (var (key, weight, name) in new[] { ("Reope.FontSans", FontWeights.Normal, "Inter"), ("Reope.FontSans", FontWeights.SemiBold, "Inter"), ("Reope.FontMono", FontWeights.Normal, "IBM Plex Mono") })
             {
-                var family = (FontFamily)d[key];
-                var face = new Typeface(family, FontStyles.Normal, FontWeights.Normal, FontStretches.Normal);
+                var face = new Typeface((FontFamily)d[key], FontStyles.Normal, weight, FontStretches.Normal);
                 Assert.That(face.TryGetGlyphTypeface(out var glyphs), key);
-                Assert.That(glyphs.FamilyNames.Values.Any(n => n.StartsWith("IBM Plex")), key);
+                Assert.That(glyphs.FamilyNames.Values, Has.Some.StartsWith(name), key);
+                // SemiBold must come from its own file, not from Regular made bold by WPF.
+                Assert.That(glyphs.Weight, Is.EqualTo(weight), key + " " + weight);
+                Assert.That(glyphs.StyleSimulations, Is.EqualTo(StyleSimulations.None), key + " " + weight);
             }
         }
 

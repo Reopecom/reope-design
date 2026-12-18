@@ -48,3 +48,16 @@ for (const comp of ['toolmaker-panel.html', 'toolmaker-states.html']) test(`no_o
     await p.close();
   }
 });
+
+// Inter's cv05 gives lowercase l a tail, so l never reads as I. The font shorthand resets font-feature-settings, so check where it lands.
+test('inter_cv05_reaches_sans_text_not_code (in a browser)', { skip }, async () => {
+  const p = await page('</head><body><h2>Title</h2><button>Run</button><input value="l1I"><table><tr><td>Cell</td></tr></table><code>id</code>'
+    + '<span id="on">llllllllll</span><span id="off" style="font-feature-settings: normal">llllllllll</span></body></html>');
+  const ffs = (sel) => p.eval(`getComputedStyle(document.querySelector(${JSON.stringify(sel)})).fontFeatureSettings`);
+  for (const sel of ['body', 'h2', 'button', 'input', 'td']) assert.match(await ffs(sel), /"cv05"/, sel);
+  assert.doesNotMatch(await ffs('code'), /cv05/, 'code');
+  // The tailed l is wider than the plain one, so this fails when Inter or its cv05 glyph is missing.
+  const [on, off] = await p.eval('document.fonts.ready.then(() => ["on", "off"].map((id) => document.getElementById(id).getBoundingClientRect().width))');
+  assert.ok(on > off, `cv05 l ${on}px, plain l ${off}px`);
+  await p.close();
+});

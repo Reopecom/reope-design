@@ -1,6 +1,6 @@
 # Reope.Design.Wpf
 
-The Reope Design System for WPF tools: light and dark themes, two densities, styles for the standard controls, and the fonts (IBM Plex Sans and IBM Plex Mono). Targets `net48` and `net8.0-windows`. No Revit reference.
+The Reope Design System for WPF tools: light and dark themes, two densities, styles for the standard controls, and the fonts (Inter and IBM Plex Mono). Targets `net48` and `net8.0-windows`. No Revit reference.
 
 ## Adopt it
 
@@ -68,5 +68,6 @@ Two controls, built in code. They only display: the tool decides when it is the 
 ## Notes
 
 - A check box column in a `DataGrid`: use a `DataGridTemplateColumn` holding a `CheckBox`. `DataGridCheckBoxColumn` brings its own style and ignores this one.
+- Inter has no feature settings in WPF, so lowercase l and uppercase I look alike. Put IDs and paths in IBM Plex Mono: `FontFamily="{DynamicResource Reope.FontMono}"`. On the web, Inter puts a tail on the l (cv05).
 - Windows high contrast is read when a window is themed. A window that is already open keeps its colours until it is reopened.
 - The gallery in `gallery/` shows every control in every state.

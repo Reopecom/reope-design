@@ -1,5 +1,5 @@
 // Resolves tokens/, fails on contrast or naming problems, and writes every platform output to dist/.
-import { mkdirSync, writeFileSync, readFileSync, readdirSync, copyFileSync, existsSync } from 'node:fs';
+import { mkdirSync, writeFileSync, readFileSync, readdirSync, copyFileSync, existsSync, rmSync } from 'node:fs';
 import { basename, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { resolveTokens } from './resolve.mjs';
@@ -41,6 +41,8 @@ export function build({ tokensDir, outDir, bookPath = BOOK, manualDir = MANUAL, 
   writeFileSync(join(outDir, 'design-manual/color.json'), JSON.stringify(designManual(resolved), null, 2) + '\n');
   const manual = readdirSync(manualDir).filter((f) => f.endsWith('.md')).sort().map((f) => readFileSync(join(manualDir, f), 'utf8'));
   writeFileSync(join(outDir, 'artifact/README.md'), brandBook(readFileSync(bookPath, 'utf8'), resolved, manual));
+  // Emptied first: the WPF project embeds every dist/fonts/*.ttf, so a font left from an earlier build would ship.
+  rmSync(join(outDir, 'fonts'), { recursive: true, force: true });
   mkdirSync(join(outDir, 'fonts'), { recursive: true });
   for (const f of readdirSync(FONTS, { recursive: true }))
     if (f.endsWith('.ttf')) copyFileSync(join(FONTS, f), join(outDir, 'fonts', basename(f)));
@@ -73,10 +75,11 @@ export function designFiles(resolved) {
 
 // packages/web/dist: the self-contained reope.css with its font files and licences, and the tokens module.
 function buildWeb(resolved, dir) {
+  rmSync(join(dir, 'fonts'), { recursive: true, force: true });
   mkdirSync(join(dir, 'fonts'), { recursive: true });
   const fontFiles = readdirSync(FONTS, { recursive: true });
   for (const [, , file] of WEB_FONTS) copyFileSync(join(FONTS, fontFiles.find((f) => basename(f) === file)), join(dir, 'fonts', file));
-  for (const family of ['ibm-plex-sans', 'ibm-plex-mono']) copyFileSync(join(FONTS, family, 'OFL.txt'), join(dir, 'fonts', `OFL-${family}.txt`));
+  for (const family of ['inter', 'ibm-plex-mono']) copyFileSync(join(FONTS, family, 'OFL.txt'), join(dir, 'fonts', `OFL-${family}.txt`));
   copyFileSync(join(LUCIDE, 'LICENSE'), join(dir, 'LICENSE-lucide.txt'));
   const icons = JSON.parse(readFileSync(join(WEB, 'src/icons.json'), 'utf8')).map((n) => [n, readFileSync(join(LUCIDE, 'icons', `${n}.svg`), 'utf8')]);
   const { version } = JSON.parse(readFileSync(join(WEB, 'package.json'), 'utf8'));
