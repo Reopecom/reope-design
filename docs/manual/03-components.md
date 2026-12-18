@@ -264,6 +264,21 @@ A menu holds more actions behind an icon button. The arrow keys, Home and End mo
 ]} />
 ```
 
+**Radio and check items.** An item with `kind: 'radio'` or `kind: 'check'` is a `menuitemradio` or `menuitemcheckbox` with `aria-checked`, and shows a check mark when `checked`. The app sets `checked`; choosing an item calls `onSelect` and closes the menu, as for any item. An entry with `kind: 'group'` is a label, not an item: it names the items under it, which form a `group`, and keys skip it. Use this for a setting with a few values, such as Theme in an account menu. `icon` changes the menu button's icon (`users` for an account menu).
+
+```tsx
+<Menu label="Account" icon="users" items={[
+  { kind: 'group', label: 'Theme' },
+  { kind: 'radio', label: 'System', checked: theme === 'system', onSelect: () => setTheme('system') },
+  { kind: 'radio', label: 'Light', checked: theme === 'light', onSelect: () => setTheme('light') },
+  { kind: 'radio', label: 'Dark', checked: theme === 'dark', onSelect: () => setTheme('dark') },
+  { kind: 'group', label: 'Account' },
+  { label: 'Sign out', onSelect: signOut },
+]} />
+```
+
+For Theme, System removes `data-theme` from the root so the page follows the operating system; Light and Dark set it. Store the choice per person.
+
 WPF has no menu style yet.
 
 ### Message and toast

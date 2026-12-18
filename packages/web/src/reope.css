@@ -164,6 +164,11 @@ dialog.dialog::backdrop { background: var(--reope-scrim); }
 .menu button { justify-content: flex-start; width: 100%; border-color: transparent; background: transparent; }
 .menu button:focus { background: var(--reope-control-hover); }
 .menu button.danger-text { color: var(--reope-danger-text); }
+/* Radio and check items: the check mark shows only when on, so the labels line up. A group label names the items under it. */
+.menu [aria-checked="false"] .i { visibility: hidden; }
+.menu [role="group"] { display: grid; gap: 2px; }
+.menu [role="group"]:not(:first-child) { margin-top: var(--reope-space-1); padding-top: var(--reope-space-1); border-top: 1px solid var(--reope-border); }
+.menu-label { padding: var(--reope-space-1) var(--reope-space-3) 0; color: var(--reope-text-muted); font-size: var(--reope-text-size-sm); }
 
 /* Tabs: an ink line under the selected tab. The row scrolls sideways in a narrow pane. */
 .tabs [role="tablist"] { display: flex; gap: var(--reope-space-1); border-bottom: 1px solid var(--reope-border); overflow-x: auto; scrollbar-width: none; }

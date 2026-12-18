@@ -171,6 +171,22 @@ function FilterBarStates() {
   );
 }
 
+/** An account menu with a Theme group: radio items, one on, and a plain action under them. */
+function ThemeMenu() {
+  const [theme, setTheme] = useState<'System' | 'Light' | 'Dark'>('System');
+  return (
+    <State name="Radio items under a group label">
+      <span>Signed in as Kim</span>
+      <Menu label="Account" icon="users" items={[
+        { kind: 'group', label: 'Theme' },
+        ...(['System', 'Light', 'Dark'] as const).map((t) => ({ kind: 'radio' as const, label: t, checked: theme === t, onSelect: () => setTheme(t) })),
+        { kind: 'group', label: 'Account' },
+        { label: 'Sign out', onSelect: () => {} },
+      ]} />
+    </State>
+  );
+}
+
 function SwitchStates() {
   const [own, setOwn] = useState(true);
   return (
@@ -223,10 +239,13 @@ const previews: Record<string, () => ComponentChildren> = {
   Dialog: () => <DialogStates />,
   Confirm: () => <ConfirmStates />,
   Menu: () => (
-    <State name="Closed; open it with its button or the keyboard">
-      <span>Room numbers to doors</span>
-      <Menu label="More actions for Room numbers to doors" items={[{ label: 'Rename setup', onSelect: () => {} }, { label: 'Duplicate setup', onSelect: () => {} }, { label: 'Delete setup…', onSelect: () => {}, danger: true }]} />
-    </State>
+    <>
+      <State name="Closed; open it with its button or the keyboard">
+        <span>Room numbers to doors</span>
+        <Menu label="More actions for Room numbers to doors" items={[{ label: 'Rename setup', onSelect: () => {} }, { label: 'Duplicate setup', onSelect: () => {} }, { label: 'Delete setup…', onSelect: () => {}, danger: true }]} />
+      </State>
+      <ThemeMenu />
+    </>
   ),
   Table: () => (
     <>
