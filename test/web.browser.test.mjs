@@ -92,3 +92,21 @@ test('empty_select_is_muted_not_italic (in a browser)', { skip }, async () => {
   assert.deepEqual(await look('off'), [await token('text-disabled'), 'normal']);
   await p.close();
 });
+
+// The switch fits a control row with its label on the left, its thumb moves when on, and it keeps a track and thumb in high contrast.
+test('switch_fits_the_control_row (in a browser)', { skip }, async () => {
+  const body = '</head><body><label class="switch" style="width: 300px"><span>Self managed</span><input type="checkbox" role="switch" id="off"></label>'
+    + '<label class="switch"><span>On</span><input type="checkbox" role="switch" id="on" checked></label></body></html>';
+  for (const forcedColors of [false, true]) {
+    const p = await page(body, { forcedColors });
+    const at = (id) => p.eval(`(() => { const e = document.getElementById('${id}'), r = e.getBoundingClientRect(), l = e.parentElement.getBoundingClientRect(), s = getComputedStyle(e);
+      return { h: r.height, w: r.width, right: l.right - r.right, row: l.height, pos: s.backgroundPosition, img: s.backgroundImage !== 'none', edge: s.borderTopStyle }; })()`);
+    const off = await at('off'), on = await at('on');
+    assert.ok(off.h >= 16 && off.h <= 28 && off.w > off.h, `switch ${off.w}x${off.h}`);
+    assert.equal(off.right, 0, 'the switch sits at the right of its row');
+    assert.equal(off.row, 28, 'the row is the control height');
+    assert.notEqual(on.pos, off.pos, 'the thumb moves when on');
+    assert.ok(off.img && on.img && off.edge === 'solid', `thumb and track drawn (forced colours ${forcedColors})`);
+    await p.close();
+  }
+});

@@ -2,7 +2,7 @@
 // ReopePreviews.show('<Name>'); ?density=compact switches density. The ToolMaker mockup is in toolmaker.tsx.
 import { render, type ComponentChildren } from 'preact';
 import { useState } from 'preact/hooks';
-import { Button, Checkbox, Confirm, Dialog, EmptyState, Field, FirstRunBanner, HelpDrawer, Icon, Menu, Message, Onboarding, Select, Table, Tabs, Tag, type Step } from '../src/preact';
+import { Button, Checkbox, Confirm, Dialog, EmptyState, Field, FirstRunBanner, HelpDrawer, Icon, Menu, Message, Onboarding, Select, Switch, Table, Tabs, Tag, type Step } from '../src/preact';
 import icons from '../src/icons.json';
 
 export { toolmaker } from './toolmaker';
@@ -135,6 +135,19 @@ function HelpDrawerStates() {
   );
 }
 
+function SwitchStates() {
+  const [own, setOwn] = useState(true);
+  return (
+    <section class="group stack">
+      <Switch label="Self managed" checked={own} onChange={setOwn} />
+      <Switch label="Send a weekly report" checked={false} onChange={() => {}} />
+      <Switch label="Disabled, on" checked disabled onChange={() => {}} />
+      <Switch label="Disabled, off" checked={false} disabled onChange={() => {}} />
+      <Field label="Domain"><input value="example.com" /></Field>
+    </section>
+  );
+}
+
 const previews: Record<string, () => ComponentChildren> = {
   Button: () => (
     <>
@@ -203,6 +216,7 @@ const previews: Record<string, () => ComponentChildren> = {
   EmptyState: () => (
     <section class="group"><EmptyState title="No tasks yet" text="Add this setup as a task to run several setups in one go." action={<Button>Add as task</Button>} /></section>
   ),
+  Switch: () => <SwitchStates />,
   Tag: () => (
     <>
       <State name="Status: icon, words and the status colour"><Tag status="danger">Error</Tag><Tag status="warning">Warning</Tag><Tag status="info">Info</Tag><Tag status="success">Signed</Tag></State>

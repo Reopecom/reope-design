@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
 import { render } from '@testing-library/preact';
-import { Button, Checkbox, Confirm, Dialog, EmptyState, Field, FirstRunBanner, HelpDrawer, Menu, Message, Onboarding, Select, Table, Tabs, Tag } from '../src/preact';
+import { Button, Checkbox, Confirm, Dialog, EmptyState, Field, FirstRunBanner, HelpDrawer, Menu, Message, Onboarding, Select, Switch, Table, Tabs, Tag } from '../src/preact';
 
 it('no_component_sets_style', () => {
   const { container } = render(
@@ -9,6 +9,7 @@ it('no_component_sets_style', () => {
       <Field label="Name" hint="Hint" error="Error"><input /></Field>
       <Select label="Level"><option>Level 01</option></Select>
       <Checkbox label="Skip" hint="Hint" />
+      <Switch label="On" checked onChange={() => {}} />
       <Dialog open title="Export" onClose={() => {}} actions={<Button>Close</Button>}>Body</Dialog>
       <Confirm open title="Delete?" text="Gone." action="Delete setup" onConfirm={() => {}} onCancel={() => {}} />
       <Menu label="More" items={[{ label: 'Rename', onSelect: () => {} }]} />

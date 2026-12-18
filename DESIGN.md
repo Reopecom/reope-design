@@ -392,6 +392,7 @@ The web components are `@reopecom/design/preact`; the WPF styles are `Reope.Desi
 - **Field.** Say what is wrong and how to fix it ("Enter a distance from 1 to 1000 mm").
 - **Select.** Use the native select, which has keyboard and screen reader support built in.
 - **Check box and radio button.** Write the label as the thing that is true when the box is ticked ("Skip elements that already have a number").
+- **Switch.** Use a switch for a setting that applies at once ("Self managed"), and name the setting, not the action.
 - **Table.** Show the check box and the count whenever rows can be selected.
 - **Tree.** A tree shows items that open and close.
 - **Tabs.** Use tabs for views of the same thing.

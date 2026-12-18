@@ -53,6 +53,18 @@ select:enabled:has(option[value=""]:checked) { color: var(--reope-text-muted); }
 select:has(option[value=""]:checked) option { color: var(--reope-text); }
 input[type="checkbox"], input[type="radio"] { width: var(--reope-icon-size-sm); height: var(--reope-icon-size-sm); margin: 0; accent-color: var(--reope-accent); flex: none; }
 .check { display: flex; align-items: center; gap: var(--reope-space-2); min-height: var(--reope-target-min); }
+/* Switch: a native check box with role="switch", label left and switch right in a control-height row. The thumb is a gradient, so
+   the one element stays the control. */
+.switch { display: flex; align-items: center; justify-content: space-between; gap: var(--reope-space-3); min-height: var(--reope-control-height); }
+input[type="checkbox"][role="switch"] {
+  /* px: pill radius and the thumb's 2 px inset */
+  appearance: none; cursor: pointer; width: calc(2 * var(--reope-icon-size-md) + var(--reope-space-1)); height: calc(var(--reope-icon-size-md) + var(--reope-space-1));
+  border: 1px solid var(--reope-border-strong); border-radius: 999px; background-color: var(--reope-input-bg); --thumb: var(--reope-text-muted);
+  background-image: radial-gradient(circle closest-side, var(--thumb) 92%, transparent); background-size: var(--reope-icon-size-sm) var(--reope-icon-size-sm);
+  background-repeat: no-repeat; background-position: left 2px center; transition: background-position var(--reope-duration-fast) var(--reope-easing-standard);
+}
+input[type="checkbox"][role="switch"]:checked { /* px: the thumb's 2 px inset */ background-color: var(--reope-accent); border-color: var(--reope-accent); --thumb: var(--reope-on-accent); background-position: right 2px center; }
+input[type="checkbox"][role="switch"]:disabled { background-color: var(--reope-disabled-bg); border-color: var(--reope-disabled-border); --thumb: var(--reope-text-disabled); cursor: default; }
 .field { display: grid; gap: var(--reope-space-1); min-width: 0; align-content: start; }
 .field > :first-child:is(span, label) { color: var(--reope-text-muted); font-size: var(--reope-text-size-sm); }
 .suffix { display: flex; align-items: center; gap: var(--reope-space-2); }
@@ -276,4 +288,9 @@ tr.add button.icon { width: var(--reope-control-height); height: var(--reope-con
   progress { forced-color-adjust: none; background: Canvas; outline: 1px solid CanvasText; }
   progress::-webkit-progress-value { background: Highlight; }
   .field .error .i, .message.danger .i { background: CanvasText; }
+  /* The switch draws its own track and thumb, so it picks the system colours itself. */
+  input[type="checkbox"][role="switch"] { forced-color-adjust: none; background-color: Canvas; border-color: CanvasText; --thumb: CanvasText; }
+  input[type="checkbox"][role="switch"]:checked { background-color: Highlight; border-color: Highlight; --thumb: HighlightText; }
+  input[type="checkbox"][role="switch"]:disabled { background-color: Canvas; border-color: GrayText; --thumb: GrayText; }
+  input[type="checkbox"][role="switch"]:focus-visible { outline-color: CanvasText; }
 }

@@ -98,6 +98,23 @@ Check boxes and radio buttons are native, with the label to the right and an opt
 
 The web has no radio component. Use the native element in a `label` with the `check` class.
 
+### Switch
+
+A switch turns a setting on or off at once. It is a native check box with `role="switch"`, so the keyboard (Space) and screen readers work as for a check box, and it is read as "switch, on" or "off".
+
+Anatomy: a `control-height` row with the label on the left and the switch on the right. The track is `border-strong` on `input-bg` when off and `accent` when on, with the thumb in `text-muted` or `on-accent`. The thumb moves to the right when on, so the state shows without colour.
+
+States: off, on, hover, focus (the `focus-ring` around the track), and disabled in `disabled-bg`, `disabled-border` and `text-disabled`. In high contrast the track and thumb take the system colours.
+
+- Do: use a switch for a setting that applies at once ("Self managed"), and name the setting, not the action.
+- Don't: use a switch in a form that waits for Save or Apply. Use a check box there.
+
+```tsx
+<Switch label="Self managed" checked={org.selfManaged} onChange={(on) => setSelfManaged(on)} />
+```
+
+In plain HTML: `<label class="switch"><span>Self managed</span><input type="checkbox" role="switch"></label>`. Rows of switches and fields share one left edge: put them in the same `stack`. WPF has no switch yet.
+
 ### Table
 
 A table has a header row and rows of `row-height`. Numbers are right-aligned with tabular figures. When people act on rows, the table gets a check box column and an "N selected" count above it.
