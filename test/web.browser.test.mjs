@@ -110,3 +110,19 @@ test('switch_fits_the_control_row (in a browser)', { skip }, async () => {
     await p.close();
   }
 });
+
+// Master-detail: a wide split keeps the list beside the detail, which scrolls on its own; a narrow one makes the detail the page,
+// with a back link instead of the close button.
+test('master_detail_keeps_the_list_until_narrow (in a browser)', { skip }, async () => {
+  const split = (w) => `<div style="width: ${w}px"><div class="split"><section class="group" id="list-${w}"><table><tbody><tr aria-current="true"><td><a href="?app=1">Door ratings</a></td></tr></tbody></table></section>`
+    + `<section class="group detail" id="detail-${w}"><header><a class="back" href="?">Back to apps</a><h2>Door ratings</h2><button class="icon subtle close" aria-label="Close"></button></header><p>Detail</p></section></div></div>`;
+  const p = await page(`</head><body>${split(1100)}${split(600)}</body></html>`, { width: 1200, height: 800 });
+  const shown = (sel) => p.eval(`(() => { const e = document.querySelector(${JSON.stringify(sel)}); return !!e && getComputedStyle(e).display !== 'none' && e.getBoundingClientRect().width > 0; })()`);
+  assert.deepEqual([await shown('#list-1100'), await shown('#detail-1100'), await shown('#detail-1100 .back'), await shown('#detail-1100 .close')], [true, true, false, true], 'wide');
+  assert.equal(await p.eval('getComputedStyle(document.querySelector("#detail-1100")).overflowY'), 'auto', 'the detail scrolls on its own');
+  assert.deepEqual([await shown('#list-600'), await shown('#detail-600'), await shown('#detail-600 .back'), await shown('#detail-600 .close')], [false, true, true, false], 'narrow');
+  assert.equal(await p.eval('Math.round(document.querySelector("#detail-600").getBoundingClientRect().width)'), 600, 'the detail takes the page');
+  const cue = await p.eval('getComputedStyle(document.querySelector("#list-1100 td")).boxShadow');
+  assert.notEqual(cue, 'none', 'the open row has a mark, not only a tint');
+  await p.close();
+});

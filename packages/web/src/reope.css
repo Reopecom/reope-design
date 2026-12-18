@@ -262,6 +262,21 @@ details.steps ul { padding: var(--reope-space-1) 0 0 var(--reope-space-4); color
 .caption button { /* px: Windows caption buttons */ margin-left: auto; height: 31px; width: 44px; border: 0; border-radius: 0; background: transparent; }
 .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--reope-card-gap); align-items: start; }
 .wide { grid-column: 1 / -1; }
+/* Master-detail: a .split with a .detail keeps the list beside the detail, which scrolls on its own and has a close button.
+   When the split is narrower than 760 px the detail is the page: the list hides and the back link shows. */
+.split:has(> .detail) { container-type: inline-size; }
+.split > .detail { position: sticky; top: var(--reope-space-4); max-height: calc(100vh - 2 * var(--reope-space-4)); overflow: auto; }
+.detail > header { flex-wrap: wrap; }
+.detail .back { display: none; flex-basis: 100%; }
+/* The open row: a 2 px ink mark at its start as well as the tint, so the tint is never the only cue. */
+tbody tr[aria-current="true"] { background: var(--reope-selection); }
+tbody tr[aria-current="true"] > :first-child { box-shadow: inset 2px 0 var(--reope-text); }
+@container (max-width: 760px) {
+  .split > :not(.detail) { display: none; }
+  .split > .detail { grid-column: 1 / -1; position: static; max-height: none; overflow: visible; }
+  .detail .back { display: block; }
+  .detail .close { display: none; }
+}
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--reope-space-3); }
 /* Compact edit cell, opt in with table.edit: the input fits the row and its text lines up with the column. :where keeps the old weight. */
 :where(table.edit tr:not(.add)) td input:not([type="checkbox"]) { /* px: fits a compact row, text lines up with the column */ height: 22px; padding: 0 var(--reope-space-1); margin-left: -5px; border-color: var(--reope-border); background: var(--reope-input-bg); }
@@ -299,6 +314,7 @@ tr.add button.icon { width: var(--reope-control-height); height: var(--reope-con
   .tabs [role="tab"] { border-bottom-color: Canvas; }
   .tabs [role="tab"][aria-selected="true"] { border-bottom-color: Highlight; }
   .side a[aria-current] { outline: 1px solid CanvasText; }
+  tbody tr[aria-current="true"] { outline: 2px solid Highlight; outline-offset: -2px; }
   button.primary, button.danger, :is(input, select, textarea)[aria-invalid="true"] { border-width: 2px; }
   progress { forced-color-adjust: none; background: Canvas; outline: 1px solid CanvasText; }
   progress::-webkit-progress-value { background: Highlight; }

@@ -55,3 +55,29 @@ An admin page has a bar with the main navigation, a side list of pages, and the 
 ```
 
 At 760 px or less, the side list goes above the content.
+
+### List and detail
+
+A page that opens one item from a list (an app, an org, a log entry) shows the detail beside the list, not over it. The list stays visible and usable, so people move from item to item without closing anything. There is no scrim and no slide-over panel.
+
+- **Layout.** A `split` holds the list, then a `group` with the `detail` class. The detail scrolls on its own and stays in view while the list scrolls.
+- **Open item.** The open row has `aria-current="true"`: the `selection` tint and a 2 px ink mark at its start, and an outline in high contrast. Its name is a link to the item's URL.
+- **Selection lives in the URL** (`?app=42`), so a detail can be linked to, reloaded and reached with Back.
+- **Close.** The detail's header ends in a close button (`close` class, `x` icon, "Close"), which removes the item from the URL.
+- **Narrow.** When the split is narrower than 760 px, which is a window of about 1000 px in the admin shell, the detail is the page: the list hides and a "Back to apps" link (`back` class) shows above the title instead of the close button. The app renders the same markup; `reope.css` does the switch.
+
+```html
+<div class="split">
+  <section class="group">…<tr aria-current="true"><td><a href="?app=42">Door ratings</a></td>…</section>
+  <section class="group detail" aria-labelledby="app-title">
+    <header>
+      <a class="back" href="?">Back to apps</a>
+      <h2 id="app-title">Door ratings</h2>
+      <span class="end"><button class="icon subtle close" aria-label="Close">…</button></span>
+    </header>
+    …
+  </section>
+</div>
+```
+
+With no item open, the second column holds an empty state ("Pick an app in the list"), or the list takes the page.

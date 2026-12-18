@@ -187,6 +187,47 @@ function ThemeMenu() {
   );
 }
 
+type App = { id: string; name: string; type: string; runs: number };
+const apps: App[] = [
+  { id: 'door-ratings', name: 'Door ratings', type: 'ToolMaker', runs: 214 },
+  { id: 'room-numbers', name: 'Room numbers to doors', type: 'Revit add-in', runs: 1820 },
+  { id: 'sheet-export', name: 'Sheet export', type: 'Revit add-in', runs: 96 },
+];
+
+/** Master-detail: the list stays beside the detail. The app keeps the open item in the URL (?app=); here it is state.
+ *  A narrow split shows the detail as the page, with Back instead of Close. */
+function MasterDetail() {
+  const [open, setOpen] = useState<string | undefined>('door-ratings');
+  const app = apps.find((a) => a.id === open);
+  return (
+    <div class="split">
+      <section class="group"><header><h2>Apps</h2></header>
+        <div class="flush"><table><thead><tr><th>App</th><th>Type</th><th class="num">Runs</th></tr></thead><tbody>
+          {apps.map((a) => (
+            <tr key={a.id} aria-current={a.id === open ? 'true' : undefined}>
+              <td><a href={`?app=${a.id}`} onClick={(e) => { e.preventDefault(); setOpen(a.id); }}>{a.name}</a></td><td class="dim">{a.type}</td><td class="num">{a.runs}</td>
+            </tr>
+          ))}
+        </tbody></table></div>
+      </section>
+      {app ? (
+        <section class="group detail" aria-labelledby={`app-${app.id}`}>
+          <header>
+            <a class="back" href="?" onClick={(e) => { e.preventDefault(); setOpen(undefined); }}>Back to apps</a>
+            <h2 id={`app-${app.id}`}>{app.name}</h2>
+            <span class="end"><Button variant="subtle" icon="x" class="close" aria-label="Close" onClick={() => setOpen(undefined)} /></span>
+          </header>
+          <div class="stack">
+            <Field label="Name"><input value={app.name} /></Field>
+            <Switch label="Self managed" checked onChange={() => {}} />
+            <p class="dim">{app.runs} runs in the last 30 days.</p>
+          </div>
+        </section>
+      ) : <EmptyState title="No app open" text="Pick an app in the list to see and change it." />}
+    </div>
+  );
+}
+
 function SwitchStates() {
   const [own, setOwn] = useState(true);
   return (
@@ -273,6 +314,7 @@ const previews: Record<string, () => ComponentChildren> = {
     <section class="group"><EmptyState title="No tasks yet" text="Add this setup as a task to run several setups in one go." action={<Button>Add as task</Button>} /></section>
   ),
   Switch: () => <SwitchStates />,
+  MasterDetail: () => <MasterDetail />,
   FilterBar: () => <FilterBarStates />,
   Tag: () => (
     <>
