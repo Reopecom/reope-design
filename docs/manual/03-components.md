@@ -138,6 +138,19 @@ States: a hovered row is `surface`. A selected row is `selection`, and its check
 
 In WPF, a check box column is a `DataGridTemplateColumn` that holds a `CheckBox`. A `DataGridCheckBoxColumn` brings its own style. `ListBox` and `ListView` are styled too.
 
+**Sorting.** A column sorts only when its header says so. A sortable header is a button with its name and a `chevrons-up-down` icon in `text-subtle`. The column the rows are sorted by has `aria-sort` and shows `chevron-up` or `chevron-down` in `text`. A header that does not sort is plain text, with no icon. The table never sorts by itself: the app sorts the rows, passes `sort`, and handles `onSort(key)`, usually by flipping the direction of the same column.
+
+- Do: make the columns people scan for sortable (a name, a date, a count), and say the sort in the title when it matters ("Runs, newest first").
+- Don't: make a header a filter, a menu or a link. Filters go in the [filter bar](#filter-bar) above the table.
+
+```tsx
+<Table rows={sorted} rowId={(r) => r.id} sort={sort} onSort={(key) => setSort(next(sort, key))} columns={[
+  { header: 'App', key: 'app', cell: (r) => r.app, sortable: true },
+  { header: 'Last run', key: 'last', cell: (r) => r.last, num: true, sortable: true },
+  { header: 'Tooltip', cell: (r) => r.tooltip, clip: true },
+]} />
+```
+
 **Controls in cells.** An input, select or button in a cell has the same size as anywhere else, unless the table opts into a look:
 
 - **Edit cells, `table.edit`.** A table where people type straight into a column gets the compact edit cell: the input is 22 px high, so the row keeps `row-height`, and its text lines up with the column. At rest its edge is `border` (1.48:1), and it turns `border-strong` on hover and focus. That edge is under the 3:1 for controls, so use it only where the column header names what is typed, as in the WPF comp's Prefix column.

@@ -84,6 +84,10 @@ table { width: 100%; border-collapse: collapse; }
 th, td { height: var(--reope-row-height); padding: 2px var(--reope-space-2); text-align: left; white-space: nowrap; border-bottom: 1px solid var(--reope-border); }
 th { font-size: var(--reope-text-size-sm); font-weight: var(--reope-font-weight-semibold); color: var(--reope-text-muted); white-space: nowrap; }
 th.num { text-align: right; }
+/* Sortable header: a button with the header's look. The chevrons say the column sorts; the active one says which way, in the text colour. */
+th button.sort { height: auto; padding: 0 var(--reope-space-1); margin-inline: calc(-1 * var(--reope-space-1)); gap: var(--reope-space-1); border-color: transparent; background: transparent; color: inherit; }
+th button.sort .i { width: var(--reope-icon-size-sm); height: var(--reope-icon-size-sm); color: var(--reope-text-subtle); }
+th button.sorted, th button.sorted .i { color: var(--reope-text); }
 tbody tr:last-child td { border-bottom: 0; }
 .flush :is(th, td):first-child { padding-left: var(--reope-card-padding); }
 .flush :is(th, td):last-child { padding-right: var(--reope-card-padding); }

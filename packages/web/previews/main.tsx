@@ -2,7 +2,7 @@
 // ReopePreviews.show('<Name>'); ?density=compact switches density. The ToolMaker mockup is in toolmaker.tsx.
 import { render, type ComponentChildren } from 'preact';
 import { useState } from 'preact/hooks';
-import { Button, Checkbox, Confirm, Dialog, EmptyState, Field, FirstRunBanner, HelpDrawer, Icon, Menu, Message, Onboarding, Select, Switch, Table, Tabs, Tag, type Step } from '../src/preact';
+import { Button, Checkbox, Confirm, Dialog, EmptyState, Field, FirstRunBanner, HelpDrawer, Icon, Menu, Message, Onboarding, Select, Switch, Table, Tabs, Tag, type Sort, type Step } from '../src/preact';
 import icons from '../src/icons.json';
 
 export { toolmaker } from './toolmaker';
@@ -135,6 +135,20 @@ function HelpDrawerStates() {
   );
 }
 
+/** Sorting is the app's: the table shows the sort and asks for a new one. Here Mark and Level sort, Wall and Door do not. */
+function SortableTable() {
+  const [sort, setSort] = useState<Sort>({ key: 'Level', dir: 'asc' });
+  const by = (d: Door) => (sort.key === 'Mark' ? d.mark : d.level);
+  const rows = [...doors].sort((a, b) => by(a).localeCompare(by(b)) * (sort.dir === 'asc' ? 1 : -1));
+  const sortable = columns.map((c) => ({ ...c, sortable: c.header === 'Mark' || c.header === 'Level' }));
+  return (
+    <section class="group"><header><h2>Doors, sorted by {sort.key.toLowerCase()}</h2></header>
+      <div class="flush scroll-x"><Table rows={rows} columns={sortable} rowId={(d) => d.mark} sort={sort}
+        onSort={(key) => setSort((s) => ({ key, dir: s.key === key && s.dir === 'asc' ? 'desc' : 'asc' }))} /></div>
+    </section>
+  );
+}
+
 function SwitchStates() {
   const [own, setOwn] = useState(true);
   return (
@@ -196,6 +210,7 @@ const previews: Record<string, () => ComponentChildren> = {
     <>
       <section class="group"><header><h2>Doors, read only</h2></header><div class="flush scroll-x"><Table rows={doors} columns={columns} rowId={(d) => d.mark} /></div></section>
       <section class="group"><header><h2>Doors, selectable</h2></header><Table rows={doors} columns={columns} rowId={(d) => d.mark} selectable /></section>
+      <SortableTable />
     </>
   ),
   Tabs: () => (
