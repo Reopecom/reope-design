@@ -145,7 +145,6 @@ dialog.dialog::backdrop { background: var(--reope-scrim); }
 
 /* Onboarding: a few short steps in a card at the top of a pane, or in a dialog. The app decides when it shows. */
 .onboarding { display: grid; gap: var(--reope-space-2); align-content: start; }
-.group.onboarding > header { margin-bottom: 0; }
 .step-count { color: var(--reope-text-muted); font-size: var(--reope-text-size-sm); }
 .onboarding-actions { flex: 1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--reope-space-2); }
 .onboarding-actions .end { margin-left: auto; display: flex; gap: var(--reope-space-2); }
