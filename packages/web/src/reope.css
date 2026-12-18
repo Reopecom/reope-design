@@ -47,6 +47,9 @@ input:is([type="number"], [inputmode="numeric"], [inputmode="decimal"], .num) { 
 :is(input, select, textarea):disabled { color: var(--reope-text-disabled); background: var(--reope-disabled-bg); border-color: var(--reope-disabled-border); }
 textarea { height: auto; padding: var(--reope-space-1-5) var(--reope-space-2); resize: none; display: block; }
 ::placeholder { color: var(--reope-text-muted); opacity: 1; }
+/* An empty select reads like a placeholder; its open list keeps the text colour. */
+select:enabled:has(option[value=""]:checked) { color: var(--reope-text-muted); }
+select:has(option[value=""]:checked) option { color: var(--reope-text); }
 input[type="checkbox"], input[type="radio"] { width: var(--reope-icon-size-sm); height: var(--reope-icon-size-sm); margin: 0; accent-color: var(--reope-accent); flex: none; }
 .check { display: flex; align-items: center; gap: var(--reope-space-2); min-height: var(--reope-target-min); }
 .field { display: grid; gap: var(--reope-space-1); min-width: 0; align-content: start; }

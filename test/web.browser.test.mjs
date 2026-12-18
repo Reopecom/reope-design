@@ -80,3 +80,15 @@ test('cell_controls_line_up (in a browser)', { skip }, async () => {
   assert.equal(await p.eval('document.querySelector("tr.add button.icon").getBoundingClientRect().width'), 28, 'and square');
   await p.close();
 });
+
+// An empty select reads like a placeholder: muted, never italic. A chosen value and a disabled select keep their own colours.
+test('empty_select_is_muted_not_italic (in a browser)', { skip }, async () => {
+  const opts = '<option value="">Any org</option><option value="r">Reope</option>';
+  const p = await page(`</head><body><select id="empty">${opts}</select><select id="set">${opts.replace('value="r"', 'value="r" selected')}</select><select id="off" disabled>${opts}</select></body></html>`);
+  const token = (n) => p.eval(`(() => { const d = document.body.appendChild(document.createElement('i')); d.style.color = getComputedStyle(document.documentElement).getPropertyValue('--reope-${n}'); return getComputedStyle(d).color; })()`);
+  const look = (id) => p.eval(`(() => { const s = getComputedStyle(document.getElementById('${id}')); return [s.color, s.fontStyle]; })()`);
+  assert.deepEqual(await look('empty'), [await token('text-muted'), 'normal']);
+  assert.deepEqual(await look('set'), [await token('text'), 'normal']);
+  assert.deepEqual(await look('off'), [await token('text-disabled'), 'normal']);
+  await p.close();
+});

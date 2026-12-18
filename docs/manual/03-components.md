@@ -63,8 +63,10 @@ Here `r` is `xmlns:r="clr-namespace:Reope.Design.Wpf;assembly=Reope.Design.Wpf"`
 
 A select is a native `<select>` inside a field, with the states of a field.
 
+Empty state: an option with `value=""` ("Any org", "Choose…") stands for no choice. While it is chosen, the select shows it in `text-muted`, like a placeholder. Never italic.
+
 - Do: use the native select, which has keyboard and screen reader support built in.
-- Don't: build your own drop-down.
+- Don't: build your own drop-down, or style the empty choice yourself.
 
 ```tsx
 <Select label="Level" value={level} onChange={(e) => setLevel(e.currentTarget.value)}>

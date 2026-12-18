@@ -154,3 +154,7 @@ test('forced_colors_rules_cover_marks', () => {
   for (const s of ['.said', 'progress', '[aria-invalid', '--hc-fill']) assert.ok(forced.includes(s), s);
   assert.match(forced, /\.said[^{]*\{[^}]*CanvasText/, 'the chat bubble keeps an edge');
 });
+
+test('nothing in reope.css is italic', () => {
+  assert.doesNotMatch(src, /italic|oblique/);
+});
