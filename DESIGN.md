@@ -128,37 +128,37 @@ colors:
   progress-fill-dark: "#f1eee9"
 typography:
   xs:
-    fontFamily: "\"IBM Plex Sans\", \"Segoe UI\", system-ui, sans-serif"
+    fontFamily: "\"Inter\", \"Segoe UI\", system-ui, sans-serif"
     fontSize: "11px"
     fontWeight: 400
     lineHeight: "16px"
   sm:
-    fontFamily: "\"IBM Plex Sans\", \"Segoe UI\", system-ui, sans-serif"
+    fontFamily: "\"Inter\", \"Segoe UI\", system-ui, sans-serif"
     fontSize: "12px"
     fontWeight: 400
     lineHeight: "16px"
   md:
-    fontFamily: "\"IBM Plex Sans\", \"Segoe UI\", system-ui, sans-serif"
+    fontFamily: "\"Inter\", \"Segoe UI\", system-ui, sans-serif"
     fontSize: "13px"
     fontWeight: 400
     lineHeight: "20px"
   lg:
-    fontFamily: "\"IBM Plex Sans\", \"Segoe UI\", system-ui, sans-serif"
+    fontFamily: "\"Inter\", \"Segoe UI\", system-ui, sans-serif"
     fontSize: "15px"
     fontWeight: 600
     lineHeight: "20px"
   xl:
-    fontFamily: "\"IBM Plex Sans\", \"Segoe UI\", system-ui, sans-serif"
+    fontFamily: "\"Inter\", \"Segoe UI\", system-ui, sans-serif"
     fontSize: "17px"
     fontWeight: 600
     lineHeight: "24px"
   2xl:
-    fontFamily: "\"IBM Plex Sans\", \"Segoe UI\", system-ui, sans-serif"
+    fontFamily: "\"Inter\", \"Segoe UI\", system-ui, sans-serif"
     fontSize: "20px"
     fontWeight: 600
     lineHeight: "28px"
   3xl:
-    fontFamily: "\"IBM Plex Sans\", \"Segoe UI\", system-ui, sans-serif"
+    fontFamily: "\"Inter\", \"Segoe UI\", system-ui, sans-serif"
     fontSize: "24px"
     fontWeight: 600
     lineHeight: "32px"
@@ -325,7 +325,7 @@ Warm greys and ink carry the interface. Colour means status, a data category, or
 
 ## Typography
 
-**Body Font:** "IBM Plex Sans", "Segoe UI", system-ui, sans-serif
+**Body Font:** "Inter", "Segoe UI", system-ui, sans-serif
 **Mono Font:** "IBM Plex Mono", "Cascadia Mono", Consolas, monospace
 
 One family, two weights: regular and semibold.

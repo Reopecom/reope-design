@@ -21,7 +21,7 @@ test('writes the four outputs', () => {
 });
 
 test('the three TTF files are copied to fonts/ for the WPF package', () => {
-  assert.deepEqual(readdirSync(join(out, 'fonts')).sort(), ['IBMPlexMono-Regular.ttf', 'IBMPlexSans-Regular.ttf', 'IBMPlexSans-SemiBold.ttf']);
+  assert.deepEqual(readdirSync(join(out, 'fonts')).sort(), ['IBMPlexMono-Regular.ttf', 'Inter-Regular.ttf', 'Inter-SemiBold.ttf']);
 });
 
 test('css has light, dark and prefers-color-scheme blocks with every semantic token', () => {
@@ -63,8 +63,8 @@ test('artifact tokens use the list shape with legal names and hex colours', () =
 test('artifact tokens list the bundled web fonts, shadows and row heights', () => {
   const a = JSON.parse(read('artifact/tokens.json'));
   assert.deepEqual(a.type.fonts.map((f) => `${f.family} ${f.weight} ${f.file}`), [
-    'IBM Plex Sans 400 fonts/IBMPlexSans-Regular.woff2',
-    'IBM Plex Sans 600 fonts/IBMPlexSans-SemiBold.woff2',
+    'Inter 400 fonts/Inter-Regular.woff2',
+    'Inter 600 fonts/Inter-SemiBold.woff2',
     'IBM Plex Mono 400 fonts/IBMPlexMono-Regular.woff2',
   ]);
   const bundled = readdirSync(join(root, 'fonts'), { recursive: true }).map((p) => basename(p));
@@ -99,7 +99,7 @@ test('C# scales have WPF types: double for sizes, TimeSpan, int, font names with
   assert.match(cs, /public const double TextSizeMd = 13;/);
   assert.match(cs, /public static readonly TimeSpan DurationFast = TimeSpan\.FromMilliseconds\(150\);/);
   assert.match(cs, /public const int ZIndexDialog = 30;/);
-  assert.match(cs, /public const string FontSans = "IBM Plex Sans, Segoe UI";/);
+  assert.match(cs, /public const string FontSans = "Inter, Segoe UI";/);
   assert.match(cs, /EasingStandard = \(0\.2, 0, 0, 1\);/);
   assert.match(cs, /ShadowCard = \(0, 1, 3, Color\.FromArgb\(0x12, 0x00, 0x00, 0x00\)\);/);
   assert.doesNotMatch(cs, /= "\d+(px|ms)"/, 'no CSS strings left');
@@ -228,7 +228,7 @@ test('the WPF package holds no hex colour, font name or px value outside the gen
   const dir = join(root, 'packages/wpf/Reope.Design.Wpf');
   const files = readdirSync(dir, { recursive: true }).filter((f) => /\.(cs|xaml)$/.test(f) && !/(^|[\\/])(bin|obj)[\\/]/.test(f) && basename(f) !== 'ReopeTokens.g.cs');
   assert.ok(files.length, 'package sources found');
-  for (const f of files) assert.doesNotMatch(readFileSync(join(dir, f), 'utf8'), /#[0-9a-fA-F]{6}\b|FromArgb|FromRgb|"IBM Plex/, f);
+  for (const f of files) assert.doesNotMatch(readFileSync(join(dir, f), 'utf8'), /#[0-9a-fA-F]{6}\b|FromArgb|FromRgb|"IBM Plex|"Inter\b/, f);
 });
 
 test('the WPF package packs for both targets', { skip: !hasDotnet }, () => {
@@ -240,7 +240,7 @@ test('the WPF package packs for both targets', { skip: !hasDotnet }, () => {
   assert.ok(existsSync(pkg), readdirSync(nuget).join(', '));
   // A nupkg is a zip, and a zip stores its file names uncompressed.
   const zip = readFileSync(pkg).toString('latin1');
-  for (const f of ['lib/net48/Reope.Design.Wpf.dll', 'lib/net8.0-windows7.0/Reope.Design.Wpf.dll', 'README.md', 'licenses/IBM-Plex-OFL.txt']) assert.ok(zip.includes(f), f);
+  for (const f of ['lib/net48/Reope.Design.Wpf.dll', 'lib/net8.0-windows7.0/Reope.Design.Wpf.dll', 'README.md', 'licenses/Inter-OFL.txt', 'licenses/IBM-Plex-Mono-OFL.txt']) assert.ok(zip.includes(f), f);
 });
 
 test('every text size has a line height', () => {

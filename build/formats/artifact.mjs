@@ -1,8 +1,8 @@
 // tokens.json in the shape the Claude Design System artifact reads (lists, not DTCG maps).
 // The web files in fonts/ (see fonts/fonts.css). The artifact keeps them flat under fonts/.
 const fonts = [
-  ['IBM Plex Sans', '400', 'IBMPlexSans-Regular.woff2'],
-  ['IBM Plex Sans', '600', 'IBMPlexSans-SemiBold.woff2'],
+  ['Inter', '400', 'Inter-Regular.woff2'],
+  ['Inter', '600', 'Inter-SemiBold.woff2'],
   ['IBM Plex Mono', '400', 'IBMPlexMono-Regular.woff2'],
 ].map(([family, weight, file]) => ({ family, weight, style: 'normal', file: `fonts/${file}` }));
 

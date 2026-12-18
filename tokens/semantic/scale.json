@@ -2,8 +2,8 @@
   "font": {
     "sans": {
       "$type": "fontFamily",
-      "$value": "\"IBM Plex Sans\", \"Segoe UI\", system-ui, sans-serif",
-      "$description": "UI font. Picked 2026-12-14."
+      "$value": "\"Inter\", \"Segoe UI\", system-ui, sans-serif",
+      "$description": "UI font. Picked 2026-12-18. Web pages turn on its cv05 feature, so l never looks like I."
     },
     "mono": {
       "$type": "fontFamily",

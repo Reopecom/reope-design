@@ -2,7 +2,7 @@
    needs a raw px value says why in a "px:" comment. */
 * { box-sizing: border-box; }
 html { height: 100%; }
-body { margin: 0; min-height: 100%; background: var(--reope-surface); color: var(--reope-text); font: var(--reope-text-size-md)/1.45 var(--reope-font-sans); -webkit-font-smoothing: antialiased; }
+body { margin: 0; min-height: 100%; background: var(--reope-surface); color: var(--reope-text); font: var(--reope-text-size-md)/1.45 var(--reope-font-sans); font-feature-settings: "cv05" 1; -webkit-font-smoothing: antialiased; }
 h1, h2, h3, p, ul, dl, dd { margin: 0; }
 p { text-wrap: pretty; }
 ul { padding: 0; list-style: none; }

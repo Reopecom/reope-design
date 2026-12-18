@@ -142,10 +142,11 @@ export function designMd(resolved, { book, components }) {
     '',
   ].join('\n');
 
-  const font = `${v('font-weight-regular')} ${v('text-size-md')}/${v('line-height-md')} ${v('font-sans')}`;
+  // cv05 after the shorthand, which resets it: Inter's tailed l, as reope.css sets it on body.
+  const font = `font: ${v('font-weight-regular')} ${v('text-size-md')}/${v('line-height-md')} ${v('font-sans')}; font-feature-settings: "cv05" 1`;
   const focus = `outline: ${v('focus-ring-width')} solid ${v('focus-ring')}; outline-offset: ${v('focus-ring-offset')};`;
   const button = (cls, bg, fg, border, hover, active, pad, weight) =>
-    `.${cls} { height: ${v('control-height')}; padding: 0 ${pad}; border: 1px solid ${border}; border-radius: ${v('radius-sm')}; background: ${bg}; color: ${fg}; font: ${font}; font-weight: ${weight}; cursor: pointer; }`
+    `.${cls} { height: ${v('control-height')}; padding: 0 ${pad}; border: 1px solid ${border}; border-radius: ${v('radius-sm')}; background: ${bg}; color: ${fg}; ${font}; font-weight: ${weight}; cursor: pointer; }`
     + ` .${cls}:hover { background: ${hover}; } .${cls}:active { background: ${active}; } .${cls}:focus-visible { ${focus} }`;
   const json = {
     schemaVersion: 2,
@@ -164,9 +165,9 @@ export function designMd(resolved, { book, components }) {
       { name: 'Danger Button', kind: 'button', refersTo: 'button-danger', description: 'The action inside its confirm, named ("Delete setup").', html: '<button class="ds-btn-danger">Delete setup</button>',
         css: button('ds-btn-danger', v('danger'), v('on-danger'), v('danger'), v('danger-hover'), v('danger-pressed'), v('space-4'), v('font-weight-semibold')) },
       { name: 'Text Field', kind: 'input', refersTo: 'input', description: 'A text input under its label.', html: '<input class="ds-input" value="Room numbers to doors" aria-label="Setup name">',
-        css: `.ds-input { height: ${v('control-height')}; padding: 0 ${v('space-2')}; border: 1px solid ${v('border-strong')}; border-radius: ${v('radius-sm')}; background: ${v('input-bg')}; color: ${v('text')}; font: ${font}; } .ds-input:hover { border-color: ${v('input-border-hover')}; } .ds-input:focus-visible { ${focus} }` },
+        css: `.ds-input { height: ${v('control-height')}; padding: 0 ${v('space-2')}; border: 1px solid ${v('border-strong')}; border-radius: ${v('radius-sm')}; background: ${v('input-bg')}; color: ${v('text')}; ${font}; } .ds-input:hover { border-color: ${v('input-border-hover')}; } .ds-input:focus-visible { ${focus} }` },
       { name: 'Card', kind: 'card', refersTo: 'card', description: 'A group of related content, straight on the ground.', html: '<section class="ds-card"><h2>Doors</h2><p>214 doors in fire rated walls. 15 need a rating.</p></section>',
-        css: `.ds-card { background: ${v('surface-raised')}; color: ${v('text')}; border: 1px solid ${v('border')}; border-radius: ${v('card-radius')}; box-shadow: ${v('shadow-card')}; padding: ${v('card-padding-top')} ${v('card-padding')} ${v('card-padding')}; font: ${font}; } .ds-card h2 { margin: 0 0 ${v('space-2')}; font-size: ${v('text-size-lg')}; line-height: ${v('line-height-lg')}; font-weight: ${v('font-weight-semibold')}; } .ds-card p { margin: 0; }` },
+        css: `.ds-card { background: ${v('surface-raised')}; color: ${v('text')}; border: 1px solid ${v('border')}; border-radius: ${v('card-radius')}; box-shadow: ${v('shadow-card')}; padding: ${v('card-padding-top')} ${v('card-padding')} ${v('card-padding')}; ${font}; } .ds-card h2 { margin: 0 0 ${v('space-2')}; font-size: ${v('text-size-lg')}; line-height: ${v('line-height-lg')}; font-weight: ${v('font-weight-semibold')}; } .ds-card p { margin: 0; }` },
     ],
     narrative: { overview: overview.join('\n\n'), keyCharacteristics: key, rules, dos, donts },
   };

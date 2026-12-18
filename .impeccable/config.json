@@ -11,6 +11,12 @@
         ],
         "createdAt": "2026-12-15T09:49:58.707Z",
         "reason": "Claude: internal review page with dense 13/16 px tool type, same as review/link-options; the comps inside are what is judged"
+      },
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-18T08:59:08.072Z",
+        "reason": "owner decision 2026-12-18: Inter is the UI font, docs/decisions/0003-inter.md"
       }
     ]
   }

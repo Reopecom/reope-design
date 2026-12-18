@@ -14,6 +14,8 @@ Status: final, 2026-12-14, with the direction in [0002](0002-direction.md).
 
 The owner has not given reasons yet.
 
+The UI font changed after this: IBM Plex Sans on 2026-12-17 ([0002](0002-direction.md#checked-in-revit)), then Inter on 2026-12-18 ([0003](0003-inter.md)).
+
 ## Where the chart colours come from
 
 The four colours in spec §6.2 (olive, terracotta, slate, sage) were section colours in the 3XN proposal deck. They fail as chart colours. Olive and sage are 6 apart in full colour vision, where 15 is the floor, and two pairs are nearly the same for red-green colour-blind users.

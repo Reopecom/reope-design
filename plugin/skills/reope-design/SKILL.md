@@ -22,7 +22,8 @@ When a detail is not in this skill, read the linked section before you guess. A 
 6. **Category colours are marks only:** chart series, legend keys, the square on a tag. Never text colour.
 7. **Keep the focus ring** (2 px, ink) on everything you can reach by keyboard.
 8. **Styles set defaults.** Use the standard controls and the shared styles. Do not write your own button or field template.
-9. **A missing token or component is requested, not invented.** See [Bend rules](#bend-rules).
+9. **The fonts come with the package.** UI text is Inter. Code, IDs and paths are IBM Plex Mono. Never write a font name or feature settings in a tool. On the web, `reope.css` sets `font-feature-settings: "cv05" 1`, which puts a tail on lowercase l. WPF uses plain Inter, so l and I look alike there: put IDs and paths in `{DynamicResource Reope.FontMono}`. Zero has no slash, so use Ø for diameter.
+10. **A missing token or component is requested, not invented.** See [Bend rules](#bend-rules).
 
 UI text follows the `reope-writing` skill in this plugin. Use it for labels, messages and errors.
 
