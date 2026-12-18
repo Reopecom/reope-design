@@ -55,7 +55,7 @@ Do not blame the user, show an exception text or a code alone, or say "An error 
 | Other dates | Day, short month and year | 12 Dec 2026 |
 | Times | 24-hour clock | 14:02 |
 
-Use Ø for diameter, not ⌀ or ∅. This rule is still to be confirmed by the owner; new tools follow it until then.
+Use Ø for diameter, not ⌀ or ∅.
 
 ## Documentation
 

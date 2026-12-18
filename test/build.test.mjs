@@ -212,10 +212,10 @@ test('product and company names are spelled as in content/names.json', () => {
   }
 });
 
-test('the content section has the units, numbers and dates rule, marked for the owner', () => {
+test('the content section has the units, numbers and dates rule', () => {
   const s = section(read('artifact/README.md'), '### Units, numbers and dates');
   assert.ok(s, 'heading');
-  for (const t of ['10 770', 'decimal', '10 mm', '12 Dec', '12 Dec 2026', '14:02', 'To be confirmed by the owner']) assert.ok(s.toLowerCase().includes(t.toLowerCase()), t);
+  for (const t of ['10 770', 'decimal', '10 mm', '12 Dec', '12 Dec 2026', '14:02']) assert.ok(s.toLowerCase().includes(t.toLowerCase()), t);
 });
 
 test('the Help rule opens the help drawer, not a second window', () => {

@@ -4,8 +4,6 @@ These rules add to [Content](#content).
 
 ### Units, numbers and dates
 
-**To be confirmed by the owner.** Until then, new tools follow this rule.
-
 | What | Rule | Example |
 |---|---|---|
 | Thousands | A narrow no-break space (U+202F) between groups of three digits | 10 770 |
