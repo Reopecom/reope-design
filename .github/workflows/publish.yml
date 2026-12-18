@@ -1,0 +1,91 @@
+name: Publish packages
+
+# Tag vX.Y.Z or vX.Y.Z-preview.N. One tag publishes the three packages together:
+# @reopecom/design (npm), Reope.Design.Wpf and Reope.Design.WebView (NuGet), all at that version.
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  publish:
+    # WPF projects target net48 and net8.0-windows, so this needs Windows.
+    runs-on: windows-latest
+
+    permissions:
+      contents: read
+      packages: write
+
+    env:
+      NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Version from tag
+        id: version
+        shell: bash
+        run: |
+          VERSION=${GITHUB_REF_NAME#v}
+          echo "VERSION=$VERSION" >> "$GITHUB_OUTPUT"
+          case "$VERSION" in *-*) echo "NPM_TAG=preview" >> "$GITHUB_OUTPUT" ;; *) echo "NPM_TAG=latest" >> "$GITHUB_OUTPUT" ;; esac
+
+      - name: Verify tag matches packages/web/package.json
+        shell: bash
+        run: |
+          PKG_VERSION=$(node -p "require('./packages/web/package.json').version")
+          if [ "$PKG_VERSION" != "${{ steps.version.outputs.VERSION }}" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match packages/web/package.json version $PKG_VERSION. Bump it and retag the commit."
+            exit 1
+          fi
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          registry-url: 'https://npm.pkg.github.com'
+          scope: '@reopecom'
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      # The WPF project embeds dist/fonts and ReopeTokens.g.cs, so the build comes before dotnet pack.
+      - name: Install, test and build
+        shell: bash
+        run: |
+          npm ci
+          npm test
+          npm run build
+
+      - name: Pack NuGet packages
+        shell: bash
+        run: |
+          dotnet nuget add source https://nuget.pkg.github.com/${{ github.repository_owner }}/index.json \
+            --name github --username ${{ github.actor }} --password ${{ secrets.GITHUB_TOKEN }} --store-password-in-clear-text
+          dotnet pack packages/wpf/Reope.Design.Wpf/Reope.Design.Wpf.csproj -c Release -p:Version=${{ steps.version.outputs.VERSION }} -o ./nupkg
+          dotnet pack packages/webview/theme/csharp/Reope.Design.WebView.csproj -c Release -p:Version=${{ steps.version.outputs.VERSION }} -o ./nupkg
+
+      - name: List packed files
+        shell: pwsh
+        run: Get-ChildItem ./nupkg
+
+      - name: Push NuGet packages
+        shell: pwsh
+        run: |
+          $packages = Get-ChildItem ./nupkg/*.nupkg
+          if ($packages.Count -ne 2) { throw "Expected 2 .nupkg files, found $($packages.Count)" }
+          foreach ($pkg in $packages) {
+            dotnet nuget push $pkg.FullName `
+              --api-key ${{ secrets.GITHUB_TOKEN }} `
+              --source https://nuget.pkg.github.com/${{ github.repository_owner }}/index.json `
+              --skip-duplicate
+            if ($LASTEXITCODE -ne 0) { throw "Push failed for $($pkg.Name)" }
+          }
+
+      - name: Publish npm package
+        working-directory: packages/web
+        shell: bash
+        run: npm publish --access restricted --tag ${{ steps.version.outputs.NPM_TAG }}
