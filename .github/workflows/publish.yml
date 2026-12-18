@@ -20,6 +20,10 @@ jobs:
       NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
     steps:
+      # The runner checks out with CRLF by default, and the generated-file tests compare against LF.
+      - name: Keep LF line endings
+        run: git config --global core.autocrlf false
+
       - name: Checkout
         uses: actions/checkout@v4
 
@@ -52,13 +56,13 @@ jobs:
         with:
           dotnet-version: '8.0.x'
 
-      # The WPF project embeds dist/fonts and ReopeTokens.g.cs, so the build comes before dotnet pack.
-      - name: Install, test and build
+      # Build before test: the comps link packages/web/dist/reope.css, and the WPF project embeds dist/fonts and ReopeTokens.g.cs.
+      - name: Install, build and test
         shell: bash
         run: |
           npm ci
-          npm test
           npm run build
+          npm test
 
       - name: Pack NuGet packages
         shell: bash
