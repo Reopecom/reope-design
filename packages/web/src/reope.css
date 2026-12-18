@@ -13,6 +13,7 @@ h3 { font-size: var(--reope-text-size-md); line-height: var(--reope-line-height-
 :focus-visible { outline: var(--reope-focus-ring-width) solid var(--reope-focus-ring); outline-offset: var(--reope-focus-ring-offset); }
 a { color: var(--reope-accent-text); text-underline-offset: 2px; }
 .muted { color: var(--reope-text-muted); }
+.dim { color: var(--reope-text-subtle); }
 .num { font-variant-numeric: tabular-nums; text-align: right; }
 code { font: var(--reope-text-size-sm)/var(--reope-line-height-sm) var(--reope-font-mono); }
 

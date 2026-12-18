@@ -67,5 +67,10 @@
  {"fg":"category-teal","bg":"surface-raised","min":4.5},
  {"fg":"category-teal","bg":"category-teal-tint","min":4.5},
  {"fg":"accent-text","bg":"selection","min":4.5},
- {"fg":"text-muted","bg":"selection","min":4.5}
+ {"fg":"text-muted","bg":"selection","min":4.5},
+ {"fg":"text-subtle","bg":"surface","min":4.5},
+ {"fg":"text-subtle","bg":"surface-raised","min":4.5},
+ {"fg":"text-subtle","bg":"input-bg","min":4.5},
+ {"fg":"text-subtle","bg":"selection","min":4.5},
+ {"fg":"text-subtle","bg":"control-hover","min":4.5}
 ]

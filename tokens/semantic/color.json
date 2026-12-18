@@ -31,6 +31,14 @@
     },
     "$description": "Secondary text, labels, hints."
   },
+  "text-subtle": {
+    "$type": "color",
+    "$value": {
+      "light": "{neutral.light.10}",
+      "dark": "{neutral.dark.10}"
+    },
+    "$description": "Third text tier, dimmer than text-muted: timestamps, counts, hints, secondary columns. Passes AA on surfaces and selection."
+  },
   "text-disabled": {
     "$type": "color",
     "$value": {

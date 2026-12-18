@@ -10,6 +10,8 @@ colors:
   text-dark: "#f1eee9"
   text-muted: "#4f4d48"
   text-muted-dark: "#c7c4be"
+  text-subtle: "#66635e"
+  text-subtle-dark: "#9b9893"
   text-disabled: "#a7a49f"
   text-disabled-dark: "#605d59"
   border: "#d7d4ce"
@@ -256,6 +258,7 @@ Warm greys and ink carry the interface. Colour means status, a data category, or
 - **surface-raised**: Cards, title bars, button rows, inputs, popovers.
 - **text**: Body text and headings.
 - **text-muted**: Secondary text, labels, hints.
+- **text-subtle**: Third text tier, dimmer than text-muted: timestamps, counts, hints, secondary columns. Passes AA on surfaces and selection.
 - **text-disabled**: Disabled control text. Exempt from contrast minimums.
 - **border**: Dividers and decorative borders. Carries no meaning alone.
 - **border-strong**: Input and control borders (3:1).

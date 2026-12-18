@@ -139,7 +139,7 @@ In WPF, a check box column is a `DataGridTemplateColumn` that holds a `CheckBox`
 </table>
 ```
 
-**Column widths.** Cells don't wrap, so a long value widens its column. Give the one or two free-text columns (a message, a subject, a tooltip) `clip`: the column takes the room that is left and ends in "…", and the full text shows while the row has focus. Put a wide table in a `scroll-x` box so the page never scrolls sideways. For fixed widths, give the table `table-layout: fixed` and a width on each `th` in the tool's own CSS. Don't put a border around cell content.
+**Column widths.** Cells don't wrap, so a long value widens its column. Give the one or two free-text columns (a message, a subject, a tooltip) `clip`: the column takes the room that is left and ends in "…", and the full text shows while the row has focus. Put a wide table in a `scroll-x` box so the page never scrolls sideways. For fixed widths, give the table `table-layout: fixed` and a width on each `th` in the tool's own CSS. Don't put a border around cell content. A secondary column (a timestamp, a count, an id) can take the `dim` class, which is `text-subtle`.
 
 ### Tree
 

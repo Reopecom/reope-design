@@ -35,6 +35,14 @@
         "role": "neutral",
         "displayName": "text-muted, dark theme"
       },
+      "text-subtle": {
+        "role": "neutral",
+        "displayName": "text-subtle"
+      },
+      "text-subtle-dark": {
+        "role": "neutral",
+        "displayName": "text-subtle, dark theme"
+      },
       "text-disabled": {
         "role": "neutral",
         "displayName": "text-disabled"
