@@ -223,8 +223,11 @@ details.steps ul { padding: var(--reope-space-1) 0 0 var(--reope-space-4); color
 .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--reope-card-gap); align-items: start; }
 .wide { grid-column: 1 / -1; }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--reope-space-3); }
-td input:not([type="checkbox"]) { /* px: fits a compact row, text lines up with the column */ height: 22px; padding: 0 var(--reope-space-1); margin-left: -5px; border-color: var(--reope-border); background: var(--reope-input-bg); }
-td input:hover, td input:focus { border-color: var(--reope-border-strong); background: var(--reope-input-bg); }
+/* Compact edit cell, opt in with table.edit: the input fits the row and its text lines up with the column. :where keeps the old weight. */
+:where(table.edit tr:not(.add)) td input:not([type="checkbox"]) { /* px: fits a compact row, text lines up with the column */ height: 22px; padding: 0 var(--reope-space-1); margin-left: -5px; border-color: var(--reope-border); background: var(--reope-input-bg); }
+:where(table.edit tr:not(.add)) td input:hover, :where(table.edit tr:not(.add)) td input:focus { border-color: var(--reope-border-strong); background: var(--reope-input-bg); }
+/* Add row: the controls that add an item to a list are a form row, so the + button is as high as the fields and square. */
+tr.add button.icon { width: var(--reope-control-height); height: var(--reope-control-height); }
 
 /* Narrow pane: tighter cells, so short values still fit beside a scrollbar. */
 @media (max-width: 360px) {

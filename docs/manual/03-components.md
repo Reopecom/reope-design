@@ -119,6 +119,26 @@ States: a hovered row is `surface`. A selected row is `selection`, and its check
 
 In WPF, a check box column is a `DataGridTemplateColumn` that holds a `CheckBox`. A `DataGridCheckBoxColumn` brings its own style. `ListBox` and `ListView` are styled too.
 
+**Controls in cells.** An input, select or button in a cell has the same size as anywhere else, unless the table opts into a look:
+
+- **Edit cells, `table.edit`.** A table where people type straight into a column gets the compact edit cell: the input is 22 px high, so the row keeps `row-height`, and its text lines up with the column. At rest its edge is `border` (1.48:1), and it turns `border-strong` on hover and focus. That edge is under the 3:1 for controls, so use it only where the column header names what is typed, as in the WPF comp's Prefix column.
+- **Add row, `tr.add`.** The row that adds an item to a list (a name, an org, a domain, and a + button) is a form row, in any table. Its inputs and selects are `control-height` with `space-2` inside and the `border-strong` edge, and its icon button is a `control-height` square, so the field, the drop-down and the button line up. Put it last in the `tbody`, or in a `tfoot`.
+- **Row actions.** An icon button in an ordinary row is `target-min` square, so it fits `row-height`.
+
+```html
+<table class="edit">
+  <tbody>
+    <tr><td>Number</td><td><input aria-label="Prefix for Number" value="R-"></td></tr>
+    <tr class="add">
+      <td><input aria-label="New domain" placeholder="example.com"></td>
+      <td><button class="icon" aria-label="Add domain"><span class="i" data-i="plus"></span></button></td>
+    </tr>
+  </tbody>
+</table>
+```
+
+**Column widths.** Cells don't wrap, so a long value widens its column. Give the one or two free-text columns (a message, a subject, a tooltip) `clip`: the column takes the room that is left and ends in "…", and the full text shows while the row has focus. Put a wide table in a `scroll-x` box so the page never scrolls sideways. For fixed widths, give the table `table-layout: fixed` and a width on each `th` in the tool's own CSS. Don't put a border around cell content.
+
 ### Tree
 
 A tree shows items that open and close.

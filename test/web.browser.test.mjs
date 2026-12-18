@@ -61,3 +61,22 @@ test('inter_cv05_reaches_sans_text_not_code (in a browser)', { skip }, async () 
   assert.ok(on > off, `cv05 l ${on}px, plain l ${off}px`);
   await p.close();
 });
+
+// Dokk pilot: the compact edit look is opt-in (table.edit), and a row of add controls (tr.add) is a form row: every control
+// there is the control height with the strong edge, so an input, a select and a + button line up.
+test('cell_controls_line_up (in a browser)', { skip }, async () => {
+  const row = '<td><input aria-label="Name"></td><td><select aria-label="Org"><option>Reope</option></select></td><td><button class="icon" aria-label="Add"></button></td>';
+  const p = await page(`</head><body><table id="plain"><tr>${row}</tr></table><table class="edit"><tr id="cell">${row}</tr><tr class="add">${row}</tr></table></body></html>`);
+  const box = (sel) => p.eval(`[...document.querySelectorAll(${JSON.stringify(sel)})].map((e) => { const s = getComputedStyle(e); return [e.getBoundingClientRect().height, s.borderTopColor, s.paddingLeft]; })`);
+  const strong = await p.eval('getComputedStyle(document.documentElement).getPropertyValue("--reope-border-strong").trim()');
+  const rgb = await p.eval(`(() => { const d = document.body.appendChild(document.createElement('i')); d.style.color = ${JSON.stringify(strong)}; return getComputedStyle(d).color; })()`);
+  const [plainInput, plainSelect] = await box('#plain :is(input, select)');
+  assert.deepEqual(plainInput, [28, rgb, '8px'], 'a plain table leaves its inputs alone');
+  assert.equal(plainSelect[0], 28);
+  assert.equal((await box('#cell input'))[0][0], 22, 'table.edit keeps the compact cell');
+  for (const [h, edge, pad] of await box('tr.add :is(input, select)')) assert.deepEqual([h, edge, pad], [28, rgb, '8px'], 'add row input and select');
+  const [[addButton]] = await box('tr.add button.icon');
+  assert.equal(addButton, 28, 'the add button is as high as the fields');
+  assert.equal(await p.eval('document.querySelector("tr.add button.icon").getBoundingClientRect().width'), 28, 'and square');
+  await p.close();
+});
