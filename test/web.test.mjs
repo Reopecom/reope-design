@@ -165,3 +165,12 @@ test('status tags use their text colour on their tint, which contrast-pairs.json
     assert.ok(own.some(([, d]) => d.includes(`color: var(--reope-${s}-text)`) && d.includes(`var(--reope-${s}-tint)`)), `.tag.${s}`);
   }
 });
+
+test('the icons the Dokk pilot names ship, at Lucide stroke 2', () => {
+  for (const n of ['copy', 'lock', 'pencil', 'external-link', 'shield', 'check', 'plug', 'users', 'download', 'chevron-up', 'chevron-down',
+    'chevrons-up-down', 'circle-alert', 'triangle-alert', 'info']) {
+    const rule = css.match(new RegExp(`\\[data-i="${n}"\\] \\{ --src: url\\("([^"]+)"\\)`))?.[1];
+    assert.ok(rule, n);
+    assert.match(decodeURIComponent(rule), /stroke-width="2"/, n);
+  }
+});
