@@ -207,7 +207,6 @@ test('F1: each issue group says how many rows it shows of how many, and offers t
 
 test('F2: in a result card the main button sits above the list, so a long list never hides it', () => {
   assert.ok(pane.indexOf('class="primary"') < pane.indexOf('<table'), 'main button before the table');
-  assert.match(readme, /above the list/);
 });
 
 test('F7: every WPF button and field outside table rows has its own access key', () => {

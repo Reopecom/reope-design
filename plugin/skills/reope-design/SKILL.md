@@ -165,7 +165,7 @@ ToolMaker injects its theme CSS before the tool's own CSS, and sets the theme. A
 - In the tool's CSS, use `var(--reope-…)` variables, such as `var(--reope-surface-raised)` and `var(--reope-text-muted)`.
 - The old ToolMaker names (`--bg`, `--surface`, `--text`, `--text-dim`, `--border`, `--accent`, `--error`, `--success`) still work for all of major version 1, so existing tools keep rendering.
 - The classes above need a ToolMaker that injects `reope.css` (from the ToolMaker pilot on). Under the old injected theme they have no style. If you do not know which one the user's ToolMaker injects, ask or say so in your reply. Under the old theme, keep the tool's own layout CSS and use only the old variable names.
-- A ToolMaker tool is a docked pane: `data-density="compact"` on `body`, inputs first, one main button at the bottom, full width in a pane 360 px wide or less. In a chat pane, the message box has the bottom, and the main button sits in the result card, under the summary.
+- A ToolMaker tool is a docked pane: `data-density="compact"` on `body`, inputs first, one main button at the bottom, full width in a pane 360 px wide or less.
 - Logo and font files load relative to `reope.css`. In a test page outside ToolMaker they may not load; that is not a fault in the tool.
 
 ## Components and patterns

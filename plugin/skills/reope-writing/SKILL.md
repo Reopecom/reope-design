@@ -36,7 +36,7 @@ Do not blame the user, show an exception text or a code alone, or say "An error 
 
 **Done or failed.** A run that finished and left some elements as they were is *done*: a success message with the counts and the reason, not an error. A run that stopped before the end is *failed*: a danger message that says what stopped it and what happened to the work already done.
 
-**Running** says how far it got: "Linking 84 of 182 doors". The button names what happens to the work done so far: "Stop and undo".
+**Running** says how far it got: "Linking 84 of 182 doors". The button names what happens to the work done so far.
 
 **Delete confirms** ask one question, name what goes and what it affects, and say it can't be undone. The danger button names the action ("Delete setup"). Cancel takes the focus.
 

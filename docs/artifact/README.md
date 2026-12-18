@@ -32,7 +32,7 @@ The source is the `reope-design` repository. Change a value there and publish ag
 - Labels name the action: "Export sheets", not "OK".
 - Messages say what happened and what to do next, with counts and names where they help: "Exported 42 sheets".
 - Anything that changes the model says how to undo it, before and after: "Undo in Revit takes back the whole run."
-- Keys: the main button takes Enter (WPF `IsDefault`), Close and Cancel take Esc (`IsCancel`), and each WPF button and label has an access key (Alt and a letter). In a chat pane, Enter sends and Shift+Enter adds a line, and the main result action takes Ctrl+Enter. Text cells in tables take Enter to finish the edit, so Enter in them never runs a write. On the web, mark keys with `aria-keyshortcuts`, and the tooltip names them: "Run (Enter)".
+- Keys: the main button takes Enter (WPF `IsDefault`), Close and Cancel take Esc (`IsCancel`), and each WPF button and label has an access key (Alt and a letter). Text cells in tables take Enter to finish the edit, so Enter in them never runs a write. On the web, mark keys with `aria-keyshortcuts`, and the tooltip names them: "Run (Enter)".
 - Every tool has a Help button (`circle-help`) in its title bar, last before Close. The Help button and F1 open the same help drawer inside the tool, never a second window, and the drawer links to the docs for that dialog or tab (see [First run and help](#first-run-and-help)). A field that needs explaining gets a hint line under it in `text-muted`, linked with `aria-describedby`.
 - Sentence case. One or two short sentences per message.
 - No exclamation marks, hype or emoji.
@@ -70,10 +70,9 @@ Cards sit on a light grey ground in light theme and on near-black in dark. A thi
 
 **Running, failed, delete, done.** The review comps draw each of these once (`states.html`):
 
-- **Running.** The footer shows a `progress` bar (`progress-track`, `progress-fill`, `progress-height`) with words for how far it got ("Linking 84 of 182 doors") and a button in place of Close that says what happens to the work done so far ("Stop and undo"). The setup shows as read-only text while it runs, not as disabled fields, so people can still read what is running.
+- **Running.** The footer shows a `progress` bar (`progress-track`, `progress-fill`, `progress-height`) with words for how far it got ("Linking 84 of 182 doors") and a button in place of Close that says what happens to the work done so far. The setup shows as read-only text while it runs, not as disabled fields, so people can still read what is running.
 - **Failed.** The field gets `border-invalid` and a message under it that says how to fix it, linked with `aria-describedby`. The footer repeats it as a `danger` message with `role="alert"`, and says whether anything changed.
 - **Delete.** A modal confirm over `scrim` asks one question, names what goes and what it affects, and says it can't be undone. The danger button names the action ("Delete setup"), and Cancel takes focus so Enter never deletes.
-- **In a docked pane** (ToolMaker), the result card goes through the same states in place: progress with "Stop and undo", then done with counts and the undo line, or failed with what stopped it, what happened to the work already done, and one way forward ("Set 14, skip D-203").
 - **Done.** The footer says what changed in counts ("Linked 176 of 182 doors"), what was left as it was and why, and how to undo it, as a `success` message with `role="status"`. The main button is the one next step ("Show 6 in model"), not Run again.
 
 **Status.** Messages and icons use `danger-text`, `warning-text`, `success-text` and `info-text`. The fills `danger`, `warning`, `success` and `info` are for badges and destructive buttons, with `on-danger`, `on-warning`, `on-success` or `on-info` for the text on them. Do not draw icons in the fills: light `warning` is under 3:1 on white. An inline message sits on its `-tint` (`danger-tint` and so on) with `-text` for the icon. Status always comes with an icon and words, never colour alone.
@@ -142,14 +141,11 @@ Charts draw gridlines in `chart-grid` and axes in `chart-axis`. Scrollbars use `
 
 - Panes follow the order of the task: inputs first, results after.
 - One main action (run, export, apply) is one ink button at the bottom of the pane, full width in narrow docked panes, and stays visible while the content scrolls. Secondary actions sit beside or above it in a quieter style.
-- In a chat pane, such as ToolMaker's, the message box has the bottom. The main button sits with the result: in a result card, under the summary and above the list, so a long list never hides it. Your own messages sit in a `surface` well with a `border`; `selection` is only for picked rows and their action bar.
 - Dialogs keep the Windows convention: a button row at the bottom right, main action first.
 - Views that show data lead with a few key figures, then charts, then the detailed list.
 - Filters sit above what they affect. The current state stays visible: active filters, selection count.
 - When people pick rows to act on, the table has a check box column and says how many are selected ("3 selected"). The tint alone is too faint to rely on: `selection` is 1.25:1 against a card.
 - Picking rows is for acting on them. A bar right above the table, on `selection`, holds the count and the actions for those rows, and each action says how many it touches ("Set for 3 doors"). If nothing acts on a selection, leave out the check boxes.
-- A list that shows part of its rows says so per group ("3 of 12 shown") and offers the rest ("Show all 12"). A bulk action never acts on rows the person cannot reach.
-- After a check, the main button does the fix the person asked for ("Set 15 ratings from the walls"). Run again is a secondary button. While rows are selected, a main button that acts on every row says so ("Set all 15 ratings from the walls").
 - Use a table for records people sort or select, a chart for trends and comparisons, and a plain number for one figure.
 - Short content is grouped. Empty states sit in the centre and say what to do next.
 - Nothing overflows: no clipped or overlapping text, no controls cut off. Check at the narrowest pane, with long names, in both themes.
