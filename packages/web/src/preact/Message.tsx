@@ -1,14 +1,15 @@
 import type { ComponentChildren } from 'preact';
 import { Icon } from './Button';
 
-const ICONS = { danger: 'circle-alert', warning: 'triangle-alert', success: 'circle-check', info: 'info' } as const;
+/** The icon for each status, shared by Message and Tag. */
+export const STATUS_ICONS = { danger: 'circle-alert', warning: 'triangle-alert', success: 'circle-check', info: 'info' } as const;
 
 /** An inline message on its status tint, with an icon so colour is never the only cue. A danger message is an alert;
  *  the others are announced politely. Say what happened and what to do next, with counts. */
-export function Message({ tone, children }: { tone: keyof typeof ICONS; children: ComponentChildren }) {
+export function Message({ tone, children }: { tone: keyof typeof STATUS_ICONS; children: ComponentChildren }) {
   return (
     <p class={`message ${tone}`} role={tone === 'danger' ? 'alert' : 'status'}>
-      <Icon name={ICONS[tone]} />
+      <Icon name={STATUS_ICONS[tone]} />
       <span>{children}</span>
     </p>
   );

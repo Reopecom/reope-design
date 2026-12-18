@@ -158,3 +158,10 @@ test('forced_colors_rules_cover_marks', () => {
 test('nothing in reope.css is italic', () => {
   assert.doesNotMatch(src, /italic|oblique/);
 });
+
+test('status tags use their text colour on their tint, which contrast-pairs.json checks', () => {
+  for (const s of ['danger', 'warning', 'success', 'info']) {
+    const own = rules(src).filter(([sel]) => sel.split(',').some((x) => x.trim() === `.tag.${s}`));
+    assert.ok(own.some(([, d]) => d.includes(`color: var(--reope-${s}-text)`) && d.includes(`var(--reope-${s}-tint)`)), `.tag.${s}`);
+  }
+});

@@ -225,6 +225,25 @@ An inline message sits on its status tint (`danger-tint` and so on), with an ico
 
 WPF has danger and warning messages only. There is no toast yet, on the web or in WPF. The tokens for one are ready: `surface-inverse`, `text-inverse` and `z-index-toast`.
 
+### Tag
+
+A tag is a short label on a row or a person: a status, a role, a domain. It is `line-height-md` high, in `text-size-sm`, with a 1 px `border` edge.
+
+- **Status tag.** `status` is `danger`, `warning`, `success` or `info`. The tag gets the status icon (the same as the message's), the status text colour (`danger-text` and so on) and the status tint, so it reads without colour. Use it for a log level, a run result or a health check in a table column.
+- **Plain or neutral.** No `status`, or `neutral`: words only, in `text`. Use it for a role or a type.
+- **Removable.** With `onRemove`, the tag ends in a close button. `removeLabel` names it with the thing it removes ("Remove example.com"). The button is `target-min` wide and the tag's height, so keep removable tags a space apart.
+
+- Do: write the status in the tag ("Error", "Expired"), and keep one meaning per colour in a view.
+- Don't: use a status tag for a category, or a category colour for a status. A category tag uses a `cat-*` mark.
+
+```tsx
+<Tag status="danger">Error</Tag>
+<Tag>Admin</Tag>
+<Tag onRemove={() => removeDomain('example.com')} removeLabel="Remove example.com">example.com</Tag>
+```
+
+Accessibility: the icon is hidden from screen readers, because the words say the status. In high contrast the tint is gone and the edge, icon and words stay. WPF has no tag yet.
+
 ### Progress
 
 A progress bar is `progress-height` high, in `progress-fill` on `progress-track`, with words that say how far it got ("Linking 84 of 182 doors"). When the length is unknown, the bar is indeterminate.

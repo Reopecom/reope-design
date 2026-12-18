@@ -104,7 +104,16 @@ tbody tr.issue:hover { background: transparent; }
 .figures div { display: flex; flex-direction: column-reverse; min-width: 0; }
 .figures dt { color: var(--reope-text-muted); font-size: var(--reope-text-size-sm); }
 .figures dd { font-size: var(--reope-figure-size); line-height: 1.2; font-weight: var(--reope-font-weight-semibold); font-variant-numeric: tabular-nums; }
-.tag { display: inline-flex; align-items: center; height: var(--reope-line-height-md); padding: 0 var(--reope-space-1-5); border-radius: var(--reope-radius-sm); border: 1px solid var(--reope-border); font-size: var(--reope-text-size-sm); white-space: nowrap; }
+.tag { display: inline-flex; align-items: center; height: var(--reope-line-height-md); padding: 0 var(--reope-space-1-5); border-radius: var(--reope-radius-sm); border: 1px solid var(--reope-border); font-size: var(--reope-text-size-sm); white-space: nowrap; gap: var(--reope-space-1); }
+/* Status tag: the status icon and text colour on its tint, so colour is never the only cue. */
+.tag:is(.danger, .warning, .success, .info) .i { width: var(--reope-icon-size-sm); height: var(--reope-icon-size-sm); }
+.tag.danger { color: var(--reope-danger-text); background: var(--reope-danger-tint); border-color: var(--reope-danger-tint); }
+.tag.warning { color: var(--reope-warning-text); background: var(--reope-warning-tint); border-color: var(--reope-warning-tint); }
+.tag.success { color: var(--reope-success-text); background: var(--reope-success-tint); border-color: var(--reope-success-tint); }
+.tag.info { color: var(--reope-info-text); background: var(--reope-info-tint); border-color: var(--reope-info-tint); }
+/* Removable tag: the close button fills the tag's height at the end, at least target-min wide. */
+.tag > button.icon { width: var(--reope-target-min); height: 100%; margin-right: calc(-1 * var(--reope-space-1-5)); border-radius: 0 var(--reope-radius-sm) var(--reope-radius-sm) 0; color: inherit; }
+.tag > button.icon .i { width: var(--reope-icon-size-sm); height: var(--reope-icon-size-sm); }
 /* Inline message: on its status tint, with an icon in the status text colour, so colour is never the only cue. */
 .message { display: flex; gap: var(--reope-space-2); align-items: flex-start; padding: var(--reope-space-1-5) var(--reope-space-2); border-radius: var(--reope-radius-sm); }
 .message .i { margin-top: 1px; }

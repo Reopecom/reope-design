@@ -398,6 +398,7 @@ The web components are `@reopecom/design/preact`; the WPF styles are `Reope.Desi
 - **Dialog and confirm.** Name what goes and what it affects, and say whether it can be undone.
 - **Menu.** Put rare actions here.
 - **Message and toast.** Say what happened and what to do next, with counts ("3 ducts could not be renumbered. They are locked by another user.").
+- **Tag.** Write the status in the tag ("Error", "Expired"), and keep one meaning per colour in a view.
 - **Progress.** Count in the units of the task.
 - **Empty state.** An empty state sits in the centre of the space it fills.
 - **Tooltip.** A tooltip is a short label in `tooltip-text` on `tooltip-bg`.

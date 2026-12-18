@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
 import { render } from '@testing-library/preact';
-import { Button, Checkbox, Confirm, Dialog, EmptyState, Field, FirstRunBanner, HelpDrawer, Menu, Message, Onboarding, Select, Table, Tabs } from '../src/preact';
+import { Button, Checkbox, Confirm, Dialog, EmptyState, Field, FirstRunBanner, HelpDrawer, Menu, Message, Onboarding, Select, Table, Tabs, Tag } from '../src/preact';
 
 it('no_component_sets_style', () => {
   const { container } = render(
@@ -15,6 +15,7 @@ it('no_component_sets_style', () => {
       <Table rows={[{ id: 'a' }]} columns={[{ header: 'Id', cell: (r: { id: string }) => r.id }]} rowId={(r) => r.id} selectable />
       <Tabs label="Tabs" tabs={[{ id: 'a', label: 'A', panel: 'A' }]} />
       <Message tone="info">Info</Message>
+      <Tag status="danger" onRemove={() => {}} removeLabel="Remove">Error</Tag>
       <EmptyState title="Empty" text="Nothing yet." />
       <Onboarding open variant="panel" steps={[{ title: 'One', text: 'Text' }, { title: 'Two', text: 'Text' }]} finishLabel="Done" onFinish={() => {}} onSkip={() => {}} />
       <FirstRunBanner open does="Does" changes="Changes" onDismiss={() => {}} />

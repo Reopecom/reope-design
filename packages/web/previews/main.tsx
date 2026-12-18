@@ -2,7 +2,7 @@
 // ReopePreviews.show('<Name>'); ?density=compact switches density. The ToolMaker mockup is in toolmaker.tsx.
 import { render, type ComponentChildren } from 'preact';
 import { useState } from 'preact/hooks';
-import { Button, Checkbox, Confirm, Dialog, EmptyState, Field, FirstRunBanner, HelpDrawer, Icon, Menu, Message, Onboarding, Select, Table, Tabs, type Step } from '../src/preact';
+import { Button, Checkbox, Confirm, Dialog, EmptyState, Field, FirstRunBanner, HelpDrawer, Icon, Menu, Message, Onboarding, Select, Table, Tabs, Tag, type Step } from '../src/preact';
 import icons from '../src/icons.json';
 
 export { toolmaker } from './toolmaker';
@@ -202,6 +202,13 @@ const previews: Record<string, () => ComponentChildren> = {
   ),
   EmptyState: () => (
     <section class="group"><EmptyState title="No tasks yet" text="Add this setup as a task to run several setups in one go." action={<Button>Add as task</Button>} /></section>
+  ),
+  Tag: () => (
+    <>
+      <State name="Status: icon, words and the status colour"><Tag status="danger">Error</Tag><Tag status="warning">Warning</Tag><Tag status="info">Info</Tag><Tag status="success">Signed</Tag></State>
+      <State name="Plain and neutral: words only"><Tag>Admin</Tag><Tag status="neutral">Debug</Tag></State>
+      <State name="Removable"><Tag onRemove={() => {}} removeLabel="Remove reope.com">reope.com</Tag><Tag onRemove={() => {}} removeLabel="Remove reope.se">reope.se</Tag></State>
+    </>
   ),
   Onboarding: () => <OnboardingStates />,
   FirstRunBanner: () => <FirstRunBannerStates />,
