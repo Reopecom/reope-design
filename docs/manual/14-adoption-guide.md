@@ -15,7 +15,7 @@ A tool counts as adopted only when it is correct in both themes.
 2. Call `ApplyReopeTheme()` on each window before it shows. In Revit, call it on your own windows only, never on `Application.Current`.
 3. Follow Revit's theme with `ReopeTheme.Set`, driven from `Reope.ToolboxUI` once at startup.
 4. Remove hex colours, font names and your own templates for the styled controls. Use resources such as `{DynamicResource Reope.TextMutedBrush}`.
-5. Check every window in light and dark, at both densities.
+5. Check every window in light and dark, at both densities, and at its narrowest size with long names. The UI font is Inter, which is wider than IBM Plex Sans, so text that fit before can wrap or clip.
 
 A tool with many hard-coded colours can start with `ApplyReopeTheme(lightOnly: true)`. It is not adopted until the flag is gone.
 

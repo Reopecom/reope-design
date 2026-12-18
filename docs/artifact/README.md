@@ -96,14 +96,16 @@ Every text and background pair above passes WCAG 2.2 AA in both themes. The toke
 
 ## Type
 
-One font for every tool: **IBM Plex Sans**, Regular (400) and SemiBold (600). **IBM Plex Mono** is for code, IDs and paths. Both have the SIL Open Font Licence and ship with the system, so tools work offline.
+One font for every tool: **Inter**, Regular (400) and SemiBold (600). **IBM Plex Mono** is for code, IDs and paths, because Inter has no mono. Both have the SIL Open Font Licence and ship with the system, so tools work offline.
 
+- On the web, Inter has `font-feature-settings: "cv05" 1`. It puts a tail on lowercase l, so l and uppercase I never look alike. `reope.css` sets it, so a tool does not.
+- In WPF, Inter has no feature settings, because WPF cannot turn on cv05. There, l and I look alike. IDs and paths are in IBM Plex Mono, where they differ.
 - Hierarchy comes from size, weight and colour. There is no second display or serif face.
 - Base size is 13 px (`md`). Titles are 17 px (`xl`); key figures are 24 px (`3xl`), or 20 px (`2xl`) in compact density.
 - Use tabular numbers in tables and number fields: `font-variant-numeric: tabular-nums` on the web, `Typography.NumeralAlignment="Tabular"` in WPF.
 - Sentence case everywhere.
 - Zero has no slash, so it is not mistaken for Ø.
-- The fonts have no ⌀ or ∅. Use Ø for diameter. Use icons for arrows and checks.
+- Use Ø for diameter, not ⌀ or ∅. Neither font has ⌀. Use icons for arrows and checks.
 
 ## Density
 

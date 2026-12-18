@@ -122,9 +122,9 @@ One PR changes tokens, outputs, docs and skill together.
 
 ### 6.3 Typography
 
-- **One UI font** for every tool surface, OFL-licensed and bundled. **IBM Plex Sans**, with IBM Plex Mono. Atkinson Hyperlegible Next was picked 2026-12-14 and replaced 2026-12-17, after the check inside Revit, because of its slashed zero.
+- **One UI font** for every tool surface, OFL-licensed and bundled. **Inter**, with IBM Plex Mono. Atkinson Hyperlegible Next was picked 2026-12-14 and replaced 2026-12-17 by IBM Plex Sans, after the check inside Revit, because of its slashed zero. *Update 2026-12-18:* Inter replaced IBM Plex Sans, which the owner found narrow and pixelated at small sizes (`docs/decisions/0003-inter.md`). The web turns on `font-feature-settings: "cv05" 1`, a tail on lowercase l. WPF uses plain Inter, because WPF cannot turn on cv05. Zero stays without a slash.
 - Tabular numerals in tables and numeric fields. Sentence case in UI text (not the deck's uppercase).
-- A mono face for code, IDs and paths (the chosen family's mono, or a system mono fallback).
+- A mono face for code, IDs and paths: IBM Plex Mono, because Inter has no mono.
 - No second display or serif face. Hierarchy comes from size, weight and colour within the one family.
 - The Reope logo appears as an SVG or raster asset.
 

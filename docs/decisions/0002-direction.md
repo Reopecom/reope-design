@@ -68,7 +68,7 @@ The mockups are drawn in a browser. Plan 2 checks these in real Revit, and a pro
 
 The owner looked at the check window in Revit 2025.5, light and dark, on 2026-12-17.
 
-- **Zero next to Ø at 11 px, and the slashed zero in schedule values:** changed. The owner does not want the slashed zero. Atkinson has no setting for it, so the font is now IBM Plex Sans, with IBM Plex Mono for code.
+- **Zero next to Ø at 11 px, and the slashed zero in schedule values:** changed. The owner does not want the slashed zero. Atkinson has no setting for it, so the font is now IBM Plex Sans, with IBM Plex Mono for code. *Update 2026-12-18:* Inter replaced IBM Plex Sans. See [0003](0003-inter.md).
 - **Warm grey beside Revit's dark theme:** kept.
 - **Near-white main button in dark:** kept.
 - **Olive title bar line beside Revit's window frame:** kept.

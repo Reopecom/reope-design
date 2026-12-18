@@ -19,7 +19,7 @@
 - Both themes and both densities (comfortable, compact) for every style. Compact is for panes docked in Revit.
 - Styles set defaults only. A tool that sets `Background` on one control still wins (no `Setter` in a template trigger that overrides a local value).
 - Button templates are custom: a flat border bound to the templated parent. The default template's triggers override `Background`.
-- Fonts load from embedded TTF streams: IBM Plex Sans (Regular, SemiBold) and IBM Plex Mono (Atkinson until the owner's Revit check, 2026-12-17). OFL.
+- Fonts load from embedded TTF streams: IBM Plex Sans (Regular, SemiBold) and IBM Plex Mono (Atkinson until the owner's Revit check, 2026-12-17). OFL. *Update 2026-12-18:* the UI font is now Inter (Regular, SemiBold), with no feature settings in WPF. IBM Plex Mono stays. See `docs/decisions/0003-inter.md`.
 - Windows high contrast: when `SystemParameters.HighContrast` is true, styles fall back to `SystemColors` keys.
 - Focus: a 2 px ink outline (`focus-ring`, `focus-ring-width`, `focus-ring-offset`) on every focusable control, via `FocusVisualStyle`.
 - Look-and-feel calls are the owner's. Claude lists small details it decided.

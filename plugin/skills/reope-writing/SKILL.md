@@ -55,7 +55,9 @@ Do not blame the user, show an exception text or a code alone, or say "An error 
 | Other dates | Day, short month and year | 12 Dec 2026 |
 | Times | 24-hour clock | 14:02 |
 
-Use Ø for diameter, not ⌀ or ∅.
+Use Ø for diameter, not ⌀ or ∅. Zero has no slash in the UI font, Inter, so Ø stands out.
+
+Put IDs, marks and paths in the mono font, IBM Plex Mono. In a WPF window, Inter draws lowercase l and uppercase I alike. The mono font tells them apart.
 
 ## Documentation
 
