@@ -2,7 +2,7 @@
 // ReopePreviews.show('<Name>'); ?density=compact switches density. The ToolMaker mockup is in toolmaker.tsx.
 import { render, type ComponentChildren } from 'preact';
 import { useState } from 'preact/hooks';
-import { Button, Checkbox, Confirm, Dialog, EmptyState, Field, FirstRunBanner, HelpDrawer, Icon, Menu, Message, Onboarding, Select, Switch, Table, Tabs, Tag, type Sort, type Step } from '../src/preact';
+import { Button, Checkbox, Confirm, Dialog, EmptyState, Field, FilterBar, FirstRunBanner, HelpDrawer, Icon, Menu, Message, Onboarding, Select, Switch, Table, Tabs, Tag, type Sort, type Step } from '../src/preact';
 import icons from '../src/icons.json';
 
 export { toolmaker } from './toolmaker';
@@ -149,6 +149,28 @@ function SortableTable() {
   );
 }
 
+/** The one filter panel, with a group-by row under it, over a table, as on a usage page. */
+function FilterBarStates() {
+  const [org, setOrg] = useState('');
+  const [group, setGroup] = useState(new Set(['Org']));
+  const flip = (g: string) => setGroup((s) => { const n = new Set(s); n.has(g) ? n.delete(g) : n.add(g); return n; });
+  return (
+    <section class="group stack">
+      <FilterBar onApply={() => {}} onClear={() => setOrg('')} applyLabel="Show"
+        actions={<><Button variant="subtle">Last 7 days</Button><Button variant="subtle">Last 30 days</Button><Button icon="download">Export JSON</Button></>}>
+        <Select label="Org" value={org} onChange={(e) => setOrg(e.currentTarget.value)}><option value="">Any org</option><option value="nordic">Nordic Build</option></Select>
+        <Select label="App"><option value="">Any app</option><option>Door ratings</option></Select>
+        <Field label="From"><input type="date" value="2026-12-01" /></Field>
+        <Field label="To"><input type="date" value="2026-12-18" /></Field>
+      </FilterBar>
+      <div class="groupby" role="group" aria-labelledby="groupby-label">
+        <span id="groupby-label">Group by</span>
+        {['Org', 'App', 'Event', 'Day'].map((g) => <Checkbox key={g} label={g} checked={group.has(g)} onChange={() => flip(g)} />)}
+      </div>
+    </section>
+  );
+}
+
 function SwitchStates() {
   const [own, setOwn] = useState(true);
   return (
@@ -232,6 +254,7 @@ const previews: Record<string, () => ComponentChildren> = {
     <section class="group"><EmptyState title="No tasks yet" text="Add this setup as a task to run several setups in one go." action={<Button>Add as task</Button>} /></section>
   ),
   Switch: () => <SwitchStates />,
+  FilterBar: () => <FilterBarStates />,
   Tag: () => (
     <>
       <State name="Status: icon, words and the status colour"><Tag status="danger">Error</Tag><Tag status="warning">Warning</Tag><Tag status="info">Info</Tag><Tag status="success">Signed</Tag></State>

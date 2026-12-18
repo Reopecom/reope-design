@@ -227,6 +227,12 @@ details.steps ul { padding: var(--reope-space-1) 0 0 var(--reope-space-4); color
 .side a[aria-current] { background: var(--reope-selection); font-weight: var(--reope-font-weight-semibold); }
 .filters { display: flex; flex-wrap: wrap; gap: var(--reope-space-2) var(--reope-space-3); align-items: end; }
 .filters .field { /* px: filter field width */ width: 160px; }
+/* Filter bar: the one filter panel. Apply and Clear sit beside the fields; presets and Export sit end-aligned under them. */
+.filterbar { display: grid; gap: var(--reope-space-2); }
+.filterbar > .actions { justify-content: flex-end; }
+/* Group by: a labelled row of check boxes under the filter bar. It applies at once. */
+.groupby { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--reope-space-3); }
+.groupby > :first-child { color: var(--reope-text-muted); font-size: var(--reope-text-size-sm); }
 .legend { display: flex; flex-wrap: wrap; gap: var(--reope-space-1) var(--reope-space-4); font-size: var(--reope-text-size-sm); }
 .legend span { display: inline-flex; align-items: center; gap: var(--reope-space-1-5); }
 .legend i, .tip i { /* px: mark size */ width: 10px; height: 10px; border-radius: 2px; background: var(--cat); }

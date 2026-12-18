@@ -394,6 +394,7 @@ The web components are `@reopecom/design/preact`; the WPF styles are `Reope.Desi
 - **Check box and radio button.** Write the label as the thing that is true when the box is ticked ("Skip elements that already have a number").
 - **Switch.** Use a switch for a setting that applies at once ("Self managed"), and name the setting, not the action.
 - **Table.** Show the check box and the count whenever rows can be selected.
+- **Filter bar.** Put every filter for a table in its filter bar, and say in the title or a count what the table shows ("42 runs").
 - **Tree.** A tree shows items that open and close.
 - **Tabs.** Use tabs for views of the same thing.
 - **Dialog and confirm.** Name what goes and what it affects, and say whether it can be undone.

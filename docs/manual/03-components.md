@@ -171,6 +171,34 @@ In WPF, a check box column is a `DataGridTemplateColumn` that holds a `CheckBox`
 
 **Column widths.** Cells don't wrap, so a long value widens its column. Give the one or two free-text columns (a message, a subject, a tooltip) `clip`: the column takes the room that is left and ends in "…", and the full text shows while the row has focus. Put a wide table in a `scroll-x` box so the page never scrolls sideways. For fixed widths, give the table `table-layout: fixed` and a width on each `th` in the tool's own CSS. Don't put a border around cell content. A secondary column (a timestamp, a count, an id) can take the `dim` class, which is `text-subtle`.
 
+### Filter bar
+
+The filter bar is the one filter panel. Every filter panel in every product uses it, so filters look and work the same on every page.
+
+Anatomy: a form above the table it filters. The first row holds the fields, which wrap, then **Apply** (a secondary button at its normal width, named for what it does, such as "Show") and **Clear** (a subtle button) beside them, lined up with the bottom of the fields. An optional second row, end-aligned, holds presets ("Last 7 days") and Export. The fields are ordinary `Field` and `Select` controls, 160 px wide.
+
+Behaviour: the filters apply when people press Apply or Enter in a field, not on every change. Clear empties every field and applies. A select's empty choice is `value=""` ("Any org").
+
+- Do: put every filter for a table in its filter bar, and say in the title or a count what the table shows ("42 runs").
+- Don't: filter from a column header, put Apply under the fields, or stretch it to the row's width.
+
+```tsx
+<FilterBar onApply={load} onClear={clear} applyLabel="Show" actions={<Button icon="download" onClick={exportJson}>Export JSON</Button>}>
+  <Select label="Org" value={org} onChange={(e) => setOrg(e.currentTarget.value)}><option value="">Any org</option>{orgOptions}</Select>
+  <Field label="From"><input type="date" value={from} onInput={(e) => setFrom(e.currentTarget.value)} /></Field>
+</FilterBar>
+```
+
+**Group by.** When the rows can be grouped, a labelled row of check boxes sits under the filter bar. It applies at once, and each ticked box adds a grouping column in the order shown. It is a `group` named by its label:
+
+```tsx
+<div class="groupby" role="group" aria-labelledby="groupby">
+  <span id="groupby">Group by</span>
+  <Checkbox label="Org" checked={by.has('org')} onChange={() => flip('org')} />
+  <Checkbox label="App" checked={by.has('app')} onChange={() => flip('app')} />
+</div>
+```
+
 ### Tree
 
 A tree shows items that open and close.
