@@ -48,10 +48,10 @@ function Steps({ variant, steps, finishLabel, onFinish, onSkip }: OnboardingProp
     );
   return (
     <section class="group onboarding" aria-labelledby={`${id}-title`}>
-      <header>{progress}<span class="end">{skip}</span></header>
+      {progress}
       <h2 id={`${id}-title`} ref={title} tabIndex={-1}>{step.title}</h2>
       <div>{step.text}</div>
-      <div class="onboarding-actions">{moves}</div>
+      <div class="onboarding-actions">{skip}{moves}</div>
     </section>
   );
 }
