@@ -174,3 +174,13 @@ test('the icons the Dokk pilot names ship, at Lucide stroke 2', () => {
     assert.match(decodeURIComponent(rule), /stroke-width="2"/, n);
   }
 });
+
+// GitHub Packages drops peerDependenciesMeta, so an optional peer installs anyway, and web-view-core brings react with it.
+// The /revit entry's extra packages are documented prerequisites (packages/webview/README.md), not peers.
+test('the package has no optional peers, which GitHub Packages would install', () => {
+  const pkg = JSON.parse(readFileSync(join(root, 'packages/web/package.json'), 'utf8'));
+  assert.deepEqual(Object.keys(pkg.peerDependencies), ['preact']);
+  assert.equal(pkg.peerDependenciesMeta, undefined);
+  assert.equal(pkg.dependencies, undefined);
+  assert.match(readFileSync(join(root, 'packages/webview/README.md'), 'utf8'), /npm install @reopecom\/design @reopecom\/web-view-core @preact\/signals events/);
+});

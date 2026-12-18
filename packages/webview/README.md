@@ -1,6 +1,6 @@
 # Reope.Design.WebView and @reopecom/design/revit
 
-The coupled Revit components: parts of a WebViewCore page that need a C# half in the add-in and a web half in the page. Both halves of a pair live in `packages/webview/<pair>/` and change in one PR. The C# halves ship as the `Reope.Design.WebView` NuGet (`net48`, `net8.0-windows`, no Revit reference). The web halves ship in `@reopecom/design/revit` and need `@reopecom/web-view-core`, `@preact/signals` and `events` beside it (web-view-core imports Node's `events` without depending on it, so a browser bundle without the package throws on load).
+The coupled Revit components: parts of a WebViewCore page that need a C# half in the add-in and a web half in the page. Both halves of a pair live in `packages/webview/<pair>/` and change in one PR. The C# halves ship as the `Reope.Design.WebView` NuGet (`net48`, `net8.0-windows`, no Revit reference). The web halves ship in `@reopecom/design/revit` and need `@reopecom/web-view-core`, `@preact/signals` and `events` beside it (web-view-core imports Node's `events` without depending on it, so a browser bundle without the package throws on load). Install them yourself: they are not peers of `@reopecom/design`, because GitHub Packages drops `peerDependenciesMeta`, so an optional peer would install for every consumer, and web-view-core would bring `react` and `react-dom` with it. web-view-core's own optional `react` peers still install with it, until WebViewCore drops them the same way.
 
 | Pair | C# half | Web half |
 |---|---|---|
