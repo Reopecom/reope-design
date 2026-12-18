@@ -28,6 +28,8 @@ Loading state: the button stays in place, is disabled, and says what runs ("Renu
 
 An icon-only button needs a name for screen readers: `aria-label` on the web, `AutomationProperties.Name` in WPF.
 
+`Button` takes every attribute of the native button. Its `type` is `button` unless you say `submit` or `reset`, so a button in a form never submits by accident.
+
 ### Field
 
 A field has a label above the input, a hint under it in `text-muted`, and an error under the hint.
@@ -246,6 +248,14 @@ A confirm asks one question before something that cannot be undone. Its danger b
 </Dialog>
 <Confirm open={asking} title="Delete the setup?" text="The 2 tasks that use it stop running. You can't undo this."
   action="Delete setup" onConfirm={remove} onCancel={() => setAsking(false)} />
+```
+
+`actions` is optional: leave it out when the content is a form with its own buttons. A confirm takes `text` for one sentence, or `children` when the body needs markup, such as the name of what goes in bold:
+
+```tsx
+<Confirm open={asking} title="Remove the domain?" action="Remove domain" onConfirm={remove} onCancel={() => setAsking(false)}>
+  <p>Members who sign in with <b>{domain}</b> lose access. You can't undo this.</p>
+</Confirm>
 ```
 
 WPF has no dialog control. Make a `Window`, call `ApplyReopeTheme()`, put a `Reope.TitleBar` at the top, and put the button row at the bottom right. In a confirm, give the danger button `Reope.Button.Danger`, and give Cancel `IsCancel`, `IsDefault` and focus.

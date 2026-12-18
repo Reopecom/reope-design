@@ -58,4 +58,20 @@ describe('Dialog and Confirm', () => {
     await new Promise((r) => setTimeout(r, 10));
     expect(onClose).not.toHaveBeenCalled();
   });
+
+  it('a Confirm body can be markup, and still describes the question', () => {
+    render(<Confirm open title="Remove the domain?" action="Remove domain" onConfirm={() => {}} onCancel={() => {}}>
+      <p>Members who sign in with <b>example.com</b> lose access.</p><p>You can't undo this.</p>
+    </Confirm>);
+    const d = screen.getByRole('alertdialog', { name: 'Remove the domain?' });
+    const body = document.getElementById(d.getAttribute('aria-describedby')!)!;
+    expect(body.querySelectorAll('p')).toHaveLength(2);
+    expect(body.querySelector('b')!.textContent).toBe('example.com');
+    expect(screen.getByRole('button', { name: 'Remove domain' })).toBeTruthy();
+  });
+
+  it('a Dialog without actions has no empty button row', () => {
+    render(<Dialog open title="Org saved" onClose={() => {}}><p>Saved.</p></Dialog>);
+    expect(screen.getByRole('dialog', { name: 'Org saved' }).querySelector('.actions')).toBeNull();
+  });
 });

@@ -10,7 +10,8 @@ export type ButtonProps = {
   icon?: string;
   busy?: boolean;
   children?: ComponentChildren;
-} & JSX.HTMLAttributes<HTMLButtonElement>;
+  // The element's own attributes (type, disabled, form): JSX.HTMLAttributes lost them when Preact split it per element.
+} & JSX.IntrinsicElements['button'];
 
 /** A native button. Label it with what it does ("Export 42 sheets"); an icon-only button needs aria-label. */
 export function Button({ variant = 'secondary', icon, busy = false, disabled, type = 'button', class: cls, children, ...rest }: ButtonProps) {

@@ -19,12 +19,12 @@ export function Field({ label, hint, error, children }: FieldProps) {
 }
 
 /** A native select inside a Field. */
-export function Select({ label, hint, error, children, ...rest }: Omit<FieldProps, 'children'> & { children: ComponentChildren } & JSX.HTMLAttributes<HTMLSelectElement>) {
+export function Select({ label, hint, error, children, ...rest }: Omit<FieldProps, 'children'> & { children: ComponentChildren } & JSX.IntrinsicElements['select']) {
   return <Field label={label} hint={hint} error={error}><select {...rest}>{children}</select></Field>;
 }
 
 /** A native check box with its label to the right and an optional hint under it. */
-export function Checkbox({ label, hint, ...rest }: { label: string; hint?: string } & JSX.HTMLAttributes<HTMLInputElement>) {
+export function Checkbox({ label, hint, ...rest }: { label: string; hint?: string } & JSX.IntrinsicElements['input']) {
   const id = useId();
   return (
     <>
