@@ -17,7 +17,7 @@ namespace Reope.Design.Gallery.WarmBench
     [TestFixture]
     public class GalleryTests : RevitTestBase
     {
-        static readonly string[] Pages = { "Buttons", "Inputs", "Lists and grids", "Progress and messages", "Dialogs", "Title bars" };
+        static readonly string[] Pages = { "Buttons", "Inputs", "Lists and grids", "Progress and messages", "Dialogs", "Title bars", "First run and help" };
 
         [Test]
         public void every_gallery_page_renders_in_both_themes_and_densities()

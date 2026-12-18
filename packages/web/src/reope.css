@@ -149,6 +149,13 @@ dialog.dialog::backdrop { background: var(--reope-scrim); }
 .step-count { color: var(--reope-text-muted); font-size: var(--reope-text-size-sm); }
 .onboarding-actions { flex: 1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--reope-space-2); }
 .onboarding-actions .end { margin-left: auto; display: flex; gap: var(--reope-space-2); }
+/* First-run banner: an info message at the top of the tool with Got it, which wraps below in a narrow pane. */
+.banner { flex-wrap: wrap; }
+.banner > div { flex: 1 1 12em; display: grid; gap: var(--reope-space-1); }
+.banner > button { margin-left: auto; }
+/* Help drawer: over the right side of its nearest positioned box, the whole width in a narrow pane. */
+.drawer { /* px: drawer width */ position: absolute; inset-block: 0; right: 0; z-index: var(--reope-z-index-menu); width: min(320px, 100%); overflow: auto; display: grid; gap: var(--reope-space-2); align-content: start; padding: var(--reope-pane-padding); background: var(--reope-surface-raised); color: var(--reope-text); border-left: 1px solid var(--reope-border); box-shadow: var(--reope-shadow-popover); }
+.drawer > header { display: flex; align-items: center; justify-content: space-between; gap: var(--reope-space-2); }
 .empty { display: grid; justify-items: center; align-content: center; gap: var(--reope-space-2); text-align: center; padding: var(--reope-space-4); }
 .empty p { max-width: 44ch; color: var(--reope-text-muted); }
 .actions { display: flex; flex-wrap: wrap; gap: var(--reope-space-2); }
@@ -246,7 +253,7 @@ td input:hover, td input:focus { border-color: var(--reope-border-strong); backg
   .cat-plum { /* px: pattern */ --hc-fill: radial-gradient(circle, CanvasText 1px, Canvas 1.5px) 0 0 / 4px 4px; }
   .cat-teal { --hc-fill: Canvas; }
   .day i, .legend i, .tip i { forced-color-adjust: none; background: var(--hc-fill); outline: 1px solid CanvasText; outline-offset: -1px; }
-  .selbar, .said { outline: 1px solid CanvasText; }
+  .selbar, .said, .banner { outline: 1px solid CanvasText; }
   .tabs [role="tab"] { border-bottom-color: Canvas; }
   .tabs [role="tab"][aria-selected="true"] { border-bottom-color: Highlight; }
   .side a[aria-current] { outline: 1px solid CanvasText; }

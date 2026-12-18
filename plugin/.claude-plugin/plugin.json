@@ -1,0 +1,6 @@
+{
+  "name": "reope-design",
+  "description": "Reope UI, the design system for Reope tools: apply its tokens and components in WPF windows, WebView panes, web pages and ToolMaker tools, and write UI text and docs in Reope's style.",
+  "version": "0.1.0",
+  "author": { "name": "Reope" }
+}

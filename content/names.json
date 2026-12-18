@@ -1,0 +1,7 @@
+{
+  "company": ["Reope"],
+  "products": ["ToolMaker", "Dokk", "NightRunner"],
+  "terms": [
+    { "use": "tool", "not": ["app"], "for": "A Reope product that a person runs, in Revit or in a browser (R26-F8)." }
+  ]
+}

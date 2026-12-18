@@ -1,0 +1,266 @@
+## Components
+
+Most components have a web half and a WPF half with the same look.
+
+- **Web.** `@reopecom/design/preact` adds markup, keyboard behaviour and accessibility on top of `reope.css`. The look lives in `reope.css`, so plain HTML with the same elements and classes looks the same. The previews on this page show each component in both themes.
+- **WPF.** `Reope.Design.Wpf` styles the standard controls once a window calls `ApplyReopeTheme()`. A few variants have named styles. The gallery add-in shows every control in Revit, in both themes.
+
+Every control has these states unless its entry says otherwise: default, hover, focus, pressed and disabled. Focus is the 2 px `focus-ring` outline. A disabled control uses `disabled-bg`, `disabled-border` and `text-disabled`, and never looks like it can be clicked.
+
+### Button
+
+A button is a native `<button>`. Its label names the action, and an icon on the left is optional. There are four variants: primary for the main action, secondary (the default), subtle for low-emphasis actions, and danger for the action inside its confirm.
+
+Loading state: the button stays in place, is disabled, and says what runs ("Renumbering…").
+
+- Do: name the action and the count ("Export 42 sheets"). End the label with "…" when the button opens a window.
+- Don't: use OK or Yes, or put two primary buttons in one view.
+
+```tsx
+<Button variant="primary" icon="download" onClick={exportSheets}>Export 42 sheets</Button>
+<Button variant="primary" busy>Exporting…</Button>
+```
+
+```xml
+<Button Content="_Renumber 42 ducts" IsDefault="True" Style="{DynamicResource Reope.Button.Primary}" />
+<Button Content="Cancel" IsCancel="True" />
+```
+
+An icon-only button needs a name for screen readers: `aria-label` on the web, `AutomationProperties.Name` in WPF.
+
+### Field
+
+A field has a label above the input, a hint under it in `text-muted`, and an error under the hint.
+
+Error state: the edge is `border-invalid`, and the message under the field says how to fix it.
+
+- Do: say what is wrong and how to fix it ("Enter a distance from 1 to 1000 mm").
+- Don't: mark the field invalid without a message under it.
+
+```tsx
+<Field label="Prefix" hint="Added before each number." error={prefixError}>
+  <input value={prefix} onInput={(e) => setPrefix(e.currentTarget.value)} />
+</Field>
+```
+
+```xml
+<Label Content="_Prefix" Target="{Binding ElementName=Prefix}" />
+<TextBox x:Name="Prefix" />
+<TextBlock Style="{DynamicResource Reope.FieldError}" Text="Prefix is in use. Pick another prefix." />
+```
+
+In WPF, a `TextBox` with `Validation.HasError` gets the `border-invalid` edge.
+
+**Numbers.** In WPF, a number with a range and a unit is a `NumberBox`. A value out of range sets `Validation.HasError`, and its `Hint` property says the range ("1 to 1000 mm"). The web has no number component yet: use `<input inputmode="decimal">` in a `Field` and put the range in the hint.
+
+```xml
+<r:NumberBox Minimum="1" Maximum="1000" Unit="mm" />
+```
+
+Here `r` is `xmlns:r="clr-namespace:Reope.Design.Wpf;assembly=Reope.Design.Wpf"`.
+
+### Select
+
+A select is a native `<select>` inside a field, with the states of a field.
+
+- Do: use the native select, which has keyboard and screen reader support built in.
+- Don't: build your own drop-down.
+
+```tsx
+<Select label="Level" value={level} onChange={(e) => setLevel(e.currentTarget.value)}>
+  <option>Level 01</option>
+  <option>Level 02</option>
+</Select>
+```
+
+```xml
+<ComboBox SelectedItem="{Binding Level}" ItemsSource="{Binding Levels}" />
+```
+
+### Check box and radio button
+
+Check boxes and radio buttons are native, with the label to the right and an optional hint under it.
+
+- Do: write the label as the thing that is true when the box is ticked ("Skip elements that already have a number").
+- Don't: use a check box to start an action.
+
+```tsx
+<Checkbox label="Skip elements that already have a number" checked={skip} onChange={(e) => setSkip(e.currentTarget.checked)} />
+<label class="check"><input type="radio" name="scope" checked />Whole model</label>
+```
+
+```xml
+<CheckBox Content="_Skip elements that already have a number" IsChecked="{Binding Skip}" />
+<RadioButton Content="_Whole model" GroupName="Scope" />
+```
+
+The web has no radio component. Use the native element in a `label` with the `check` class.
+
+### Table
+
+A table has a header row and rows of `row-height`. Numbers are right-aligned with tabular figures. When people act on rows, the table gets a check box column and an "N selected" count above it.
+
+States: a hovered row is `surface`. A selected row is `selection`, and its check box is ticked.
+
+- Do: show the check box and the count whenever rows can be selected.
+- Don't: show selection by the tint alone. It is 1.25:1 against a card.
+
+```tsx
+<Table rows={doors} rowId={(d) => d.mark} selectable onSelect={setPicked} columns={[
+  { header: 'Mark', cell: (d) => d.mark },
+  { header: 'Level', cell: (d) => d.level, clip: true },
+  { header: 'Width', cell: (d) => d.width, num: true },
+]} />
+```
+
+```xml
+<DataGrid ItemsSource="{Binding Doors}" AutoGenerateColumns="False" CanUserAddRows="False" />
+```
+
+In WPF, a check box column is a `DataGridTemplateColumn` that holds a `CheckBox`. A `DataGridCheckBoxColumn` brings its own style. `ListBox` and `ListView` are styled too.
+
+### Tree
+
+A tree shows items that open and close.
+
+```xml
+<TreeView ItemsSource="{Binding Sheets}" />
+```
+
+The web has no tree component yet.
+
+### Tabs
+
+Tabs are a row of buttons with an ink line under the selected tab. On the web, the row is one tab stop, and the arrow keys, Home and End move between tabs. In a narrow pane the row scrolls sideways.
+
+- Do: use tabs for views of the same thing.
+- Don't: use tabs for steps in a sequence.
+
+```tsx
+<Tabs label="Results" tabs={[
+  { id: 'doors', label: 'Doors', panel: <DoorList /> },
+  { id: 'walls', label: 'Walls', panel: <WallList /> },
+]} />
+```
+
+```xml
+<TabControl>
+  <TabItem Header="Doors" />
+  <TabItem Header="Walls" />
+</TabControl>
+```
+
+### Dialog and confirm
+
+A dialog is a modal card over the `scrim`, with a title, the content, and a button row at the bottom right with the main action first. Escape closes it, and focus goes back to where it was.
+
+A confirm asks one question before something that cannot be undone. Its danger button names the action ("Delete setup"), and Cancel has focus, so Enter never deletes.
+
+- Do: name what goes and what it affects, and say whether it can be undone.
+- Don't: open a dialog from a dialog.
+
+```tsx
+<Dialog open={open} title="Export 42 sheets" onClose={close}
+  actions={<><Button variant="primary" onClick={run}>Export 42 sheets</Button><Button onClick={close}>Cancel</Button></>}>
+  <p>The sheets go to the project folder as PDF files.</p>
+</Dialog>
+<Confirm open={asking} title="Delete the setup?" text="The 2 tasks that use it stop running. You can't undo this."
+  action="Delete setup" onConfirm={remove} onCancel={() => setAsking(false)} />
+```
+
+WPF has no dialog control. Make a `Window`, call `ApplyReopeTheme()`, put a `Reope.TitleBar` at the top, and put the button row at the bottom right. In a confirm, give the danger button `Reope.Button.Danger`, and give Cancel `IsCancel`, `IsDefault` and focus.
+
+### Menu
+
+A menu holds more actions behind an icon button. The arrow keys, Home and End move between items. Escape and a click outside close it.
+
+- Do: put rare actions here.
+- Don't: hide the main action in a menu.
+
+```tsx
+<Menu label="More actions for D-104" items={[
+  { label: 'Show in model', onSelect: show },
+  { label: 'Remove from list', onSelect: remove, danger: true },
+]} />
+```
+
+WPF has no menu style yet.
+
+### Message and toast
+
+An inline message sits on its status tint (`danger-tint` and so on), with an icon in the status text colour and words. A danger message is an alert. Screen readers read the others without interrupting.
+
+- Do: say what happened and what to do next, with counts ("3 ducts could not be renumbered. They are locked by another user.").
+- Don't: use a status colour without an icon and words.
+
+```tsx
+<Message tone="warning">12 ducts already have a number. They will be skipped.</Message>
+```
+
+```xml
+<ContentControl Style="{DynamicResource Reope.Message.Warning}" Content="12 ducts already have a number. They will be skipped." />
+```
+
+WPF has danger and warning messages only. There is no toast yet, on the web or in WPF. The tokens for one are ready: `surface-inverse`, `text-inverse` and `z-index-toast`.
+
+### Progress
+
+A progress bar is `progress-height` high, in `progress-fill` on `progress-track`, with words that say how far it got ("Linking 84 of 182 doors"). When the length is unknown, the bar is indeterminate.
+
+- Do: count in the units of the task.
+- Don't: show a percentage alone.
+
+```tsx
+<progress value={84} max={182} />
+```
+
+```xml
+<ProgressBar Value="84" Maximum="182" />
+<ProgressBar IsIndeterminate="True" />
+```
+
+For a Revit job with Cancel, use the progress pair. See [Revit patterns](#revit-patterns).
+
+### Empty state
+
+An empty state sits in the centre of the space it fills. It has a short title, one line on what to do next, and at most one button.
+
+```tsx
+<EmptyState title="No doors found" text="Pick a level that has doors, or check the whole model." action={<Button>Check whole model</Button>} />
+```
+
+WPF has no empty state control. Centre a title, one line of text and one button.
+
+### Tooltip
+
+A tooltip is a short label in `tooltip-text` on `tooltip-bg`. It names the control and its key ("Run (Enter)").
+
+```xml
+<Button Content="_Run" ToolTip="Run (Enter)" />
+```
+
+The web has no tooltip component yet. The `tip` class in `reope.css` is the chart tooltip only.
+
+### Title bar
+
+The title bar is at the top of every tool window. It holds the title, then **Help** and **Close**, with the 2 px `title-bar-line` under it. A web bar can show the logo before the title.
+
+```xml
+<ContentControl Style="{DynamicResource Reope.TitleBar}" Content="Renumber ducts" />
+```
+
+In WPF, **Help** raises `ApplicationCommands.Help`, and **Close** closes the window. On the web, the bar is a `header` with the `bar` class.
+
+### First-run banner and help drawer
+
+`FirstRunBanner` and `HelpDrawer` are on the web and in WPF. See [First run and help](#first-run-and-help).
+
+### Onboarding
+
+Onboarding shows a few short steps in a card at the top of a pane, or in a dialog. It only displays. The tool decides when it shows and stores the dismissal.
+
+```tsx
+<Onboarding open={firstRun} variant="panel" steps={steps} finishLabel="Got it" onFinish={dismiss} onSkip={dismiss} />
+```
+
+Onboarding is web only. For the first run of a tool, use the banner in [First run and help](#first-run-and-help).

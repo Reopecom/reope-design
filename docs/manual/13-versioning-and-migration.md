@@ -1,0 +1,18 @@
+## Versioning and migration
+
+The packages follow semantic versioning. All of them are at `1.0.0-preview.1` today.
+
+| Change | Version |
+|---|---|
+| A token, a component, a message or a field is removed or renamed | Major |
+| Something is added | Minor |
+| A value changes and every name stays | Patch |
+
+### Promises for major version 1
+
+- ToolMaker's old CSS variable names (`--bg`, `--surface`, `--text-dim` and the others in `toolmaker-aliases.css`) keep working, so archived tools keep rendering.
+- Messages between the C# half and the web half of a Revit pair are additive. Each half ignores what it does not know. Each pair lists its messages in `messages.json`.
+
+### Changelog and migration notes
+
+There is no changelog yet. From version 1.0.0, each release lists what was added, changed and removed, and each major release has migration notes with the old name, the new name and the steps.
