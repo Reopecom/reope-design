@@ -28,6 +28,8 @@ Loading state: the button stays in place, is disabled, and says what runs ("Renu
 
 An icon-only button needs a name for screen readers: `aria-label` on the web, `AutomationProperties.Name` in WPF.
 
+`Button` takes every attribute of the native button. Its `type` is `button` unless you say `submit` or `reset`, so a button in a form never submits by accident.
+
 ### Field
 
 A field has a label above the input, a hint under it in `text-muted`, and an error under the hint.
@@ -63,8 +65,10 @@ Here `r` is `xmlns:r="clr-namespace:Reope.Design.Wpf;assembly=Reope.Design.Wpf"`
 
 A select is a native `<select>` inside a field, with the states of a field.
 
+Empty state: an option with `value=""` ("Any org", "Choose…") stands for no choice. While it is chosen, the select shows it in `text-muted`, like a placeholder. Never italic.
+
 - Do: use the native select, which has keyboard and screen reader support built in.
-- Don't: build your own drop-down.
+- Don't: build your own drop-down, or style the empty choice yourself.
 
 ```tsx
 <Select label="Level" value={level} onChange={(e) => setLevel(e.currentTarget.value)}>
@@ -96,6 +100,23 @@ Check boxes and radio buttons are native, with the label to the right and an opt
 
 The web has no radio component. Use the native element in a `label` with the `check` class.
 
+### Switch
+
+A switch turns a setting on or off at once. It is a native check box with `role="switch"`, so the keyboard (Space) and screen readers work as for a check box, and it is read as "switch, on" or "off".
+
+Anatomy: a `control-height` row with the label on the left and the switch on the right. The track is `border-strong` on `input-bg` when off and `accent` when on, with the thumb in `text-muted` or `on-accent`. The thumb moves to the right when on, so the state shows without colour.
+
+States: off, on, hover, focus (the `focus-ring` around the track), and disabled in `disabled-bg`, `disabled-border` and `text-disabled`. In high contrast the track and thumb take the system colours.
+
+- Do: use a switch for a setting that applies at once ("Self managed"), and name the setting, not the action.
+- Don't: use a switch in a form that waits for Save or Apply. Use a check box there.
+
+```tsx
+<Switch label="Self managed" checked={org.selfManaged} onChange={(on) => setSelfManaged(on)} />
+```
+
+In plain HTML: `<label class="switch"><span>Self managed</span><input type="checkbox" role="switch"></label>`. Rows of switches and fields share one left edge: put them in the same `stack`. WPF has no switch yet.
+
 ### Table
 
 A table has a header row and rows of `row-height`. Numbers are right-aligned with tabular figures. When people act on rows, the table gets a check box column and an "N selected" count above it.
@@ -118,6 +139,67 @@ States: a hovered row is `surface`. A selected row is `selection`, and its check
 ```
 
 In WPF, a check box column is a `DataGridTemplateColumn` that holds a `CheckBox`. A `DataGridCheckBoxColumn` brings its own style. `ListBox` and `ListView` are styled too.
+
+**Sorting.** A column sorts only when its header says so. A sortable header is a button with its name and a `chevrons-up-down` icon in `text-subtle`. The column the rows are sorted by has `aria-sort` and shows `chevron-up` or `chevron-down` in `text`. A header that does not sort is plain text, with no icon. The table never sorts by itself: the app sorts the rows, passes `sort`, and handles `onSort(key)`, usually by flipping the direction of the same column.
+
+- Do: make the columns people scan for sortable (a name, a date, a count), and say the sort in the title when it matters ("Runs, newest first").
+- Don't: make a header a filter, a menu or a link. Filters go in the [filter bar](#filter-bar) above the table.
+
+```tsx
+<Table rows={sorted} rowId={(r) => r.id} sort={sort} onSort={(key) => setSort(next(sort, key))} columns={[
+  { header: 'App', key: 'app', cell: (r) => r.app, sortable: true },
+  { header: 'Last run', key: 'last', cell: (r) => r.last, num: true, sortable: true },
+  { header: 'Tooltip', cell: (r) => r.tooltip, clip: true },
+]} />
+```
+
+**Controls in cells.** An input, select or button in a cell has the same size as anywhere else, unless the table opts into a look:
+
+- **Edit cells, `table.edit`.** A table where people type straight into a column gets the compact edit cell: the input is 22 px high, so the row keeps `row-height`, and its text lines up with the column. At rest its edge is `border` (1.48:1), and it turns `border-strong` on hover and focus. That edge is under the 3:1 for controls, so use it only where the column header names what is typed, as in the WPF comp's Prefix column.
+- **Add row, `tr.add`.** The row that adds an item to a list (a name, an org, a domain, and a + button) is a form row, in any table. Its inputs and selects are `control-height` with `space-2` inside and the `border-strong` edge, and its icon button is a `control-height` square, so the field, the drop-down and the button line up. Put it last in the `tbody`, or in a `tfoot`.
+- **Row actions.** An icon button in an ordinary row is `target-min` square, so it fits `row-height`.
+
+```html
+<table class="edit">
+  <tbody>
+    <tr><td>Number</td><td><input aria-label="Prefix for Number" value="R-"></td></tr>
+    <tr class="add">
+      <td><input aria-label="New domain" placeholder="example.com"></td>
+      <td><button class="icon" aria-label="Add domain"><span class="i" data-i="plus"></span></button></td>
+    </tr>
+  </tbody>
+</table>
+```
+
+**Column widths.** Cells don't wrap, so a long value widens its column. Give the one or two free-text columns (a message, a subject, a tooltip) `clip`: the column takes the room that is left and ends in "…", and the full text shows while the row has focus. Put a wide table in a `scroll-x` box so the page never scrolls sideways. For fixed widths, give the table `table-layout: fixed` and a width on each `th` in the tool's own CSS. Don't put a border around cell content. A secondary column (a timestamp, a count, an id) can take the `dim` class, which is `text-subtle`.
+
+### Filter bar
+
+The filter bar is the one filter panel. Every filter panel in every product uses it, so filters look and work the same on every page.
+
+Anatomy: a form above the table it filters. The first row holds the fields, which wrap, then **Apply** (a secondary button at its normal width, named for what it does, such as "Show") and **Clear** (a subtle button) beside them, lined up with the bottom of the fields. An optional second row, end-aligned, holds presets ("Last 7 days") and Export. The fields are ordinary `Field` and `Select` controls, 160 px wide.
+
+Behaviour: the filters apply when people press Apply or Enter in a field, not on every change. Clear empties every field and applies. A select's empty choice is `value=""` ("Any org").
+
+- Do: put every filter for a table in its filter bar, and say in the title or a count what the table shows ("42 runs").
+- Don't: filter from a column header, put Apply under the fields, or stretch it to the row's width.
+
+```tsx
+<FilterBar onApply={load} onClear={clear} applyLabel="Show" actions={<Button icon="download" onClick={exportJson}>Export JSON</Button>}>
+  <Select label="Org" value={org} onChange={(e) => setOrg(e.currentTarget.value)}><option value="">Any org</option>{orgOptions}</Select>
+  <Field label="From"><input type="date" value={from} onInput={(e) => setFrom(e.currentTarget.value)} /></Field>
+</FilterBar>
+```
+
+**Group by.** When the rows can be grouped, a labelled row of check boxes sits under the filter bar. It applies at once, and each ticked box adds a grouping column in the order shown. It is a `group` named by its label:
+
+```tsx
+<div class="groupby" role="group" aria-labelledby="groupby">
+  <span id="groupby">Group by</span>
+  <Checkbox label="Org" checked={by.has('org')} onChange={() => flip('org')} />
+  <Checkbox label="App" checked={by.has('app')} onChange={() => flip('app')} />
+</div>
+```
 
 ### Tree
 
@@ -168,6 +250,14 @@ A confirm asks one question before something that cannot be undone. Its danger b
   action="Delete setup" onConfirm={remove} onCancel={() => setAsking(false)} />
 ```
 
+`actions` is optional: leave it out when the content is a form with its own buttons. A confirm takes `text` for one sentence, or `children` when the body needs markup, such as the name of what goes in bold:
+
+```tsx
+<Confirm open={asking} title="Remove the domain?" action="Remove domain" onConfirm={remove} onCancel={() => setAsking(false)}>
+  <p>Members who sign in with <b>{domain}</b> lose access. You can't undo this.</p>
+</Confirm>
+```
+
 WPF has no dialog control. Make a `Window`, call `ApplyReopeTheme()`, put a `Reope.TitleBar` at the top, and put the button row at the bottom right. In a confirm, give the danger button `Reope.Button.Danger`, and give Cancel `IsCancel`, `IsDefault` and focus.
 
 ### Menu
@@ -183,6 +273,21 @@ A menu holds more actions behind an icon button. The arrow keys, Home and End mo
   { label: 'Remove from list', onSelect: remove, danger: true },
 ]} />
 ```
+
+**Radio and check items.** An item with `kind: 'radio'` or `kind: 'check'` is a `menuitemradio` or `menuitemcheckbox` with `aria-checked`, and shows a check mark when `checked`. The app sets `checked`; choosing an item calls `onSelect` and closes the menu, as for any item. An entry with `kind: 'group'` is a label, not an item: it names the items under it, which form a `group`, and keys skip it. Use this for a setting with a few values, such as Theme in an account menu. `icon` changes the menu button's icon (`users` for an account menu).
+
+```tsx
+<Menu label="Account" icon="users" items={[
+  { kind: 'group', label: 'Theme' },
+  { kind: 'radio', label: 'System', checked: theme === 'system', onSelect: () => setTheme('system') },
+  { kind: 'radio', label: 'Light', checked: theme === 'light', onSelect: () => setTheme('light') },
+  { kind: 'radio', label: 'Dark', checked: theme === 'dark', onSelect: () => setTheme('dark') },
+  { kind: 'group', label: 'Account' },
+  { label: 'Sign out', onSelect: signOut },
+]} />
+```
+
+For Theme, System removes `data-theme` from the root so the page follows the operating system; Light and Dark set it. Store the choice per person.
 
 WPF has no menu style yet.
 
@@ -202,6 +307,25 @@ An inline message sits on its status tint (`danger-tint` and so on), with an ico
 ```
 
 WPF has danger and warning messages only. There is no toast yet, on the web or in WPF. The tokens for one are ready: `surface-inverse`, `text-inverse` and `z-index-toast`.
+
+### Tag
+
+A tag is a short label on a row or a person: a status, a role, a domain. It is `line-height-md` high, in `text-size-sm`, with a 1 px `border` edge.
+
+- **Status tag.** `status` is `danger`, `warning`, `success` or `info`. The tag gets the status icon (the same as the message's), the status text colour (`danger-text` and so on) and the status tint, so it reads without colour. Use it for a log level, a run result or a health check in a table column.
+- **Plain or neutral.** No `status`, or `neutral`: words only, in `text`. Use it for a role or a type.
+- **Removable.** With `onRemove`, the tag ends in a close button. `removeLabel` names it with the thing it removes ("Remove example.com"). The button is `target-min` wide and the tag's height, so keep removable tags a space apart.
+
+- Do: write the status in the tag ("Error", "Expired"), and keep one meaning per colour in a view.
+- Don't: use a status tag for a category, or a category colour for a status. A category tag uses a `cat-*` mark.
+
+```tsx
+<Tag status="danger">Error</Tag>
+<Tag>Admin</Tag>
+<Tag onRemove={() => removeDomain('example.com')} removeLabel="Remove example.com">example.com</Tag>
+```
+
+Accessibility: the icon is hidden from screen readers, because the words say the status. In high contrast the tint is gone and the edge, icon and words stay. WPF has no tag yet.
 
 ### Progress
 

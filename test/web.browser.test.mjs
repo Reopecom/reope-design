@@ -61,3 +61,68 @@ test('inter_cv05_reaches_sans_text_not_code (in a browser)', { skip }, async () 
   assert.ok(on > off, `cv05 l ${on}px, plain l ${off}px`);
   await p.close();
 });
+
+// Dokk pilot: the compact edit look is opt-in (table.edit), and a row of add controls (tr.add) is a form row: every control
+// there is the control height with the strong edge, so an input, a select and a + button line up.
+test('cell_controls_line_up (in a browser)', { skip }, async () => {
+  const row = '<td><input aria-label="Name"></td><td><select aria-label="Org"><option>Reope</option></select></td><td><button class="icon" aria-label="Add"></button></td>';
+  const p = await page(`</head><body><table id="plain"><tr>${row}</tr></table><table class="edit"><tr id="cell">${row}</tr><tr class="add">${row}</tr></table></body></html>`);
+  const box = (sel) => p.eval(`[...document.querySelectorAll(${JSON.stringify(sel)})].map((e) => { const s = getComputedStyle(e); return [e.getBoundingClientRect().height, s.borderTopColor, s.paddingLeft]; })`);
+  const strong = await p.eval('getComputedStyle(document.documentElement).getPropertyValue("--reope-border-strong").trim()');
+  const rgb = await p.eval(`(() => { const d = document.body.appendChild(document.createElement('i')); d.style.color = ${JSON.stringify(strong)}; return getComputedStyle(d).color; })()`);
+  const [plainInput, plainSelect] = await box('#plain :is(input, select)');
+  assert.deepEqual(plainInput, [28, rgb, '8px'], 'a plain table leaves its inputs alone');
+  assert.equal(plainSelect[0], 28);
+  assert.equal((await box('#cell input'))[0][0], 22, 'table.edit keeps the compact cell');
+  for (const [h, edge, pad] of await box('tr.add :is(input, select)')) assert.deepEqual([h, edge, pad], [28, rgb, '8px'], 'add row input and select');
+  const [[addButton]] = await box('tr.add button.icon');
+  assert.equal(addButton, 28, 'the add button is as high as the fields');
+  assert.equal(await p.eval('document.querySelector("tr.add button.icon").getBoundingClientRect().width'), 28, 'and square');
+  await p.close();
+});
+
+// An empty select reads like a placeholder: muted, never italic. A chosen value and a disabled select keep their own colours.
+test('empty_select_is_muted_not_italic (in a browser)', { skip }, async () => {
+  const opts = '<option value="">Any org</option><option value="r">Reope</option>';
+  const p = await page(`</head><body><select id="empty">${opts}</select><select id="set">${opts.replace('value="r"', 'value="r" selected')}</select><select id="off" disabled>${opts}</select></body></html>`);
+  const token = (n) => p.eval(`(() => { const d = document.body.appendChild(document.createElement('i')); d.style.color = getComputedStyle(document.documentElement).getPropertyValue('--reope-${n}'); return getComputedStyle(d).color; })()`);
+  const look = (id) => p.eval(`(() => { const s = getComputedStyle(document.getElementById('${id}')); return [s.color, s.fontStyle]; })()`);
+  assert.deepEqual(await look('empty'), [await token('text-muted'), 'normal']);
+  assert.deepEqual(await look('set'), [await token('text'), 'normal']);
+  assert.deepEqual(await look('off'), [await token('text-disabled'), 'normal']);
+  await p.close();
+});
+
+// The switch fits a control row with its label on the left, its thumb moves when on, and it keeps a track and thumb in high contrast.
+test('switch_fits_the_control_row (in a browser)', { skip }, async () => {
+  const body = '</head><body><label class="switch" style="width: 300px"><span>Self managed</span><input type="checkbox" role="switch" id="off"></label>'
+    + '<label class="switch"><span>On</span><input type="checkbox" role="switch" id="on" checked></label></body></html>';
+  for (const forcedColors of [false, true]) {
+    const p = await page(body, { forcedColors });
+    const at = (id) => p.eval(`(() => { const e = document.getElementById('${id}'), r = e.getBoundingClientRect(), l = e.parentElement.getBoundingClientRect(), s = getComputedStyle(e);
+      return { h: r.height, w: r.width, right: l.right - r.right, row: l.height, pos: s.backgroundPosition, img: s.backgroundImage !== 'none', edge: s.borderTopStyle }; })()`);
+    const off = await at('off'), on = await at('on');
+    assert.ok(off.h >= 16 && off.h <= 28 && off.w > off.h, `switch ${off.w}x${off.h}`);
+    assert.equal(off.right, 0, 'the switch sits at the right of its row');
+    assert.equal(off.row, 28, 'the row is the control height');
+    assert.notEqual(on.pos, off.pos, 'the thumb moves when on');
+    assert.ok(off.img && on.img && off.edge === 'solid', `thumb and track drawn (forced colours ${forcedColors})`);
+    await p.close();
+  }
+});
+
+// Master-detail: a wide split keeps the list beside the detail, which scrolls on its own; a narrow one makes the detail the page,
+// with a back link instead of the close button.
+test('master_detail_keeps_the_list_until_narrow (in a browser)', { skip }, async () => {
+  const split = (w) => `<div style="width: ${w}px"><div class="split"><section class="group" id="list-${w}"><table><tbody><tr aria-current="true"><td><a href="?app=1">Door ratings</a></td></tr></tbody></table></section>`
+    + `<section class="group detail" id="detail-${w}"><header><a class="back" href="?">Back to apps</a><h2>Door ratings</h2><button class="icon subtle close" aria-label="Close"></button></header><p>Detail</p></section></div></div>`;
+  const p = await page(`</head><body>${split(1100)}${split(600)}</body></html>`, { width: 1200, height: 800 });
+  const shown = (sel) => p.eval(`(() => { const e = document.querySelector(${JSON.stringify(sel)}); return !!e && getComputedStyle(e).display !== 'none' && e.getBoundingClientRect().width > 0; })()`);
+  assert.deepEqual([await shown('#list-1100'), await shown('#detail-1100'), await shown('#detail-1100 .back'), await shown('#detail-1100 .close')], [true, true, false, true], 'wide');
+  assert.equal(await p.eval('getComputedStyle(document.querySelector("#detail-1100")).overflowY'), 'auto', 'the detail scrolls on its own');
+  assert.deepEqual([await shown('#list-600'), await shown('#detail-600'), await shown('#detail-600 .back'), await shown('#detail-600 .close')], [false, true, true, false], 'narrow');
+  assert.equal(await p.eval('Math.round(document.querySelector("#detail-600").getBoundingClientRect().width)'), 600, 'the detail takes the page');
+  const cue = await p.eval('getComputedStyle(document.querySelector("#list-1100 td")).boxShadow');
+  assert.notEqual(cue, 'none', 'the open row has a mark, not only a tint');
+  await p.close();
+});

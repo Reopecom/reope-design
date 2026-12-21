@@ -1,6 +1,6 @@
 ## Versioning and migration
 
-The packages follow semantic versioning. All of them are at `1.0.0-preview.1` today.
+The packages follow semantic versioning. `@reopecom/design` is at `1.0.0-preview.2` and the NuGet packages at `1.0.0-preview.1` today. In preview.2, `table.edit` became opt-in: a table that wants the compact edit cell must now ask for it.
 
 | Change | Version |
 |---|---|

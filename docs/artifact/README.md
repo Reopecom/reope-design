@@ -60,7 +60,7 @@ Cards sit on a light grey ground in light theme and on near-black in dark. A thi
 
 **Links are ink and always underlined.** `accent-text` has the same value as `text`, so a link never looks like a status message. `focus-ring` is ink too: a 2 px outline with a 2 px gap.
 
-**Text.** `text` for body text and headings, `text-muted` for labels and hints, and `text-disabled` for disabled controls only.
+**Text.** Three tiers, and a fourth for disabled controls. `text` for body text and headings, `text-muted` for labels and hints, `text-subtle` for what a reader scans past (timestamps, counts, the hint beside a value, secondary table columns), and `text-disabled` for disabled controls only. `text-subtle` passes AA on `surface`, `surface-raised`, `input-bg`, `selection` and `control-hover`; don't put it on a status tint. In CSS the class is `dim`.
 
 **Borders.** `border` for dividers. `border-strong` for the edges of inputs and controls, which need 3:1. `border-invalid` for a field with an error, always together with an error message.
 

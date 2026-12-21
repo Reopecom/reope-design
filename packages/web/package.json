@@ -1,6 +1,6 @@
 {
   "name": "@reopecom/design",
-  "version": "1.0.0-preview.1",
+  "version": "1.0.0-preview.2",
   "description": "Reope Design System for the web: reope.css, typed tokens and Preact components. Works offline.",
   "type": "module",
   "exports": {
@@ -21,24 +21,7 @@
     "*.css"
   ],
   "peerDependencies": {
-    "preact": "^10.0.0",
-    "@preact/signals": "^2.9.0",
-    "@reopecom/web-view-core": "^2.1.1",
-    "events": "^3.3.0"
-  },
-  "peerDependenciesMeta": {
-    "preact": {
-      "optional": true
-    },
-    "@preact/signals": {
-      "optional": true
-    },
-    "@reopecom/web-view-core": {
-      "optional": true
-    },
-    "events": {
-      "optional": true
-    }
+    "preact": "^10.0.0"
   },
   "license": "SEE LICENSE IN LICENSE"
 }

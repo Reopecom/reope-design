@@ -154,3 +154,33 @@ test('forced_colors_rules_cover_marks', () => {
   for (const s of ['.said', 'progress', '[aria-invalid', '--hc-fill']) assert.ok(forced.includes(s), s);
   assert.match(forced, /\.said[^{]*\{[^}]*CanvasText/, 'the chat bubble keeps an edge');
 });
+
+test('nothing in reope.css is italic', () => {
+  assert.doesNotMatch(src, /italic|oblique/);
+});
+
+test('status tags use their text colour on their tint, which contrast-pairs.json checks', () => {
+  for (const s of ['danger', 'warning', 'success', 'info']) {
+    const own = rules(src).filter(([sel]) => sel.split(',').some((x) => x.trim() === `.tag.${s}`));
+    assert.ok(own.some(([, d]) => d.includes(`color: var(--reope-${s}-text)`) && d.includes(`var(--reope-${s}-tint)`)), `.tag.${s}`);
+  }
+});
+
+test('the icons the Dokk pilot names ship, at Lucide stroke 2', () => {
+  for (const n of ['copy', 'lock', 'pencil', 'external-link', 'shield', 'check', 'plug', 'users', 'download', 'chevron-up', 'chevron-down',
+    'chevrons-up-down', 'circle-alert', 'triangle-alert', 'info']) {
+    const rule = css.match(new RegExp(`\\[data-i="${n}"\\] \\{ --src: url\\("([^"]+)"\\)`))?.[1];
+    assert.ok(rule, n);
+    assert.match(decodeURIComponent(rule), /stroke-width="2"/, n);
+  }
+});
+
+// GitHub Packages drops peerDependenciesMeta, so an optional peer installs anyway, and web-view-core brings react with it.
+// The /revit entry's extra packages are documented prerequisites (packages/webview/README.md), not peers.
+test('the package has no optional peers, which GitHub Packages would install', () => {
+  const pkg = JSON.parse(readFileSync(join(root, 'packages/web/package.json'), 'utf8'));
+  assert.deepEqual(Object.keys(pkg.peerDependencies), ['preact']);
+  assert.equal(pkg.peerDependenciesMeta, undefined);
+  assert.equal(pkg.dependencies, undefined);
+  assert.match(readFileSync(join(root, 'packages/webview/README.md'), 'utf8'), /npm install @reopecom\/design @reopecom\/web-view-core @preact\/signals events/);
+});

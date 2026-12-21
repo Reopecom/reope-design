@@ -6,7 +6,8 @@ export type DialogProps = {
   open: boolean;
   title: string;
   onClose(): void;
-  actions: ComponentChildren;
+  /** The button row, main action first. Leave it out for a dialog whose content holds its own buttons. */
+  actions?: ComponentChildren;
   role?: 'dialog' | 'alertdialog';
   children?: ComponentChildren;
   /** The title element, for a caller that moves focus to it (Onboarding). */
@@ -40,21 +41,22 @@ export function Dialog({ open, title, onClose, actions, role = 'dialog', childre
         <>
           <h2 id={`${id}-title`} ref={titleRef} tabIndex={-1}>{title}</h2>
           <div id={`${id}-body`}>{children}</div>
-          <div class="actions">{actions}</div>
+          {actions && <div class="actions">{actions}</div>}
         </>
       )}
     </dialog>
   );
 }
 
-export type ConfirmProps = { open: boolean; title: string; text: string; action: string; onConfirm(): void; onCancel(): void };
+/** The question's body: `text` for one sentence, or `children` for markup. */
+export type ConfirmProps = { open: boolean; title: string; action: string; onConfirm(): void; onCancel(): void } & ({ text: string; children?: undefined } | { text?: undefined; children: ComponentChildren });
 
 /** Asks before something that cannot be undone. The danger button names the action; Cancel has focus, so Enter never destroys. */
-export function Confirm({ open, title, text, action, onConfirm, onCancel }: ConfirmProps) {
+export function Confirm({ open, title, text, children, action, onConfirm, onCancel }: ConfirmProps) {
   return (
     <Dialog open={open} title={title} onClose={onCancel} role="alertdialog"
       actions={<><Button variant="danger" onClick={onConfirm}>{action}</Button><Button autofocus onClick={onCancel}>Cancel</Button></>}>
-      <p>{text}</p>
+      {children ?? <p>{text}</p>}
     </Dialog>
   );
 }

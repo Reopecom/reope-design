@@ -127,3 +127,16 @@ test('brand olive is not the first category in dark', () => {
   assert.ok(series.length >= 3, 'chart series found');
   assert.notEqual(series.sort((a, b) => b[1] - a[1])[0][0], 'olive');
 });
+
+test('text-subtle is a dimmer tier than text-muted that still passes AA where it is used', async () => {
+  const { wcagContrast } = await import('culori');
+  const v = Object.fromEntries(resolveTokens(root).tokens.map((t) => [t.name, t.value]));
+  assert.ok(v['text-subtle'], 'a text-subtle token');
+  const pairs = JSON.parse(readFileSync(`${root}/contrast-pairs.json`, 'utf8')).filter((p) => p.fg === 'text-subtle');
+  for (const bg of ['surface', 'surface-raised', 'input-bg', 'selection', 'control-hover']) assert.ok(pairs.some((p) => p.bg === bg && p.min === 4.5), `pair on ${bg}`);
+  assert.deepEqual(checkContrast(resolveTokens(root), pairs), []);
+  for (const theme of ['light', 'dark']) {
+    const on = (n) => wcagContrast(v[n][theme], v.surface[theme]);
+    assert.ok(on('text-muted') > on('text-subtle') && on('text-subtle') > on('text-disabled'), `${theme}: muted > subtle > disabled`);
+  }
+});

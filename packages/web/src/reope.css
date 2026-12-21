@@ -13,6 +13,7 @@ h3 { font-size: var(--reope-text-size-md); line-height: var(--reope-line-height-
 :focus-visible { outline: var(--reope-focus-ring-width) solid var(--reope-focus-ring); outline-offset: var(--reope-focus-ring-offset); }
 a { color: var(--reope-accent-text); text-underline-offset: 2px; }
 .muted { color: var(--reope-text-muted); }
+.dim { color: var(--reope-text-subtle); }
 .num { font-variant-numeric: tabular-nums; text-align: right; }
 code { font: var(--reope-text-size-sm)/var(--reope-line-height-sm) var(--reope-font-mono); }
 
@@ -47,8 +48,23 @@ input:is([type="number"], [inputmode="numeric"], [inputmode="decimal"], .num) { 
 :is(input, select, textarea):disabled { color: var(--reope-text-disabled); background: var(--reope-disabled-bg); border-color: var(--reope-disabled-border); }
 textarea { height: auto; padding: var(--reope-space-1-5) var(--reope-space-2); resize: none; display: block; }
 ::placeholder { color: var(--reope-text-muted); opacity: 1; }
+/* An empty select reads like a placeholder; its open list keeps the text colour. */
+select:enabled:has(option[value=""]:checked) { color: var(--reope-text-muted); }
+select:has(option[value=""]:checked) option { color: var(--reope-text); }
 input[type="checkbox"], input[type="radio"] { width: var(--reope-icon-size-sm); height: var(--reope-icon-size-sm); margin: 0; accent-color: var(--reope-accent); flex: none; }
 .check { display: flex; align-items: center; gap: var(--reope-space-2); min-height: var(--reope-target-min); }
+/* Switch: a native check box with role="switch", label left and switch right in a control-height row. The thumb is a gradient, so
+   the one element stays the control. */
+.switch { display: flex; align-items: center; justify-content: space-between; gap: var(--reope-space-3); min-height: var(--reope-control-height); }
+input[type="checkbox"][role="switch"] {
+  /* px: pill radius and the thumb's 2 px inset */
+  appearance: none; cursor: pointer; width: calc(2 * var(--reope-icon-size-md) + var(--reope-space-1)); height: calc(var(--reope-icon-size-md) + var(--reope-space-1));
+  border: 1px solid var(--reope-border-strong); border-radius: 999px; background-color: var(--reope-input-bg); --thumb: var(--reope-text-muted);
+  background-image: radial-gradient(circle closest-side, var(--thumb) 92%, transparent); background-size: var(--reope-icon-size-sm) var(--reope-icon-size-sm);
+  background-repeat: no-repeat; background-position: left 2px center; transition: background-position var(--reope-duration-fast) var(--reope-easing-standard);
+}
+input[type="checkbox"][role="switch"]:checked { /* px: the thumb's 2 px inset */ background-color: var(--reope-accent); border-color: var(--reope-accent); --thumb: var(--reope-on-accent); background-position: right 2px center; }
+input[type="checkbox"][role="switch"]:disabled { background-color: var(--reope-disabled-bg); border-color: var(--reope-disabled-border); --thumb: var(--reope-text-disabled); cursor: default; }
 .field { display: grid; gap: var(--reope-space-1); min-width: 0; align-content: start; }
 .field > :first-child:is(span, label) { color: var(--reope-text-muted); font-size: var(--reope-text-size-sm); }
 .suffix { display: flex; align-items: center; gap: var(--reope-space-2); }
@@ -68,6 +84,10 @@ table { width: 100%; border-collapse: collapse; }
 th, td { height: var(--reope-row-height); padding: 2px var(--reope-space-2); text-align: left; white-space: nowrap; border-bottom: 1px solid var(--reope-border); }
 th { font-size: var(--reope-text-size-sm); font-weight: var(--reope-font-weight-semibold); color: var(--reope-text-muted); white-space: nowrap; }
 th.num { text-align: right; }
+/* Sortable header: a button with the header's look. The chevrons say the column sorts; the active one says which way, in the text colour. */
+th button.sort { height: auto; padding: 0 var(--reope-space-1); margin-inline: calc(-1 * var(--reope-space-1)); gap: var(--reope-space-1); border-color: transparent; background: transparent; color: inherit; }
+th button.sort .i { width: var(--reope-icon-size-sm); height: var(--reope-icon-size-sm); color: var(--reope-text-subtle); }
+th button.sorted, th button.sorted .i { color: var(--reope-text); }
 tbody tr:last-child td { border-bottom: 0; }
 .flush :is(th, td):first-child { padding-left: var(--reope-card-padding); }
 .flush :is(th, td):last-child { padding-right: var(--reope-card-padding); }
@@ -100,7 +120,16 @@ tbody tr.issue:hover { background: transparent; }
 .figures div { display: flex; flex-direction: column-reverse; min-width: 0; }
 .figures dt { color: var(--reope-text-muted); font-size: var(--reope-text-size-sm); }
 .figures dd { font-size: var(--reope-figure-size); line-height: 1.2; font-weight: var(--reope-font-weight-semibold); font-variant-numeric: tabular-nums; }
-.tag { display: inline-flex; align-items: center; height: var(--reope-line-height-md); padding: 0 var(--reope-space-1-5); border-radius: var(--reope-radius-sm); border: 1px solid var(--reope-border); font-size: var(--reope-text-size-sm); white-space: nowrap; }
+.tag { display: inline-flex; align-items: center; height: var(--reope-line-height-md); padding: 0 var(--reope-space-1-5); border-radius: var(--reope-radius-sm); border: 1px solid var(--reope-border); font-size: var(--reope-text-size-sm); white-space: nowrap; gap: var(--reope-space-1); }
+/* Status tag: the status icon and text colour on its tint, so colour is never the only cue. */
+.tag:is(.danger, .warning, .success, .info) .i { width: var(--reope-icon-size-sm); height: var(--reope-icon-size-sm); }
+.tag.danger { color: var(--reope-danger-text); background: var(--reope-danger-tint); border-color: var(--reope-danger-tint); }
+.tag.warning { color: var(--reope-warning-text); background: var(--reope-warning-tint); border-color: var(--reope-warning-tint); }
+.tag.success { color: var(--reope-success-text); background: var(--reope-success-tint); border-color: var(--reope-success-tint); }
+.tag.info { color: var(--reope-info-text); background: var(--reope-info-tint); border-color: var(--reope-info-tint); }
+/* Removable tag: the close button fills the tag's height at the end, at least target-min wide. */
+.tag > button.icon { width: var(--reope-target-min); height: 100%; margin-right: calc(-1 * var(--reope-space-1-5)); border-radius: 0 var(--reope-radius-sm) var(--reope-radius-sm) 0; color: inherit; }
+.tag > button.icon .i { width: var(--reope-icon-size-sm); height: var(--reope-icon-size-sm); }
 /* Inline message: on its status tint, with an icon in the status text colour, so colour is never the only cue. */
 .message { display: flex; gap: var(--reope-space-2); align-items: flex-start; padding: var(--reope-space-1-5) var(--reope-space-2); border-radius: var(--reope-radius-sm); }
 .message .i { margin-top: 1px; }
@@ -135,6 +164,11 @@ dialog.dialog::backdrop { background: var(--reope-scrim); }
 .menu button { justify-content: flex-start; width: 100%; border-color: transparent; background: transparent; }
 .menu button:focus { background: var(--reope-control-hover); }
 .menu button.danger-text { color: var(--reope-danger-text); }
+/* Radio and check items: the check mark shows only when on, so the labels line up. A group label names the items under it. */
+.menu [aria-checked="false"] .i { visibility: hidden; }
+.menu [role="group"] { display: grid; gap: 2px; }
+.menu [role="group"]:not(:first-child) { margin-top: var(--reope-space-1); padding-top: var(--reope-space-1); border-top: 1px solid var(--reope-border); }
+.menu-label { padding: var(--reope-space-1) var(--reope-space-3) 0; color: var(--reope-text-muted); font-size: var(--reope-text-size-sm); }
 
 /* Tabs: an ink line under the selected tab. The row scrolls sideways in a narrow pane. */
 .tabs [role="tablist"] { display: flex; gap: var(--reope-space-1); border-bottom: 1px solid var(--reope-border); overflow-x: auto; scrollbar-width: none; }
@@ -198,6 +232,12 @@ details.steps ul { padding: var(--reope-space-1) 0 0 var(--reope-space-4); color
 .side a[aria-current] { background: var(--reope-selection); font-weight: var(--reope-font-weight-semibold); }
 .filters { display: flex; flex-wrap: wrap; gap: var(--reope-space-2) var(--reope-space-3); align-items: end; }
 .filters .field { /* px: filter field width */ width: 160px; }
+/* Filter bar: the one filter panel. Apply and Clear sit beside the fields; presets and Export sit end-aligned under them. */
+.filterbar { display: grid; gap: var(--reope-space-2); }
+.filterbar > .actions { justify-content: flex-end; }
+/* Group by: a labelled row of check boxes under the filter bar. It applies at once. */
+.groupby { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--reope-space-3); }
+.groupby > :first-child { color: var(--reope-text-muted); font-size: var(--reope-text-size-sm); }
 .legend { display: flex; flex-wrap: wrap; gap: var(--reope-space-1) var(--reope-space-4); font-size: var(--reope-text-size-sm); }
 .legend span { display: inline-flex; align-items: center; gap: var(--reope-space-1-5); }
 .legend i, .tip i { /* px: mark size */ width: 10px; height: 10px; border-radius: 2px; background: var(--cat); }
@@ -222,9 +262,27 @@ details.steps ul { padding: var(--reope-space-1) 0 0 var(--reope-space-4); color
 .caption button { /* px: Windows caption buttons */ margin-left: auto; height: 31px; width: 44px; border: 0; border-radius: 0; background: transparent; }
 .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--reope-card-gap); align-items: start; }
 .wide { grid-column: 1 / -1; }
+/* Master-detail: a .split with a .detail keeps the list beside the detail, which scrolls on its own and has a close button.
+   When the split is narrower than 760 px the detail is the page: the list hides and the back link shows. */
+.split:has(> .detail) { container-type: inline-size; }
+.split > .detail { position: sticky; top: var(--reope-space-4); max-height: calc(100vh - 2 * var(--reope-space-4)); overflow: auto; }
+.detail > header { flex-wrap: wrap; }
+.detail .back { display: none; flex-basis: 100%; }
+/* The open row: a 2 px ink mark at its start as well as the tint, so the tint is never the only cue. */
+tbody tr[aria-current="true"] { background: var(--reope-selection); }
+tbody tr[aria-current="true"] > :first-child { box-shadow: inset 2px 0 var(--reope-text); }
+@container (max-width: 760px) {
+  .split > :not(.detail) { display: none; }
+  .split > .detail { grid-column: 1 / -1; position: static; max-height: none; overflow: visible; }
+  .detail .back { display: block; }
+  .detail .close { display: none; }
+}
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--reope-space-3); }
-td input:not([type="checkbox"]) { /* px: fits a compact row, text lines up with the column */ height: 22px; padding: 0 var(--reope-space-1); margin-left: -5px; border-color: var(--reope-border); background: var(--reope-input-bg); }
-td input:hover, td input:focus { border-color: var(--reope-border-strong); background: var(--reope-input-bg); }
+/* Compact edit cell, opt in with table.edit: the input fits the row and its text lines up with the column. :where keeps the old weight. */
+:where(table.edit tr:not(.add)) td input:not([type="checkbox"]) { /* px: fits a compact row, text lines up with the column */ height: 22px; padding: 0 var(--reope-space-1); margin-left: -5px; border-color: var(--reope-border); background: var(--reope-input-bg); }
+:where(table.edit tr:not(.add)) td input:hover, :where(table.edit tr:not(.add)) td input:focus { border-color: var(--reope-border-strong); background: var(--reope-input-bg); }
+/* Add row: the controls that add an item to a list are a form row, so the + button is as high as the fields and square. */
+tr.add button.icon { width: var(--reope-control-height); height: var(--reope-control-height); }
 
 /* Narrow pane: tighter cells, so short values still fit beside a scrollbar. */
 @media (max-width: 360px) {
@@ -256,8 +314,14 @@ td input:hover, td input:focus { border-color: var(--reope-border-strong); backg
   .tabs [role="tab"] { border-bottom-color: Canvas; }
   .tabs [role="tab"][aria-selected="true"] { border-bottom-color: Highlight; }
   .side a[aria-current] { outline: 1px solid CanvasText; }
+  tbody tr[aria-current="true"] { outline: 2px solid Highlight; outline-offset: -2px; }
   button.primary, button.danger, :is(input, select, textarea)[aria-invalid="true"] { border-width: 2px; }
   progress { forced-color-adjust: none; background: Canvas; outline: 1px solid CanvasText; }
   progress::-webkit-progress-value { background: Highlight; }
   .field .error .i, .message.danger .i { background: CanvasText; }
+  /* The switch draws its own track and thumb, so it picks the system colours itself. */
+  input[type="checkbox"][role="switch"] { forced-color-adjust: none; background-color: Canvas; border-color: CanvasText; --thumb: CanvasText; }
+  input[type="checkbox"][role="switch"]:checked { background-color: Highlight; border-color: Highlight; --thumb: HighlightText; }
+  input[type="checkbox"][role="switch"]:disabled { background-color: Canvas; border-color: GrayText; --thumb: GrayText; }
+  input[type="checkbox"][role="switch"]:focus-visible { outline-color: CanvasText; }
 }

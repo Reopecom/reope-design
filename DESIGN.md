@@ -10,6 +10,8 @@ colors:
   text-dark: "#f1eee9"
   text-muted: "#4f4d48"
   text-muted-dark: "#c7c4be"
+  text-subtle: "#66635e"
+  text-subtle-dark: "#9b9893"
   text-disabled: "#a7a49f"
   text-disabled-dark: "#605d59"
   border: "#d7d4ce"
@@ -256,6 +258,7 @@ Warm greys and ink carry the interface. Colour means status, a data category, or
 - **surface-raised**: Cards, title bars, button rows, inputs, popovers.
 - **text**: Body text and headings.
 - **text-muted**: Secondary text, labels, hints.
+- **text-subtle**: Third text tier, dimmer than text-muted: timestamps, counts, hints, secondary columns. Passes AA on surfaces and selection.
 - **text-disabled**: Disabled control text. Exempt from contrast minimums.
 - **border**: Dividers and decorative borders. Carries no meaning alone.
 - **border-strong**: Input and control borders (3:1).
@@ -389,12 +392,15 @@ The web components are `@reopecom/design/preact`; the WPF styles are `Reope.Desi
 - **Field.** Say what is wrong and how to fix it ("Enter a distance from 1 to 1000 mm").
 - **Select.** Use the native select, which has keyboard and screen reader support built in.
 - **Check box and radio button.** Write the label as the thing that is true when the box is ticked ("Skip elements that already have a number").
+- **Switch.** Use a switch for a setting that applies at once ("Self managed"), and name the setting, not the action.
 - **Table.** Show the check box and the count whenever rows can be selected.
+- **Filter bar.** Put every filter for a table in its filter bar, and say in the title or a count what the table shows ("42 runs").
 - **Tree.** A tree shows items that open and close.
 - **Tabs.** Use tabs for views of the same thing.
 - **Dialog and confirm.** Name what goes and what it affects, and say whether it can be undone.
 - **Menu.** Put rare actions here.
 - **Message and toast.** Say what happened and what to do next, with counts ("3 ducts could not be renumbered. They are locked by another user.").
+- **Tag.** Write the status in the tag ("Error", "Expired"), and keep one meaning per colour in a view.
 - **Progress.** Count in the units of the task.
 - **Empty state.** An empty state sits in the centre of the space it fills.
 - **Tooltip.** A tooltip is a short label in `tooltip-text` on `tooltip-bg`.

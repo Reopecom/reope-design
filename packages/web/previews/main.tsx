@@ -2,7 +2,7 @@
 // ReopePreviews.show('<Name>'); ?density=compact switches density. The ToolMaker mockup is in toolmaker.tsx.
 import { render, type ComponentChildren } from 'preact';
 import { useState } from 'preact/hooks';
-import { Button, Checkbox, Confirm, Dialog, EmptyState, Field, FirstRunBanner, HelpDrawer, Icon, Menu, Message, Onboarding, Select, Table, Tabs, type Step } from '../src/preact';
+import { Button, Checkbox, Confirm, Dialog, EmptyState, Field, FilterBar, FirstRunBanner, HelpDrawer, Icon, Menu, Message, Onboarding, Select, Switch, Table, Tabs, Tag, type Sort, type Step } from '../src/preact';
 import icons from '../src/icons.json';
 
 export { toolmaker } from './toolmaker';
@@ -135,6 +135,112 @@ function HelpDrawerStates() {
   );
 }
 
+/** Sorting is the app's: the table shows the sort and asks for a new one. Here Mark and Level sort, Wall and Door do not. */
+function SortableTable() {
+  const [sort, setSort] = useState<Sort>({ key: 'Level', dir: 'asc' });
+  const by = (d: Door) => (sort.key === 'Mark' ? d.mark : d.level);
+  const rows = [...doors].sort((a, b) => by(a).localeCompare(by(b)) * (sort.dir === 'asc' ? 1 : -1));
+  const sortable = columns.map((c) => ({ ...c, sortable: c.header === 'Mark' || c.header === 'Level' }));
+  return (
+    <section class="group"><header><h2>Doors, sorted by {sort.key.toLowerCase()}</h2></header>
+      <div class="flush scroll-x"><Table rows={rows} columns={sortable} rowId={(d) => d.mark} sort={sort}
+        onSort={(key) => setSort((s) => ({ key, dir: s.key === key && s.dir === 'asc' ? 'desc' : 'asc' }))} /></div>
+    </section>
+  );
+}
+
+/** The one filter panel, with a group-by row under it, over a table, as on a usage page. */
+function FilterBarStates() {
+  const [org, setOrg] = useState('');
+  const [group, setGroup] = useState(new Set(['Org']));
+  const flip = (g: string) => setGroup((s) => { const n = new Set(s); n.has(g) ? n.delete(g) : n.add(g); return n; });
+  return (
+    <section class="group stack">
+      <FilterBar onApply={() => {}} onClear={() => setOrg('')} applyLabel="Show"
+        actions={<><Button variant="subtle">Last 7 days</Button><Button variant="subtle">Last 30 days</Button><Button icon="download">Export JSON</Button></>}>
+        <Select label="Org" value={org} onChange={(e) => setOrg(e.currentTarget.value)}><option value="">Any org</option><option value="nordic">Nordic Build</option></Select>
+        <Select label="App"><option value="">Any app</option><option>Door ratings</option></Select>
+        <Field label="From"><input type="date" value="2026-12-01" /></Field>
+        <Field label="To"><input type="date" value="2026-12-18" /></Field>
+      </FilterBar>
+      <div class="groupby" role="group" aria-labelledby="groupby-label">
+        <span id="groupby-label">Group by</span>
+        {['Org', 'App', 'Event', 'Day'].map((g) => <Checkbox key={g} label={g} checked={group.has(g)} onChange={() => flip(g)} />)}
+      </div>
+    </section>
+  );
+}
+
+/** An account menu with a Theme group: radio items, one on, and a plain action under them. */
+function ThemeMenu() {
+  const [theme, setTheme] = useState<'System' | 'Light' | 'Dark'>('System');
+  return (
+    <State name="Radio items under a group label">
+      <span>Signed in as Kim</span>
+      <Menu label="Account" icon="users" items={[
+        { kind: 'group', label: 'Theme' },
+        ...(['System', 'Light', 'Dark'] as const).map((t) => ({ kind: 'radio' as const, label: t, checked: theme === t, onSelect: () => setTheme(t) })),
+        { kind: 'group', label: 'Account' },
+        { label: 'Sign out', onSelect: () => {} },
+      ]} />
+    </State>
+  );
+}
+
+type App = { id: string; name: string; type: string; runs: number };
+const apps: App[] = [
+  { id: 'door-ratings', name: 'Door ratings', type: 'ToolMaker', runs: 214 },
+  { id: 'room-numbers', name: 'Room numbers to doors', type: 'Revit add-in', runs: 1820 },
+  { id: 'sheet-export', name: 'Sheet export', type: 'Revit add-in', runs: 96 },
+];
+
+/** Master-detail: the list stays beside the detail. The app keeps the open item in the URL (?app=); here it is state.
+ *  A narrow split shows the detail as the page, with Back instead of Close. */
+function MasterDetail() {
+  const [open, setOpen] = useState<string | undefined>('door-ratings');
+  const app = apps.find((a) => a.id === open);
+  return (
+    <div class="split">
+      <section class="group"><header><h2>Apps</h2></header>
+        <div class="flush"><table><thead><tr><th>App</th><th>Type</th><th class="num">Runs</th></tr></thead><tbody>
+          {apps.map((a) => (
+            <tr key={a.id} aria-current={a.id === open ? 'true' : undefined}>
+              <td><a href={`?app=${a.id}`} onClick={(e) => { e.preventDefault(); setOpen(a.id); }}>{a.name}</a></td><td class="dim">{a.type}</td><td class="num">{a.runs}</td>
+            </tr>
+          ))}
+        </tbody></table></div>
+      </section>
+      {app ? (
+        <section class="group detail" aria-labelledby={`app-${app.id}`}>
+          <header>
+            <a class="back" href="?" onClick={(e) => { e.preventDefault(); setOpen(undefined); }}>Back to apps</a>
+            <h2 id={`app-${app.id}`}>{app.name}</h2>
+            <span class="end"><Button variant="subtle" icon="x" class="close" aria-label="Close" onClick={() => setOpen(undefined)} /></span>
+          </header>
+          <div class="stack">
+            <Field label="Name"><input value={app.name} /></Field>
+            <Switch label="Self managed" checked onChange={() => {}} />
+            <p class="dim">{app.runs} runs in the last 30 days.</p>
+          </div>
+        </section>
+      ) : <EmptyState title="No app open" text="Pick an app in the list to see and change it." />}
+    </div>
+  );
+}
+
+function SwitchStates() {
+  const [own, setOwn] = useState(true);
+  return (
+    <section class="group stack">
+      <Switch label="Self managed" checked={own} onChange={setOwn} />
+      <Switch label="Send a weekly report" checked={false} onChange={() => {}} />
+      <Switch label="Disabled, on" checked disabled onChange={() => {}} />
+      <Switch label="Disabled, off" checked={false} disabled onChange={() => {}} />
+      <Field label="Domain"><input value="example.com" /></Field>
+    </section>
+  );
+}
+
 const previews: Record<string, () => ComponentChildren> = {
   Button: () => (
     <>
@@ -174,15 +280,19 @@ const previews: Record<string, () => ComponentChildren> = {
   Dialog: () => <DialogStates />,
   Confirm: () => <ConfirmStates />,
   Menu: () => (
-    <State name="Closed; open it with its button or the keyboard">
-      <span>Room numbers to doors</span>
-      <Menu label="More actions for Room numbers to doors" items={[{ label: 'Rename setup', onSelect: () => {} }, { label: 'Duplicate setup', onSelect: () => {} }, { label: 'Delete setup…', onSelect: () => {}, danger: true }]} />
-    </State>
+    <>
+      <State name="Closed; open it with its button or the keyboard">
+        <span>Room numbers to doors</span>
+        <Menu label="More actions for Room numbers to doors" items={[{ label: 'Rename setup', onSelect: () => {} }, { label: 'Duplicate setup', onSelect: () => {} }, { label: 'Delete setup…', onSelect: () => {}, danger: true }]} />
+      </State>
+      <ThemeMenu />
+    </>
   ),
   Table: () => (
     <>
       <section class="group"><header><h2>Doors, read only</h2></header><div class="flush scroll-x"><Table rows={doors} columns={columns} rowId={(d) => d.mark} /></div></section>
       <section class="group"><header><h2>Doors, selectable</h2></header><Table rows={doors} columns={columns} rowId={(d) => d.mark} selectable /></section>
+      <SortableTable />
     </>
   ),
   Tabs: () => (
@@ -202,6 +312,16 @@ const previews: Record<string, () => ComponentChildren> = {
   ),
   EmptyState: () => (
     <section class="group"><EmptyState title="No tasks yet" text="Add this setup as a task to run several setups in one go." action={<Button>Add as task</Button>} /></section>
+  ),
+  Switch: () => <SwitchStates />,
+  MasterDetail: () => <MasterDetail />,
+  FilterBar: () => <FilterBarStates />,
+  Tag: () => (
+    <>
+      <State name="Status: icon, words and the status colour"><Tag status="danger">Error</Tag><Tag status="warning">Warning</Tag><Tag status="info">Info</Tag><Tag status="success">Signed</Tag></State>
+      <State name="Plain and neutral: words only"><Tag>Admin</Tag><Tag status="neutral">Debug</Tag></State>
+      <State name="Removable"><Tag onRemove={() => {}} removeLabel="Remove reope.com">reope.com</Tag><Tag onRemove={() => {}} removeLabel="Remove reope.se">reope.se</Tag></State>
+    </>
   ),
   Onboarding: () => <OnboardingStates />,
   FirstRunBanner: () => <FirstRunBannerStates />,

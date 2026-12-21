@@ -49,4 +49,26 @@ describe('Table', () => {
     expect(within(screen.getByRole('checkbox', { name: 'Select D-203' }).closest('tr')!).getByRole('checkbox')).toHaveProperty('checked', true);
     expect(screen.getByRole('status').textContent).toBe('1 selected');
   });
+
+  it('a sortable header is a button that asks to sort, and states the sort', () => {
+    const sorted: string[] = [];
+    const cols = [{ ...columns[0], sortable: true }, { ...columns[1], key: 'level', sortable: true }, columns[2]];
+    render(<Table rows={doors} columns={cols} rowId={(d) => d.mark} sort={{ key: 'level', dir: 'desc' }} onSort={(k) => sorted.push(k)} />);
+    const [mark, level, door] = screen.getAllByRole('columnheader');
+    expect(level.getAttribute('aria-sort')).toBe('descending');
+    expect(mark.getAttribute('aria-sort')).toBeNull();
+    expect(within(level).getByRole('button', { name: 'Level' }).querySelector('[data-i]')!.getAttribute('data-i')).toBe('chevron-down');
+    expect(within(mark).getByRole('button', { name: 'Mark' }).querySelector('[data-i]')!.getAttribute('data-i')).toBe('chevrons-up-down');
+    expect(within(door).queryByRole('button')).toBeNull();
+    fireEvent.click(within(mark).getByRole('button'));
+    fireEvent.click(within(level).getByRole('button'));
+    expect(sorted).toEqual(['Mark', 'level']);
+  });
+
+  it('an ascending sort shows the up chevron', () => {
+    render(<Table rows={doors} columns={[{ ...columns[0], sortable: true }]} rowId={(d) => d.mark} sort={{ key: 'Mark', dir: 'asc' }} onSort={() => {}} />);
+    const th = screen.getByRole('columnheader');
+    expect(th.getAttribute('aria-sort')).toBe('ascending');
+    expect(th.querySelector('[data-i]')!.getAttribute('data-i')).toBe('chevron-up');
+  });
 });
