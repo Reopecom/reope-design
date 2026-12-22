@@ -126,3 +126,22 @@ test('master_detail_keeps_the_list_until_narrow (in a browser)', { skip }, async
   assert.notEqual(cue, 'none', 'the open row has a mark, not only a tint');
   await p.close();
 });
+
+// Segmented: one row of joined buttons that wraps instead of clipping, marks the chosen one without colour and without a width
+// jump, and stays a 24 px target in the compact density.
+test('segmented_wraps_and_marks_the_chosen_one (in a browser)', { skip }, async () => {
+  const group = (id, chosen) => `<div class="segmented" role="group" aria-label="Period" id="${id}">${['Last 24 hours', 'Last 7 days', 'Last 30 days', 'All time']
+    .map((l, i) => `<button type="button" aria-pressed="${i === chosen}">${l}</button>`).join('')}</div>`;
+  const p = await page(`</head><body data-density="compact"><div style="width: 600px">${group('wide', 1)}${group('none', -1)}</div><div style="width: 200px" id="pane">${group('narrow', 1)}</div></body></html>`);
+  const boxes = (id) => p.eval(`[...document.querySelectorAll('#${id} button')].map((b) => { const r = b.getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height, right: r.right, edge: getComputedStyle(b).borderTopColor }; })`);
+  const wide = await boxes('wide'), none = await boxes('none'), narrow = await boxes('narrow');
+  assert.equal(new Set(wide.map((b) => b.y)).size, 1, 'one row when there is room');
+  for (let i = 1; i < 4; i++) assert.ok(Math.abs(wide[i].x - (wide[i - 1].right - 1)) < 0.1, 'joined: neighbours share one edge');
+  assert.deepEqual(wide.map((b) => b.w), none.map((b) => b.w), 'choosing one moves nothing');
+  assert.notEqual(wide[1].edge, wide[2].edge, 'the chosen one has its own edge, not only a tint');
+  assert.ok(new Set(narrow.map((b) => b.y)).size > 1, 'wraps in a narrow pane');
+  const pane = await p.eval('document.getElementById("pane").getBoundingClientRect().right');
+  for (const b of [...wide, ...narrow]) assert.ok(b.h >= 24 && b.w >= 24, `target ${b.w}x${b.h}`);
+  for (const b of narrow) assert.ok(b.right <= pane, 'nothing is clipped');
+  await p.close();
+});

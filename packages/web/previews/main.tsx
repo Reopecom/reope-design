@@ -2,7 +2,7 @@
 // ReopePreviews.show('<Name>'); ?density=compact switches density. The ToolMaker mockup is in toolmaker.tsx.
 import { render, type ComponentChildren } from 'preact';
 import { useState } from 'preact/hooks';
-import { Button, Checkbox, Confirm, Dialog, EmptyState, Field, FilterBar, FirstRunBanner, HelpDrawer, Icon, Menu, Message, Onboarding, Select, Switch, Table, Tabs, Tag, type Sort, type Step } from '../src/preact';
+import { Button, Checkbox, Confirm, Dialog, EmptyState, Field, FilterBar, FirstRunBanner, HelpDrawer, Icon, Menu, Message, Onboarding, Segmented, Select, Switch, Table, Tabs, Tag, type Sort, type Step } from '../src/preact';
 import icons from '../src/icons.json';
 
 export { toolmaker } from './toolmaker';
@@ -228,6 +228,24 @@ function MasterDetail() {
   );
 }
 
+const periods = [
+  { value: '24h', label: 'Last 24 hours' },
+  { value: '7d', label: 'Last 7 days' },
+  { value: '30d', label: 'Last 30 days' },
+  { value: 'all', label: 'All time' },
+];
+
+function SegmentedStates() {
+  const [period, setPeriod] = useState<string | null>('7d');
+  return (
+    <>
+      <section class="stack"><h3>One chosen</h3><Segmented label="Period" options={periods} value={period} onChange={setPeriod} /></section>
+      <section class="stack"><h3>None chosen: people set their own dates</h3><Segmented label="Period" options={periods} value={null} onChange={() => {}} /></section>
+      <section class="stack"><h3>Disabled while it loads</h3><Segmented label="Period" options={periods} value="30d" disabled onChange={() => {}} /></section>
+    </>
+  );
+}
+
 function SwitchStates() {
   const [own, setOwn] = useState(true);
   return (
@@ -314,6 +332,7 @@ const previews: Record<string, () => ComponentChildren> = {
     <section class="group"><EmptyState title="No tasks yet" text="Add this setup as a task to run several setups in one go." action={<Button>Add as task</Button>} /></section>
   ),
   Switch: () => <SwitchStates />,
+  Segmented: () => <SegmentedStates />,
   MasterDetail: () => <MasterDetail />,
   FilterBar: () => <FilterBarStates />,
   Tag: () => (

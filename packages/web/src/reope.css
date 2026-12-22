@@ -65,6 +65,13 @@ input[type="checkbox"][role="switch"] {
 }
 input[type="checkbox"][role="switch"]:checked { /* px: the thumb's 2 px inset */ background-color: var(--reope-accent); border-color: var(--reope-accent); --thumb: var(--reope-on-accent); background-position: right 2px center; }
 input[type="checkbox"][role="switch"]:disabled { background-color: var(--reope-disabled-bg); border-color: var(--reope-disabled-border); --thumb: var(--reope-text-disabled); cursor: default; }
+/* Segmented: joined buttons, one chosen: the selection tint and an ink edge. A row that wraps ends square, so it reads as going on. */
+.segmented { isolation: isolate; display: flex; flex-wrap: wrap; gap: var(--reope-space-1) 0; padding-left: 1px; }
+.segmented > button { margin-left: -1px; border-radius: 0; }
+.segmented > button:first-child { border-radius: var(--reope-radius-sm) 0 0 var(--reope-radius-sm); }
+.segmented > button:last-child { border-radius: 0 var(--reope-radius-sm) var(--reope-radius-sm) 0; }
+.segmented > button[aria-pressed="true"] { z-index: 1; background: var(--reope-selection); border-color: var(--reope-text); }
+.segmented > button:focus-visible { z-index: 2; }
 .field { display: grid; gap: var(--reope-space-1); min-width: 0; align-content: start; }
 .field > :first-child:is(span, label) { color: var(--reope-text-muted); font-size: var(--reope-text-size-sm); }
 .suffix { display: flex; align-items: center; gap: var(--reope-space-2); }
@@ -319,6 +326,8 @@ tr.add button.icon { width: var(--reope-control-height); height: var(--reope-con
   progress { forced-color-adjust: none; background: Canvas; outline: 1px solid CanvasText; }
   progress::-webkit-progress-value { background: Highlight; }
   .field .error .i, .message.danger .i { background: CanvasText; }
+  .segmented > button[aria-pressed="true"] { forced-color-adjust: none; background: Highlight; border-color: Highlight; color: HighlightText; outline-color: CanvasText; }
+  .segmented > button[aria-pressed="true"]:disabled { background: GrayText; border-color: GrayText; color: Canvas; }
   /* The switch draws its own track and thumb, so it picks the system colours itself. */
   input[type="checkbox"][role="switch"] { forced-color-adjust: none; background-color: Canvas; border-color: CanvasText; --thumb: CanvasText; }
   input[type="checkbox"][role="switch"]:checked { background-color: Highlight; border-color: Highlight; --thumb: HighlightText; }
