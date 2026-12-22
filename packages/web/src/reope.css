@@ -123,6 +123,8 @@ tbody tr.issue:hover { background: transparent; }
 .group > header .end { margin-left: auto; display: flex; }
 .group > header button { margin-block: calc(-1 * var(--reope-space-1)); } /* a button must not push the title down */
 .group > .flush { margin: 0 calc(-1 * var(--reope-card-padding)) calc(-1 * var(--reope-card-padding)); }
+/* The last row follows the card's round corners, so its tint and open-item line stay inside the card. */
+.group > .flush:last-child tbody:last-child tr:last-child { border-radius: 0 0 calc(var(--reope-card-radius) - 1px) calc(var(--reope-card-radius) - 1px); }
 .figures { display: flex; gap: var(--reope-space-2) var(--reope-figure-gap); flex-wrap: wrap; }
 .figures div { display: flex; flex-direction: column-reverse; min-width: 0; }
 .figures dt { color: var(--reope-text-muted); font-size: var(--reope-text-size-sm); }
@@ -279,9 +281,10 @@ details.steps ul { padding: var(--reope-space-1) 0 0 var(--reope-space-4); color
 .split > .detail { position: sticky; top: var(--reope-space-4); max-height: calc(100vh - 2 * var(--reope-space-4)); overflow: auto; }
 .detail > header { flex-wrap: wrap; }
 .detail .back { display: none; flex-basis: 100%; }
-/* The open row: a 2 px ink mark at its start as well as the tint, so the tint is never the only cue. */
-tbody tr[aria-current="true"] { background: var(--reope-selection); }
-tbody tr[aria-current="true"] > :first-child { box-shadow: inset 2px 0 var(--reope-text); }
+/* The open item, a table row or a card in a list: an ink line all the way round as well as the tint, so the tint is never the
+   only cue. An outline inside the edge moves nothing; a focused card keeps its focus ring instead. */
+:is(tbody tr, li, .group)[aria-current="true"] { background: var(--reope-selection); }
+:is(tbody tr, li, .group)[aria-current="true"]:not(:focus-visible) { outline: 1px solid var(--reope-text); outline-offset: -1px; }
 @container (max-width: 760px) {
   .split > :not(.detail) { display: none; }
   .split > .detail { grid-column: 1 / -1; position: static; max-height: none; overflow: visible; }
@@ -325,7 +328,7 @@ tr.add button.icon { width: var(--reope-control-height); height: var(--reope-con
   .tabs [role="tab"] { border-bottom-color: Canvas; }
   .tabs [role="tab"][aria-selected="true"] { border-bottom-color: Highlight; }
   .side a[aria-current] { outline: 1px solid CanvasText; }
-  tbody tr[aria-current="true"] { outline: 2px solid Highlight; outline-offset: -2px; }
+  :is(tbody tr, li, .group)[aria-current="true"]:not(:focus-visible) { outline: 2px solid Highlight; outline-offset: -2px; }
   button.primary, button.danger, :is(input, select, textarea)[aria-invalid="true"] { border-width: 2px; }
   progress { forced-color-adjust: none; background: Canvas; outline: 1px solid CanvasText; }
   progress::-webkit-progress-value { background: Highlight; }

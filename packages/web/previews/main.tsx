@@ -250,6 +250,22 @@ function SegmentedStates() {
   );
 }
 
+/** The same mark on a card in a list, as on a teams page. */
+function CardList() {
+  const [open, setOpen] = useState('design');
+  return (
+    <section class="stack"><h3>Cards in a list</h3>
+      <ul class="stack">
+        {[['design', 'Design', 4], ['site', 'Site', 11], ['bim', 'BIM coordination', 7]].map(([id, name, members]) => (
+          <li key={id} class="group" aria-current={id === open ? 'true' : undefined}>
+            <a href={`?team=${id}`} onClick={(e) => { e.preventDefault(); setOpen(id as string); }}>{name}</a> <span class="dim">{members} members</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 function SwitchStates() {
   const [own, setOwn] = useState(true);
   return (
@@ -337,7 +353,7 @@ const previews: Record<string, () => ComponentChildren> = {
   ),
   Switch: () => <SwitchStates />,
   Segmented: () => <SegmentedStates />,
-  MasterDetail: () => <MasterDetail />,
+  MasterDetail: () => <><MasterDetail /><CardList /></>,
   FilterBar: () => <FilterBarStates />,
   Tag: () => (
     <>

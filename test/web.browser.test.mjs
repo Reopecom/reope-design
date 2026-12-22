@@ -122,9 +122,25 @@ test('master_detail_keeps_the_list_until_narrow (in a browser)', { skip }, async
   assert.equal(await p.eval('getComputedStyle(document.querySelector("#detail-1100")).overflowY'), 'auto', 'the detail scrolls on its own');
   assert.deepEqual([await shown('#list-600'), await shown('#detail-600'), await shown('#detail-600 .back'), await shown('#detail-600 .close')], [false, true, true, false], 'narrow');
   assert.equal(await p.eval('Math.round(document.querySelector("#detail-600").getBoundingClientRect().width)'), 600, 'the detail takes the page');
-  const cue = await p.eval('getComputedStyle(document.querySelector("#list-1100 td")).boxShadow');
-  assert.notEqual(cue, 'none', 'the open row has a mark, not only a tint');
   await p.close();
+});
+
+// The open item has one mark, for a table row and a card in a list: the tint and a line all the way round, which moves nothing
+// and stays in high contrast.
+test('open_item_has_an_outline (in a browser)', { skip }, async () => {
+  const list = (id, open) => `<div id="${id}"><table><tbody><tr class="item"${open}><td>Door ratings</td></tr></tbody></table><ul><li class="item"${open}>Team</li><li class="group item"${open}>Team</li></ul></div>`;
+  for (const forcedColors of [false, true]) {
+    const p = await page(`</head><body>${list('open', ' aria-current="true"')}${list('rest', '')}</body></html>`, { forcedColors });
+    const items = (id) => p.eval(`[...document.querySelectorAll('#${id} .item')].map((e) => { const s = getComputedStyle(e), r = e.getBoundingClientRect(); return { line: s.outlineStyle, inside: parseFloat(s.outlineOffset) === -parseFloat(s.outlineWidth), bg: s.backgroundColor, size: [r.width, r.height] }; })`);
+    const open = await items('open'), rest = await items('rest');
+    assert.equal(open.length, 3);
+    for (const [i, o] of open.entries()) {
+      assert.ok(o.line === 'solid' && o.inside, `item ${i} has a line inside its edge (forced colours ${forcedColors})`);
+      assert.deepEqual(o.size, rest[i].size, 'and keeps its size');
+      if (!forcedColors) assert.notEqual(o.bg, rest[i].bg, 'and the tint');
+    }
+    await p.close();
+  }
 });
 
 // Segmented: one row of joined buttons that wraps instead of clipping, marks the chosen one without colour and without a width
