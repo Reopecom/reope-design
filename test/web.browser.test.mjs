@@ -145,3 +145,23 @@ test('segmented_wraps_and_marks_the_chosen_one (in a browser)', { skip }, async 
   for (const b of narrow) assert.ok(b.right <= pane, 'nothing is clipped');
   await p.close();
 });
+
+// Filter bar: every row starts on one left edge, From and To wrap together, and fields take the full width in a narrow bar,
+// also inside a parent that shrinks to fit.
+test('filterbar_has_one_left_edge (in a browser)', { skip }, async () => {
+  const field = (l) => `<div class="field"><label>${l}</label><input type="date" aria-label="${l}"></div>`;
+  const bar = (w) => `<div style="width: ${w}px; display: flex; flex-direction: column; align-items: flex-start"><form class="filterbar" id="b${w}"><div class="segmented"><button type="button">All time</button></div>`
+    + `<div class="filters">${field('Org')}${field('App')}<div class="pair">${field('From')}${field('To')}</div><div class="actions"><button>Show</button></div></div><div class="actions"><button>Export</button></div></form></div>`;
+  const p = await page(`</head><body>${[1100, 600, 340].map(bar).join('')}</body></html>`, { width: 1200, height: 900 });
+  const at = (w, sel) => p.eval(`[...document.querySelectorAll('#b${w} ${sel}')].map((e) => { const r = e.getBoundingClientRect(); return { x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width) }; })`);
+  for (const w of [1100, 600, 340]) {
+    const [bar] = await at(w, '');
+    assert.equal(bar.w, w, 'the bar fills its parent');
+    for (const row of [await at(w, '.segmented button'), await at(w, '.filters .field'), await at(w, '> .actions button')]) assert.equal(row[0].x, bar.x, `${w}: one left edge`);
+  }
+  assert.deepEqual((await at(1100, '.field')).map((f) => f.w), [160, 160, 160, 160]);
+  const [org, , from, to] = await at(600, '.field');
+  assert.ok(from.y > org.y && from.y === to.y, 'From and To move to the next row together');
+  assert.deepEqual((await at(340, '.field')).map((f) => f.w), [340, 340, 340, 340], 'full width in a narrow bar');
+  await p.close();
+});

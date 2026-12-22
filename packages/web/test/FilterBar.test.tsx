@@ -1,20 +1,22 @@
 import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, within } from '@testing-library/preact';
-import { Button, FilterBar, Select } from '../src/preact';
+import { Button, FilterBar, Segmented, Select } from '../src/preact';
 
 const bar = (apply = vi.fn(), clear = vi.fn()) => render(
-  <FilterBar onApply={apply} onClear={clear} applyLabel="Show" actions={<Button icon="download">Export JSON</Button>}>
+  <FilterBar onApply={apply} onClear={clear} applyLabel="Show" presets={<Segmented label="Period" options={[{ value: 'all', label: 'All time' }]} value={null} onChange={() => {}} />}
+    actions={<Button icon="download">Export JSON</Button>}>
     <Select label="Org"><option value="">Any org</option><option value="r">Reope</option></Select>
     <Select label="Level"><option value="">Any level</option><option>Error</option></Select>
   </FilterBar>,
 );
 
 describe('FilterBar', () => {
-  it('holds ordinary fields, then Apply and Clear, then its actions', () => {
+  it('holds its presets, then ordinary fields, then Apply and Clear, then its actions', () => {
     bar();
     const form = screen.getByRole('form', { name: 'Filters' });
     expect(within(form).getAllByRole('combobox').map((s) => s.id && document.querySelector(`label[for="${s.id}"]`)!.textContent)).toEqual(['Org', 'Level']);
-    expect(within(form).getAllByRole('button').map((b) => b.textContent)).toEqual(['Show', 'Clear', 'Export JSON']);
+    expect(within(form).getAllByRole('button').map((b) => b.textContent)).toEqual(['All time', 'Show', 'Clear', 'Export JSON']);
+    expect(screen.getByRole('group', { name: 'Period' }).compareDocumentPosition(screen.getByLabelText('Org'))).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
     expect(screen.getByRole('button', { name: 'Show' }).getAttribute('type')).toBe('submit');
   });
 

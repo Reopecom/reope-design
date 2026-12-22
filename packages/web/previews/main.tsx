@@ -149,19 +149,30 @@ function SortableTable() {
   );
 }
 
-/** The one filter panel, with a group-by row under it, over a table, as on a usage page. */
+const periods = [
+  { value: '24h', label: 'Last 24 hours' },
+  { value: '7d', label: 'Last 7 days' },
+  { value: '30d', label: 'Last 30 days' },
+  { value: 'all', label: 'All time' },
+];
+
+/** The one filter panel, with a group-by row under it, over a table, as on a usage page. Show with other dates leaves no period chosen. */
 function FilterBarStates() {
   const [org, setOrg] = useState('');
+  const [period, setPeriod] = useState<string | null>('7d');
   const [group, setGroup] = useState(new Set(['Org']));
   const flip = (g: string) => setGroup((s) => { const n = new Set(s); n.has(g) ? n.delete(g) : n.add(g); return n; });
   return (
     <section class="group stack">
-      <FilterBar onApply={() => {}} onClear={() => setOrg('')} applyLabel="Show"
-        actions={<><Button variant="subtle">Last 7 days</Button><Button variant="subtle">Last 30 days</Button><Button icon="download">Export JSON</Button></>}>
+      <FilterBar onApply={() => setPeriod(null)} onClear={() => { setOrg(''); setPeriod('7d'); }} applyLabel="Show"
+        presets={<Segmented label="Period" options={periods} value={period} onChange={setPeriod} />}
+        actions={<Button icon="download">Export JSON</Button>}>
         <Select label="Org" value={org} onChange={(e) => setOrg(e.currentTarget.value)}><option value="">Any org</option><option value="nordic">Nordic Build</option></Select>
         <Select label="App"><option value="">Any app</option><option>Door ratings</option></Select>
-        <Field label="From"><input type="date" value="2026-12-01" /></Field>
-        <Field label="To"><input type="date" value="2026-12-18" /></Field>
+        <div class="pair">
+          <Field label="From"><input type="date" value="2026-12-11" /></Field>
+          <Field label="To"><input type="date" value="2026-12-18" /></Field>
+        </div>
       </FilterBar>
       <div class="groupby" role="group" aria-labelledby="groupby-label">
         <span id="groupby-label">Group by</span>
@@ -227,13 +238,6 @@ function MasterDetail() {
     </div>
   );
 }
-
-const periods = [
-  { value: '24h', label: 'Last 24 hours' },
-  { value: '7d', label: 'Last 7 days' },
-  { value: '30d', label: 'Last 30 days' },
-  { value: 'all', label: 'All time' },
-];
 
 function SegmentedStates() {
   const [period, setPeriod] = useState<string | null>('7d');
