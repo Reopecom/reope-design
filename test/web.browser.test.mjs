@@ -125,6 +125,13 @@ test('master_detail_keeps_the_list_until_narrow (in a browser)', { skip }, async
   await p.close();
 });
 
+// A size container has no width of its own, so a parent that shrinks to fit must not collapse the split to nothing.
+test('split_fills_a_parent_that_shrinks_to_fit (in a browser)', { skip }, async () => {
+  const p = await page(`</head><body><div style="display: flex; flex-direction: column; align-items: flex-start"><div class="split"><section class="group">List</section><section class="group detail">Detail</section></div></div></body></html>`, { width: 375, height: 800 });
+  assert.deepEqual(await p.eval('[".split", ".detail"].map((s) => document.querySelector(s).getBoundingClientRect().width)'), [375, 375]);
+  await p.close();
+});
+
 // The open item has one mark, for a table row and a card in a list: the tint and a line all the way round, which moves nothing
 // and stays in high contrast.
 test('open_item_has_an_outline (in a browser)', { skip }, async () => {

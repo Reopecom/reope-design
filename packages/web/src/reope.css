@@ -277,7 +277,7 @@ details.steps ul { padding: var(--reope-space-1) 0 0 var(--reope-space-4); color
 .wide { grid-column: 1 / -1; }
 /* Master-detail: a .split with a .detail keeps the list beside the detail, which scrolls on its own and has a close button.
    When the split is narrower than 760 px the detail is the page: the list hides and the back link shows. */
-.split:has(> .detail) { container-type: inline-size; }
+.split:has(> .detail) { container-type: inline-size; width: 100%; } /* width: as for the filter bar, or a parent that shrinks to fit collapses it */
 .split > .detail { position: sticky; top: var(--reope-space-4); max-height: calc(100vh - 2 * var(--reope-space-4)); overflow: auto; }
 .detail > header { flex-wrap: wrap; }
 .detail .back { display: none; flex-basis: 100%; }
