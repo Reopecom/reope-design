@@ -1,6 +1,6 @@
 ## Versioning and migration
 
-The packages follow semantic versioning. `@reopecom/design` is at `1.0.0-preview.2` and the NuGet packages at `1.0.0-preview.1` today. In preview.2, `table.edit` became opt-in: a table that wants the compact edit cell must now ask for it.
+The packages follow semantic versioning. `@reopecom/design` is at `1.0.0-preview.3` and the NuGet packages at `1.0.0-preview.1` today. In preview.2, `table.edit` became opt-in: a table that wants the compact edit cell must now ask for it. In preview.3, the `actions` row of `FilterBar` starts at the left edge, and named periods move from it to the new `presets` slot.
 
 | Change | Version |
 |---|---|
