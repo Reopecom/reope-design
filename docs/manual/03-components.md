@@ -117,6 +117,37 @@ States: off, on, hover, focus (the `focus-ring` around the track), and disabled 
 
 In plain HTML: `<label class="switch"><span>Self managed</span><input type="checkbox" role="switch"></label>`. Rows of switches and fields share one left edge: put them in the same `stack`. WPF has no switch yet.
 
+### Segmented
+
+A segmented control is a row of joined buttons where people pick one of a few: a period, or a view of the same data. It is a named `group` of buttons with `aria-pressed`. Each button is a tab stop, and an arrow key never starts a load.
+
+Anatomy: buttons of `control-height` with the `border-strong` edge, joined into one row. The chosen button has the `selection` tint and an edge in `text`, so it reads without colour, and choosing it moves nothing. In a narrow pane the row wraps, and nothing is clipped.
+
+States: those of a button. With `value={null}` no button is chosen, as when people set their own dates. When `disabled`, every button is off and the chosen one keeps its tint and edge. In high contrast the chosen button is filled with the system highlight colour.
+
+Pick the control by what it sets:
+
+| It sets | Use |
+|---|---|
+| A period or a view, applied at once | Segmented |
+| A permission, or anything on or off | [Switch](#switch) |
+| A level or a role, one of several | [Select](#select) |
+
+- Do: prefer Segmented only for a view or a period, with two to five short labels.
+- Don't: use it for a stored setting, or give the chosen button a warning, status or brand colour. Being chosen is not a status.
+
+```tsx
+<Segmented label="Period" value={period} onChange={setPeriod} options={[
+  { value: '7d', label: 'Last 7 days' },
+  { value: '30d', label: 'Last 30 days' },
+  { value: 'all', label: 'All time' },
+]} />
+```
+
+**Periods.** Every product uses the same words in the same order: Last hour, Last 24 hours, Last 7 days, Last 30 days, This month, Last month, This year, All time. Show the few that fit the data and leave out the rest. Write the whole label, never "7 days" after a loose "Last".
+
+In plain HTML: `<div class="segmented" role="group" aria-label="Period"><button type="button" aria-pressed="true">Last 7 days</button>…</div>`. WPF has no segmented control yet.
+
 ### Table
 
 A table has a header row and rows of `row-height`. Numbers are right-aligned with tabular figures. When people act on rows, the table gets a check box column and an "N selected" count above it.
@@ -177,17 +208,28 @@ In WPF, a check box column is a `DataGridTemplateColumn` that holds a `CheckBox`
 
 The filter bar is the one filter panel. Every filter panel in every product uses it, so filters look and work the same on every page.
 
-Anatomy: a form above the table it filters. The first row holds the fields, which wrap, then **Apply** (a secondary button at its normal width, named for what it does, such as "Show") and **Clear** (a subtle button) beside them, lined up with the bottom of the fields. An optional second row, end-aligned, holds presets ("Last 7 days") and Export. The fields are ordinary `Field` and `Select` controls, 160 px wide.
+Anatomy: a form above the table it filters, with up to three rows. Every row starts at the same left edge.
 
-Behaviour: the filters apply when people press Apply or Enter in a field, not on every change. Clear empties every field and applies. A select's empty choice is `value=""` ("Any org").
+1. **Presets**, optional: a [Segmented](#segmented) with named periods ("Last 7 days"), above the date fields it sets. Periods always go in the `presets` slot.
+2. **Fields**, which wrap, then **Apply** (a secondary button at its normal width, named for what it does, such as "Show") and **Clear** (a subtle button) beside them, lined up with the bottom of the fields. The fields are ordinary `Field` and `Select` controls, 160 px wide. In a bar of 480 px or less they take the full width.
+3. **Actions**, optional: what works on the filtered result, such as Export. A control that sets a filter never goes here.
+
+From and To go in a `<div class="pair">`, so they wrap to the next row together.
+
+Behaviour: the filters apply when people press Apply or Enter in a field, not on every change. A preset applies at once and fills in the dates. When people apply their own dates, no preset is chosen (`value={null}`). Clear empties every field and applies. A select's empty choice is `value=""` ("Any org").
 
 - Do: put every filter for a table in its filter bar, and say in the title or a count what the table shows ("42 runs").
-- Don't: filter from a column header, put Apply under the fields, or stretch it to the row's width.
+- Don't: filter from a column header, put Apply under the fields, stretch it to the row's width, or push a row to the right edge.
 
 ```tsx
-<FilterBar onApply={load} onClear={clear} applyLabel="Show" actions={<Button icon="download" onClick={exportJson}>Export JSON</Button>}>
+<FilterBar onApply={load} onClear={clear} applyLabel="Show"
+  presets={<Segmented label="Period" options={periods} value={period} onChange={choosePeriod} />}
+  actions={<Button icon="download" onClick={exportJson}>Export JSON</Button>}>
   <Select label="Org" value={org} onChange={(e) => setOrg(e.currentTarget.value)}><option value="">Any org</option>{orgOptions}</Select>
-  <Field label="From"><input type="date" value={from} onInput={(e) => setFrom(e.currentTarget.value)} /></Field>
+  <div class="pair">
+    <Field label="From"><input type="date" value={from} onInput={(e) => setFrom(e.currentTarget.value)} /></Field>
+    <Field label="To"><input type="date" value={to} onInput={(e) => setTo(e.currentTarget.value)} /></Field>
+  </div>
 </FilterBar>
 ```
 
