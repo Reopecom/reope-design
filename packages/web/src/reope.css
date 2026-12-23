@@ -120,7 +120,7 @@ tbody tr.issue:hover { background: transparent; }
 .bar .end { margin-left: auto; display: flex; gap: 2px; align-items: center; }
 .group { background: var(--reope-surface-raised); border: 1px solid var(--reope-border); border-radius: var(--reope-card-radius); box-shadow: var(--reope-shadow-card); padding: var(--reope-card-padding-top) var(--reope-card-padding) var(--reope-card-padding); min-width: 0; }
 .group > header { display: flex; align-items: center; gap: var(--reope-space-2); min-height: var(--reope-line-height-md); margin-bottom: var(--reope-space-2); }
-.group > header .end { margin-left: auto; display: flex; }
+.group > header .end { margin-left: auto; display: flex; gap: var(--reope-space-2); }
 .group > header button { margin-block: calc(-1 * var(--reope-space-1)); } /* a button must not push the title down */
 .group > .flush { margin: 0 calc(-1 * var(--reope-card-padding)) calc(-1 * var(--reope-card-padding)); }
 /* The last row follows the card's round corners, so its tint and open-item line stay inside the card. */
