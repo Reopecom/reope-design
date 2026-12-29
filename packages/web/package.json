@@ -1,6 +1,6 @@
 {
   "name": "@reopecom/design",
-  "version": "1.0.0-preview.3",
+  "version": "1.0.0-preview.4",
   "description": "Reope Design System for the web: reope.css, typed tokens and Preact components. Works offline.",
   "type": "module",
   "exports": {
