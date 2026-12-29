@@ -56,6 +56,8 @@ An admin page has a bar with the main navigation, a side list of pages, and the 
 
 At 760 px or less, the [side list](#side-list) goes above the content and folds into one button.
 
+An admin page must work in a narrow window, such as one that stands beside Revit. It is not designed for phones, so a phone layout and finger-sized buttons are not a goal. Check it at 375 px: nothing is cut, the page does not scroll sideways, and every action can be reached.
+
 ### List and detail
 
 A page that opens one item from a list (an app, an org, a log entry) shows the detail beside the list, not over it. The list stays visible and usable, so people move from item to item without closing anything. There is no scrim and no slide-over panel.

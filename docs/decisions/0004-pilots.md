@@ -168,6 +168,15 @@ The help drawer, onboarding and first-run banner are in the package. Dokk uses n
 
 A rule in the manual did not stop these, for a person or for an agent. **Verdict: System.** Put them in the review checklist, and look at which ones a lint can catch in plan 7.
 
+**Written on 2026-12-29.** They are in the [review checklist](../manual/06-content-details.md#review-checklist), with four more that the reviews found in Dokk:
+
+- An action that fails says so. Accepting or declining an invitation hid the error.
+- An icon has one meaning, and a chart series keeps its colour. Dokk used one icon for several pages, and one host changed colour between two pages.
+- Chart values can be read without a mouse. Dokk shows them only on hover.
+- An admin page works in a narrow window and is not designed for phones. The manual did not say which, so the menu button looked like the start of a phone version.
+
+No lint is written yet, and Dokk does not follow all of these rules yet.
+
 ### 12. The filter panel showed everything at once
 
 `FilterBar` was one panel with one look, and still too much of it. The date fields always took room, although a period button had already set them. On Operator activity the only real filter, Action, stood between the dates. Logs and an org's Usage had four rows.

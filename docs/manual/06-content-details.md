@@ -22,6 +22,10 @@ An error says what happened, whether anything changed, and what to do next. When
 - "Not run, and nothing changed. Fix **Within**, then run again."
 - "Stopped at 9 of 15: Revit can't change D-203 because it is inside a group. Ungroup it and run again, or skip D-203."
 
+Every action that can fail says so when it does, beside the button or the item it belongs to. Never catch an error and show nothing: a press that failed then looks like a press that did nothing.
+
+Show a sentence, never a raw code, id or status number, such as `no_text` or `404`. The same goes for logs and history: "Turned on self-managed for Example org", not `org.self_managed`. A code that support needs can stand in the details.
+
 ### Empty states
 
 The title says what is missing. The line under it says what to do next. One button does it, if there is one.
@@ -52,4 +56,9 @@ Check every screen and message against this list before review:
 - A write shows the undo line before the run and after it: "Undo in Revit takes back the whole run."
 - An action that can't be put back asks first, and one that can offers Undo.
 - A failure names the fix as well as the skip.
+- Every action that can fail shows a message when it does.
+- No raw code, id or status number where a sentence should be.
+- An icon has one meaning in the whole tool, and a page has the same icon everywhere.
+- No card inside a card. Use a heading, a line or space inside a card instead.
+- An open item is in the URL, on the web.
 - A count of problem elements offers "Show N in model".
