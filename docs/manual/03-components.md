@@ -460,6 +460,40 @@ WPF has no empty state control. Centre a title, one line of text and one button.
 
 WPF has no `Load`. For a Revit job, see [Revit patterns](#revit-patterns).
 
+### Page header
+
+`PageHeader` is the title row of a page: a title, one or two sentences, and the buttons for the whole page at the end. The row is as high without buttons as with them, so the title stays put from page to page.
+
+- Do: put the title above the cards, never inside the first one.
+- Do: use `level={2}` for a titled section inside its own card.
+- Don't: put a button here that acts on one row or one card.
+
+```tsx
+<PageHeader title="Members" text="People who can open the tools of this org." actions={<Button icon="plus">Add members</Button>} />
+```
+
+In a `stack`, the stack's gap is the space under the header. An `h2` or `h3` right in a stack starts `space-6` below the block above it, and sits `space-1` over its own content. Set no heading margins in the app.
+
+### Side list
+
+`SideNav` is the list of pages beside the content in the [admin page shell](#admin-page-shell).
+
+- **Groups.** The first group has no heading and holds the pages people use most. The others name what they share ("ToolMaker"), so the entries under them can be short ("Usage").
+- **Open page.** `current` is its `href`. It gets the `selection` tint and semibold text.
+- **Narrow.** At 760 px or less, the list folds into one button that names the open page with its group ("ToolMaker: Usage"). It opens the list above the content. Escape closes it, and so does picking a page. A list of one page is not folded.
+
+- Do: keep a page's full name in its title and in the browser tab ("ToolMaker Usage"), since the short one means little there.
+- Don't: make a group for one page.
+
+```tsx
+<SideNav label="Admin" current="/admin/orgs" onNavigate={navigate} groups={[
+  { items: [{ label: 'Orgs', href: '/admin/orgs', icon: 'building-2' }, { label: 'Audit', href: '/admin/audit', icon: 'history' }] },
+  { label: 'ToolMaker', items: [{ label: 'Models', href: '/admin/toolmaker/models' }, { label: 'Usage', href: '/admin/toolmaker/usage' }] },
+]} />
+```
+
+`onNavigate` is for an app that changes page without a reload. WPF has neither part.
+
 ### Tooltip
 
 A tooltip is a short label in `tooltip-text` on `tooltip-bg`. It names the control and its key ("Run (Enter)").

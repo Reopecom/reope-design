@@ -107,11 +107,24 @@ Dokk has two forms with a save step, and each did it in its own way: one with a 
 
 **Verdict: System.** A page header with a title, one line of text and buttons at the end, and one rule for the space after a heading.
 
+**Built on 2026-12-29** as `PageHeader`, and in use on every Dokk page. The titles now start at the same height with the same space under them, with or without a button. Two things came up:
+
+- The space under a title is the stack's gap. Dokk's Apps page had no stack, so its space was larger than on the other pages.
+- A `header` inside a card already means the card's own title row, so `PageHeader` is a `div`. The first try put the text beside the title.
+
 ### 7. The admin page frame is too thin
 
 The [admin page shell](../manual/05-layout-templates.md#admin-page-shell) is a bar, a side list and the content. Dokk has 11 entries in one flat list. On a phone they wrap to five rows and take 192 px before the page starts. The system's own rule does the same: at 760 px or less the side list goes above the content.
 
 **Verdict: System.** Groups with a heading in the side list, and one menu button when it is narrow.
+
+**Built on 2026-12-29** as `SideNav`, and in use in Dokk's admin and org pages. On a 375 px phone, Dokk's list is one button of 36 px instead of five rows of 192 px. Three things came up:
+
+- Under a heading, names can be short. The button and the browser tab then need the whole name: "ToolMaker: Usage", since an org has two pages called Usage.
+- Dokk's own links took every click, so Ctrl and a click did not open a new tab. `SideNav` leaves those clicks to the browser.
+- A member who sees one page gets no button.
+
+The main navigation in the bar has no narrow form. With five entries it fits at 375 px. A person in many orgs has to scroll it.
 
 ### 8. Editing a name in place
 
@@ -174,14 +187,14 @@ Group by stays a row of its own. It changes the columns of the table, not which 
 The pilot has added these to the system. The first group is published, the second is on a branch.
 
 - **preview.2:** `Tag`, `Switch`, `FilterBar` and the group-by row, sortable `Table` columns, radio and check items in `Menu`, the list and detail pattern, the `text-subtle` token, icons, and an add-row look.
-- **preview.3, not published:** `Segmented`, periods and dates in `FilterBar`, a `Table` that fits its room, opens rows and has an add row, `Load` for loading and failing, an outline for the open item, and a gap between the buttons at the end of a card's header.
+- **preview.3, not published:** `Segmented`, periods and dates in `FilterBar`, a `Table` that fits its room, opens rows and has an add row, `Load` for loading and failing, `PageHeader`, `SideNav`, an outline for the open item, and a gap between the buttons at the end of a card's header.
 
 ## Proposed order
 
 1. Class names (9). The layer is in, and the ToolMaker pilot confirms it or not.
 2. `Table` with its narrow form (1, 2). Done, and in use for all 24 of Dokk's tables. The filter panel (12) went with it.
 3. Loading and failing (3). Done, and in use on all of Dokk's pages.
-4. Page header, side list groups and menu button (6, 7).
+4. Page header, side list groups and menu button (6, 7). Done, and in use in Dokk.
 5. `Confirm` tone, save bar, and the rule for ask or undo (4, 5).
 
 Then move Logs, Members and Company context to the new parts and count again. If Dokk's share of repeated styling does not drop, the parts are wrong. After that, start the next pilot.

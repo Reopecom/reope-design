@@ -49,12 +49,12 @@ An admin page has a bar with the main navigation, a side list of pages, and the 
 ```html
 <header class="bar">…<nav aria-label="Main">…</nav></header>
 <div class="shell">
-  <nav class="side" aria-label="Admin">…</nav>
-  <main class="stack">…</main>
+  <nav class="side" aria-label="Admin">…</nav> <!-- SideNav -->
+  <main class="stack">…</main>                 <!-- PageHeader first, then the cards -->
 </div>
 ```
 
-At 760 px or less, the side list goes above the content.
+At 760 px or less, the [side list](#side-list) goes above the content and folds into one button.
 
 ### List and detail
 

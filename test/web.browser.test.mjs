@@ -135,6 +135,24 @@ test('master_detail_keeps_the_list_until_narrow (in a browser)', { skip }, async
   await p.close();
 });
 
+// The side list folds into one button in a narrow window, and the title row of a page stays above its text inside a card.
+test('side_list_folds_in_a_narrow_window (in a browser)', { skip }, async () => {
+  const preview = (n, width) => browser.open(pathToFileURL(join(root, `packages/web/previews/${n}.html`)).href, { width, height: 800 });
+  const shown = (p) => p.eval('[".side-toggle", ".side-list"].map((s) => document.querySelector(s).getBoundingClientRect().height > 0)');
+  const wide = await preview('SideNav', 1000);
+  assert.deepEqual(await shown(wide), [false, true], 'wide');
+  await wide.close();
+  const p = await preview('SideNav', 375);
+  assert.deepEqual(await shown(p), [true, false], 'narrow');
+  await p.eval('document.querySelector(".side-toggle").click()');
+  await new Promise((r) => setTimeout(r, 100));
+  assert.deepEqual(await shown(p), [true, true], 'open');
+  await p.close();
+  const h = await preview('PageHeader', 1000);
+  assert.ok(await h.eval('[...document.querySelectorAll(".page-header > p")].every((t) => t.getBoundingClientRect().top >= t.previousElementSibling.getBoundingClientRect().bottom)'), 'the text is under the title');
+  await h.close();
+});
+
 // A size container has no width of its own, so a parent that shrinks to fit must not collapse the split to nothing.
 test('split_fills_a_parent_that_shrinks_to_fit (in a browser)', { skip }, async () => {
   const p = await page(`</head><body><div style="display: flex; flex-direction: column; align-items: flex-start"><div class="split"><section class="group">List</section><section class="group detail">Detail</section></div></div></body></html>`, { width: 375, height: 800 });

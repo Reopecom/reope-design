@@ -10,6 +10,8 @@ export { Table, type Column, type Sort, type TableProps } from './Table';
 export { Tabs, type Tab } from './Tabs';
 export { EmptyState, Message } from './Message';
 export { Load, type LoadProps } from './Load';
+export { PageHeader, type PageHeaderProps } from './PageHeader';
+export { SideNav, type SideNavGroup, type SideNavItem, type SideNavProps } from './SideNav';
 export { Tag, type TagProps } from './Tag';
 export { Onboarding, type OnboardingProps, type Step } from './Onboarding';
 export { FirstRunBanner, type FirstRunBannerProps } from './FirstRunBanner';

@@ -2,7 +2,7 @@
 // ReopePreviews.show('<Name>'); ?density=compact switches density. The ToolMaker mockup is in toolmaker.tsx.
 import { render, type ComponentChildren } from 'preact';
 import { useState } from 'preact/hooks';
-import { Button, Checkbox, Confirm, Dialog, EmptyState, Field, FilterBar, FirstRunBanner, HelpDrawer, Icon, Load, Menu, Message, Onboarding, Segmented, Select, Switch, Table, Tabs, Tag, type Sort, type Step } from '../src/preact';
+import { Button, Checkbox, Confirm, Dialog, EmptyState, Field, FilterBar, FirstRunBanner, HelpDrawer, Icon, Load, Menu, Message, Onboarding, PageHeader, Segmented, Select, SideNav, Switch, Table, Tabs, Tag, type Sort, type Step } from '../src/preact';
 import icons from '../src/icons.json';
 
 export { toolmaker } from './toolmaker';
@@ -132,6 +132,17 @@ function HelpDrawerStates() {
         </Dialog>
       </State>
     </>
+  );
+}
+
+/** Under 760 px the list folds into one button. */
+function SideNavPage() {
+  const [page, setPage] = useState('#usage');
+  return (
+    <SideNav label="Admin" title={<h2>Northlight Architects</h2>} current={page} onNavigate={setPage} groups={[
+      { items: [{ label: 'Members', href: '#members', icon: 'users' }, { label: 'Apps', href: '#apps', icon: 'layout-grid' }, { label: 'Usage', href: '#usage', icon: 'chart-column' }] },
+      { label: 'ToolMaker', items: [{ label: 'Billing', href: '#billing', icon: 'scroll-text', end: <Icon name="shield" /> }, { label: 'Usage', href: '#toolmaker', icon: 'sparkles' }] },
+    ]} />
   );
 }
 
@@ -421,6 +432,19 @@ const previews: Record<string, () => ComponentChildren> = {
     <section class="group"><EmptyState title="No tasks yet" text="Add this setup as a task to run several setups in one go." action={<Button>Add as task</Button>} /></section>
   ),
   Load: () => <LoadStates />,
+  PageHeader: () => (
+    <div class="stack">
+      <PageHeader title="Members" text="People who can open the tools of this org." actions={<Button icon="plus">Add members</Button>} />
+      <PageHeader title="Usage" />
+      <section class="group stack">
+        <PageHeader level={2} title="License keys" text="A mapped key decides a line before its id does." actions={<Button>Scan now</Button>} />
+        <p>3 keys are mapped.</p>
+        <h3>A section in the stack</h3>
+        <p>Its title sits close over its content.</p>
+      </section>
+    </div>
+  ),
+  SideNav: () => <SideNavPage />,
   Switch: () => <SwitchStates />,
   Segmented: () => <SegmentedStates />,
   MasterDetail: () => <><MasterDetail /><CardList /></>,
