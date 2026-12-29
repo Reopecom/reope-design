@@ -198,3 +198,25 @@ test('filterbar_has_one_left_edge (in a browser)', { skip }, async () => {
   assert.deepEqual((await at(340, '.field')).map((f) => f.w), [340, 340, 340, 340], 'full width in a narrow bar');
   await p.close();
 });
+
+// The Runs table in the Table preview: 640 px of columns and 128 px for the message, in a card with 12 px of padding a side.
+test('table_fits_itself_to_its_room', { skip }, async () => {
+  const p = await browser.open(pathToFileURL(join(root, 'packages/web/previews/Table.html')).href, { width: 1900, height: 900 });
+  const at = async (width) => {
+    await p.eval(`document.querySelector('table.fitted').closest('section').style.width = '${width}px'`);
+    await p.settle();
+    return p.eval(`(() => {
+      const t = document.querySelector('table.fitted'), box = t.parentElement, r = (e) => e.getBoundingClientRect(), row = t.tBodies[0].rows[0], head = t.tHead.rows[0];
+      return { heads: [...head.cells].map((c) => c.textContent).join(), scrolls: box.scrollWidth > box.clientWidth + 1,
+        lined: [...row.cells].every((c, i) => Math.abs(r(c).left - r(head.cells[i]).left) < 1), detail: Math.round(r(t.querySelector('.detail-row td')).width - r(t).width),
+        below: r(row.cells[row.cells.length - 1]).top >= r(row.cells[0]).bottom - 1 };
+    })()`);
+  };
+  const fits = { scrolls: false, lined: true, detail: 0 };
+  assert.deepEqual(await at(800), { ...fits, heads: 'Started,Result,Tool,Project,Seconds,Message', below: false });
+  assert.deepEqual(await at(720), { ...fits, heads: 'Started,Result,Tool,Project,Message', below: false });
+  assert.deepEqual(await at(560), { ...fits, heads: 'Started,Result,Tool,Message', below: false });
+  assert.deepEqual(await at(360), { ...fits, heads: 'Started,Result,Tool,Message', below: true });
+  assert.deepEqual(await at(800), { ...fits, heads: 'Started,Result,Tool,Project,Seconds,Message', below: false }, 'and back again');
+  await p.close();
+});

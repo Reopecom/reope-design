@@ -2,7 +2,7 @@
 // ReopePreviews.show('<Name>'); ?density=compact switches density. The ToolMaker mockup is in toolmaker.tsx.
 import { render, type ComponentChildren } from 'preact';
 import { useState } from 'preact/hooks';
-import { Button, Checkbox, Confirm, Dialog, EmptyState, Field, FilterBar, FirstRunBanner, HelpDrawer, Icon, Menu, Message, Onboarding, Segmented, Select, Switch, Table, Tabs, Tag, type Sort, type Step } from '../src/preact';
+import { Button, Checkbox, Confirm, Dialog, EmptyState, Field, FilterBar, FirstRunBanner, HelpDrawer, Icon, Menu, Message, Onboarding, Segmented, Select, SortHeader, Switch, Table, Tabs, Tag, type Sort, type Step } from '../src/preact';
 import icons from '../src/icons.json';
 
 export { toolmaker } from './toolmaker';
@@ -132,6 +132,49 @@ function HelpDrawerStates() {
         </Dialog>
       </State>
     </>
+  );
+}
+
+/** An add row makes this a hand-written table; SortHeader gives it Table's header. */
+function AddRowTable() {
+  const [dir, setDir] = useState<Sort['dir']>('asc');
+  const levels = ['Level 01', 'Level 02', 'Roof'];
+  return (
+    <section class="group"><header><h2>Levels</h2></header>
+      <table>
+        <thead><tr><SortHeader label="Level" sorted={dir} onSort={() => setDir(dir === 'asc' ? 'desc' : 'asc')} /><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
+        <tbody>
+          <tr class="add"><td><input aria-label="New level" placeholder="e.g. Level 03" /></td><td class="num"><Button icon="plus" aria-label="Add level" /></td></tr>
+          {(dir === 'asc' ? levels : [...levels].reverse()).map((l) => <tr key={l}><td>{l}</td><td /></tr>)}
+        </tbody>
+      </table>
+    </section>
+  );
+}
+
+type Run = { id: string; at: string; status: 'danger' | 'success' | 'warning'; result: string; tool: string; project: string; seconds: number; message: string };
+const runs: Run[] = [
+  { id: 'r3', at: '2026-12-29 14:05', status: 'danger', result: 'Failed', tool: 'Door ratings', project: 'Harbour House', seconds: 12, message: 'The model was closed before the run ended. Nothing was changed.' },
+  { id: 'r2', at: '2026-12-29 11:40', status: 'warning', result: '2 skipped', tool: 'Room sync', project: 'Harbour House', seconds: 48, message: '124 rooms were updated. 2 rooms have no number and were skipped.' },
+  { id: 'r1', at: '2026-12-28 16:22', status: 'success', result: 'Done', tool: 'Sheet export with a long name', project: 'North Quay, block B', seconds: 7, message: '18 sheets were exported.' },
+];
+
+/** The table fits itself: as its room shrinks, Seconds and Project go, and then the message moves under its row. */
+function Runs({ width }: { width?: number }) {
+  const [open, setOpen] = useState<string | null>(width ? null : 'r2');
+  return (
+    <section class="group" style={width ? { width } : undefined}><header><h2>Runs, newest first</h2></header>
+      <Table rows={runs} rowId={(r) => r.id} onOpen={(r) => setOpen(open === r.id ? null : r.id)}
+        detail={(r) => open === r.id && <><p>{r.message}</p><p class="muted">{r.project}, {r.seconds} seconds.</p></>}
+        columns={[
+          { header: 'Started', cell: (r) => r.at, width: 136 },
+          { header: 'Result', cell: (r) => <Tag status={r.status}>{r.result}</Tag>, width: 104 },
+          { header: 'Tool', cell: (r) => r.tool, clip: true, width: 160 },
+          { header: 'Project', cell: (r) => r.project, clip: true, width: 160, narrow: 'hide' },
+          { header: 'Seconds', cell: (r) => r.seconds, num: true, width: 80, narrow: 'hide' },
+          { header: 'Message', cell: (r) => r.message, clip: true, narrow: 'below' },
+        ]} />
+    </section>
   );
 }
 
@@ -331,6 +374,8 @@ const previews: Record<string, () => ComponentChildren> = {
       <section class="group"><header><h2>Doors, read only</h2></header><div class="flush scroll-x"><Table rows={doors} columns={columns} rowId={(d) => d.mark} /></div></section>
       <section class="group"><header><h2>Doors, selectable</h2></header><Table rows={doors} columns={columns} rowId={(d) => d.mark} selectable /></section>
       <SortableTable />
+      <Runs />
+      <Runs width={360} />
     </>
   ),
   Tabs: () => (
@@ -353,6 +398,7 @@ const previews: Record<string, () => ComponentChildren> = {
   ),
   Switch: () => <SwitchStates />,
   Segmented: () => <SegmentedStates />,
+  SortHeader: () => <AddRowTable />,
   MasterDetail: () => <><MasterDetail /><CardList /></>,
   FilterBar: () => <FilterBarStates />,
   Tag: () => (

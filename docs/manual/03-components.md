@@ -171,6 +171,32 @@ States: a hovered row is `surface`. A selected row is `selection`, and its check
 
 In WPF, a check box column is a `DataGridTemplateColumn` that holds a `CheckBox`. A `DataGridCheckBoxColumn` brings its own style. `ListBox` and `ListView` are styled too.
 
+**Fitting its room.** Give the columns a `width` in px, and the table keeps its columns in place while rows load. Then say what may give way when there is little room, as in a docked pane, on a phone or in a list beside an open item:
+
+- `narrow: 'hide'` columns go first, one by one, the last one first. What a hidden column says must be in the row's detail or in the open item.
+- `narrow: 'below'` columns then move to a second line under the row. Use it for the value people came for, such as a message or a role.
+- `min` is the least px a column without a width can do with. It is 128 when left out. Set it for long values, such as an email address.
+- When the columns still do not fit, the table scrolls sideways.
+
+**Rows that open.** With `onOpen`, a click anywhere on a row opens it, and its first cell is a button for the keyboard. With `href` as well, the first cell is a link, so the item can open in a new tab. `current` marks the row whose item is open. To unfold a row in place, return its content from `detail`. The first column is what opens the row, so never hide it.
+
+- Do: open an item that has its own address with `href`, and unfold one that has not.
+- Don't: put a link of its own in the first cell of a row that opens.
+
+```tsx
+<Table rows={runs} rowId={(r) => r.id} onOpen={(r) => setOpen(open === r.id ? null : r.id)}
+  detail={(r) => open === r.id && <RunDetail run={r} />} columns={[
+  { header: 'Started', cell: (r) => r.at, width: 136 },
+  { header: 'Tool', cell: (r) => r.tool, width: 160, clip: true },
+  { header: 'Project', cell: (r) => r.project, width: 160, clip: true, narrow: 'hide' },
+  { header: 'Message', cell: (r) => r.message, clip: true, narrow: 'below' },
+]} />
+```
+
+**Selecting some rows.** `selectable` also takes a function that says which rows can be selected. `rowLabel` names a row's check box when its id is not for people. Set `count={false}` only when the app shows the count itself, as in a bar of actions.
+
+**Hand-written tables.** A table with an add row, or with rows of different shapes, is plain HTML. `SortHeader` gives it the same sortable header.
+
 **Sorting.** A column sorts only when its header says so. A sortable header is a button with its name and a `chevrons-up-down` icon in `text-subtle`. The column the rows are sorted by has `aria-sort` and shows `chevron-up` or `chevron-down` in `text`. A header that does not sort is plain text, with no icon. The table never sorts by itself: the app sorts the rows, passes `sort`, and handles `onSort(key)`, usually by flipping the direction of the same column.
 
 - Do: make the columns people scan for sortable (a name, a date, a count), and say the sort in the title when it matters ("Runs, newest first").

@@ -13,6 +13,8 @@ h3 { font-size: var(--reope-text-size-md); line-height: var(--reope-line-height-
 :focus-visible { outline: var(--reope-focus-ring-width) solid var(--reope-focus-ring); outline-offset: var(--reope-focus-ring-offset); }
 a { color: var(--reope-accent-text); text-underline-offset: 2px; }
 .muted { color: var(--reope-text-muted); }
+/* For screen readers only. */
+.sr-only { /* px: the smallest box a reader still finds */ position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .dim { color: var(--reope-text-subtle); }
 .num { font-variant-numeric: tabular-nums; text-align: right; }
 code { font: var(--reope-text-size-sm)/var(--reope-line-height-sm) var(--reope-font-mono); }
@@ -102,6 +104,7 @@ tbody tr:hover { background: var(--reope-surface); }
 tbody tr.selected, tbody tr.selected:hover { background: var(--reope-selection); }
 /* Row check box: the selection cue that is not colour, and the way to pick several rows. */
 :is(th, td).pick { width: 1px; padding-right: 0; }
+.pick input { display: block; }
 td.clip { max-width: 0; width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 /* The full text shows while the row has keyboard focus, not only on hover (R26-F38). */
 td.clip:focus-within, tr:focus-within > td.clip { white-space: normal; overflow-wrap: anywhere; }
@@ -111,6 +114,25 @@ tr.issue th a { float: right; font-weight: var(--reope-font-weight-regular); }
 tr.issue .i { width: var(--reope-icon-size-sm); height: var(--reope-icon-size-sm); margin-right: var(--reope-space-1-5); vertical-align: -2px; color: var(--reope-warning-text); }
 tbody tr.issue:hover { background: transparent; }
 .scroll-x { overflow-x: auto; }
+/* A table that fits itself to its room (Table with a width or narrow on a column). Its widths come from the columns, never from the
+   rows, so rows that load later move nothing. */
+table.fitted { table-layout: fixed; }
+tr.opens { cursor: pointer; }
+/* The button that opens a row reads as the cell's own text. */
+td .row-open { display: block; height: auto; max-width: 100%; padding: 0; border: 0; background: none; color: inherit; text-align: inherit; white-space: inherit; overflow: hidden; text-overflow: ellipsis; }
+td .row-open:enabled:is(:hover, :active) { background: none; text-decoration: underline; }
+/* Inside the edge: a cell that cuts its text would cut a ring outside it. */
+td :is([data-open]):focus-visible { outline-offset: calc(-1 * var(--reope-focus-ring-width)); }
+.detail-row > td { height: auto; padding-block: var(--reope-space-2); white-space: normal; overflow-wrap: anywhere; }
+tbody tr.detail-row:hover { background: none; }
+/* Two lines to a row, header too: a grid with one set of columns, and each .under cell on a line of its own. */
+table.two-line, table.two-line > * { display: block; }
+table.two-line tr { display: grid; grid-template-columns: var(--columns); align-items: center; border-bottom: 1px solid var(--reope-border); }
+table.two-line > tbody > tr:last-child { border-bottom: 0; }
+table.two-line :is(th, td) { height: auto; min-width: 0; padding-block: var(--reope-space-1); border: 0; }
+table.two-line td.clip { max-width: none; }
+table.two-line .under { grid-column: 1 / -1; }
+table.two-line :is(th, td):not(.under) ~ .under { padding-top: 0; }
 
 .i { width: var(--reope-icon-size-md); height: var(--reope-icon-size-md); flex: none; display: inline-block; background: currentColor; -webkit-mask: var(--src) center / contain no-repeat; mask: var(--src) center / contain no-repeat; }
 .bar { display: flex; align-items: center; gap: var(--reope-space-2); min-height: var(--reope-bar-height); padding: var(--reope-space-1-5) var(--reope-pane-padding); background: var(--reope-surface-raised); color: var(--reope-text); border-bottom: 2px solid var(--reope-title-bar-line); }
@@ -300,7 +322,7 @@ tr.add button.icon { width: var(--reope-control-height); height: var(--reope-con
 
 /* Narrow pane: tighter cells, so short values still fit beside a scrollbar. */
 @media (max-width: 360px) {
-  :not(.flush) > table :is(th, td) { padding-inline: var(--reope-space-1); }
+  :not(.flush, .flush *) > table :is(th, td) { padding-inline: var(--reope-space-1); }
   /* The main button takes the whole row in a narrow docked pane; the others wrap below it (R26-F14). */
   .actions > button.primary { flex: 1 1 100%; }
 }

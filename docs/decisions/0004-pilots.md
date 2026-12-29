@@ -58,7 +58,9 @@ Ten tables also have fields in their cells. `Table` can do that already, through
 
 Dokk's `SortHeader` copies the markup of `Table`'s sortable heading, because the heading is not exported.
 
-**Verdict: System.** Give `Table` a scroll box, a column width, an open row, a row tone and an unfolding row, and export the sortable heading. On paper that covers the 18 tables without an add row. This is not tried yet. The six with an add row can stay hand-written, with the `tr.add` look the system has.
+**Verdict: System.** Give `Table` a scroll box, a column width, an open row, a row tone and an unfolding row, and export the sortable heading. On paper that covers the 18 tables without an add row. The six with an add row can stay hand-written, with the `tr.add` look the system has.
+
+**Built on 2026-12-29**, and tried on Dokk's Logs and Members. Everything but the row tone is in. Most of Dokk's toned rows use a class that has no style, so nothing shows the need yet. `Table` also got a way to leave out rows that cannot be selected, which Members needed. The other 16 tables have not been moved.
 
 ### 2. A table has no narrow form
 
@@ -67,6 +69,8 @@ At 375 px, Dokk's tables scroll sideways and hide the column that matters: the m
 Dokk worked around it by giving two Logs columns zero width. That clashed with the system's rule that unfolds a clipped cell while its row has focus (`tr:focus-within > td.clip`). The hidden cells wrapped one letter per line, and an opened row grew from 32 px to 623 px.
 
 **Verdict: System.** Let a column say how important it is, so the table can drop it or move it under the first column when there is little room. Nobody then needs a zero width. Write a browser test at 360 px.
+
+**Built on 2026-12-29.** There is no fixed breakpoint. The table compares the room it has with the widths of its columns, so it also adapts in a list beside an open item. In Logs, an opened row is 54 px at 375 px wide before and after. Members showed that a column must be able to say how little it can do with: the first try cut every email address to three letters.
 
 ### 3. Loading and failing have no pattern
 
@@ -157,7 +161,7 @@ The pilot has added these to the system. The first group is published, the secon
 ## Proposed order
 
 1. Class names (9). The layer is in, and the ToolMaker pilot confirms it or not.
-2. `Table` with its narrow form (1, 2).
+2. `Table` with its narrow form (1, 2). Done, and in use on two of Dokk's pages.
 3. Loading and failing (3).
 4. Page header, side list groups and menu button (6, 7).
 5. `Confirm` tone, save bar, and the rule for ask or undo (4, 5).
