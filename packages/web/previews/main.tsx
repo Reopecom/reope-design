@@ -249,10 +249,11 @@ const periods = [
   { value: 'all', label: 'All time' },
 ];
 
-/** The one filter panel, with Group by, as on a usage page. Custom shows the dates. */
+/** Two fields in a panel, one filter on the period row with Group by under it, and one field without a panel. */
 function FilterBarStates() {
   const [org, setOrg] = useState('');
   const [period, setPeriod] = useState<string | null>('7d');
+  const [one, setOne] = useState<string | null>('7d');
   const [group, setGroup] = useState(new Set(['Org']));
   const flip = (g: string) => setGroup((s) => { const n = new Set(s); n.has(g) ? n.delete(g) : n.add(g); return n; });
   return (
@@ -265,11 +266,19 @@ function FilterBarStates() {
             <Field label="To"><input type="date" value="2026-12-18" onInput={() => setPeriod(null)} /></Field>
           </div>
         }
-        groupBy={['Org', 'App', 'Event', 'Day'].map((g) => <Checkbox key={g} label={g} checked={group.has(g)} onChange={() => flip(g)} />)}
         actions={<Button icon="download">Export JSON</Button>}>
         <Select label="Org" value={org} onChange={(e) => setOrg(e.currentTarget.value)}><option value="">Any org</option><option value="nordic">Nordic Build</option></Select>
         <Select label="App"><option value="">Any app</option><option>Door ratings</option></Select>
       </FilterBar>
+      <h3>One filter, which applies at once</h3>
+      <FilterBar onApply={() => {}} onClear={() => setOne('7d')} period={{ options: periods, value: one, onChange: setOne }}
+        actions={<Select label="Org"><option value="">Any org</option><option>Nordic Build</option></Select>} />
+      <div class="groupby" role="group" aria-label="Group by">
+        <span aria-hidden="true">Group by</span>
+        {['Org', 'App', 'Event', 'Day'].map((g) => <Checkbox key={g} label={g} checked={group.has(g)} onChange={() => flip(g)} />)}
+      </div>
+      <h3>One field that needs Apply</h3>
+      <FilterBar applyLabel="Show" onApply={() => {}} onClear={() => {}}><Field label="Run id"><input type="search" /></Field></FilterBar>
     </section>
   );
 }

@@ -207,7 +207,7 @@ Dokk's panes closed with a cross without a border, while the crosses that remove
 
 Dokk put a card round every filter bar. A bar with only periods does not need one. With no card at all, the fields ran into the table under them, and two bars on one page looked like one form.
 
-**Verdict: System. Built on 2026-12-29.** The periods stand on the page. `FilterBar` puts the dates, the fields and Group by, now its own `groupBy`, in one panel. In a card the panel has no edge, so there is never a panel in a panel. Two bars on a page get a heading each.
+**Verdict: System. Built on 2026-12-29.** The periods stand on the page. In preview.5, `FilterBar` put the dates, the fields and Group by in one panel. On Dokk's pages that was too much: a wide panel round one select, or round Group by alone, above a chart that Group by does not change. In preview.6 a panel needs two or more fields or the dates, the only filter stands on the period row, and Group by stands above its table. In a card there is no panel. Two bars on a page get a heading each.
 
 ### 17. Nothing said that a row unfolds
 

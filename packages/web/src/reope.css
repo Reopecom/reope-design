@@ -317,8 +317,11 @@ details.steps ul { padding: var(--reope-space-1) 0 0 var(--reope-space-4); color
    width: a size container has no width of its own, so without it a parent that shrinks to fit would collapse the bar. */
 .filterbar { display: grid; gap: var(--reope-space-2); container-type: inline-size; width: 100%; }
 .filter-panel { display: grid; gap: var(--reope-space-2); padding: var(--reope-space-3); border: 1px solid var(--reope-border); border-radius: var(--reope-card-radius); background: var(--reope-surface-raised); box-shadow: var(--reope-shadow-card); }
-.group .filter-panel { padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; } /* no panel inside a panel */
+/* no panel inside a panel, and none round one field */
+.group .filter-panel, .filter-panel:has(> .filters:only-child > .field:first-child + .actions) { padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
 .filterbar > .top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--reope-space-2) var(--reope-space-3); }
+.filterbar > .top .field { display: flex; align-items: center; gap: var(--reope-space-2); } /* the only filter, its label beside it */
+.filterbar > .top .field select { /* px: filter field width */ width: 160px; }
 @container (max-width: 480px) {
   .filters .field { /* px: two to a row on a phone; one left over takes the row */ flex: 1 1 130px; width: auto; min-width: 0; }
   .filters .pair { width: 100%; }

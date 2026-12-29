@@ -215,7 +215,7 @@ test('segmented_wraps_and_marks_the_chosen_one (in a browser)', { skip }, async 
 test('filterbar_has_one_left_edge (in a browser)', { skip }, async () => {
   const field = (l) => `<div class="field"><label>${l}</label><input type="date" aria-label="${l}"></div>`;
   const bar = (w) => `<div style="width: ${w}px; display: flex; flex-direction: column; align-items: flex-start"><form class="filterbar" id="b${w}"><div class="top"><div class="segmented"><button type="button">All time</button></div><div class="actions"><button type="button">Export</button></div></div>`
-    + `<div class="filter-panel"><div class="filters">${field('Org')}${field('App')}<div class="pair">${field('From')}${field('To')}</div><div class="actions"><button>Show</button></div></div><div class="groupby"><span>Group by</span></div></div></form></div>`;
+    + `<div class="filter-panel"><div class="filters">${field('Org')}${field('App')}<div class="pair">${field('From')}${field('To')}</div><div class="actions"><button>Show</button></div></div></div></form></div>`;
   const p = await page(`</head><body>${[1100, 600, 340].map(bar).join('')}</body></html>`, { width: 1200, height: 900 });
   const at = (w, sel) => p.eval(`[...document.querySelectorAll('#b${w} ${sel}')].map((e) => { const r = e.getBoundingClientRect(); return { x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width) }; })`);
   for (const w of [1100, 600, 340]) {
@@ -223,7 +223,6 @@ test('filterbar_has_one_left_edge (in a browser)', { skip }, async () => {
     assert.equal(bar.w, w, 'the bar fills its parent');
     const [panel] = await at(w, '.filter-panel');
     assert.deepEqual([(await at(w, '.segmented button'))[0].x, panel.x, panel.w], [bar.x, bar.x, w], `${w}: the periods and the panel on one left edge`);
-    assert.equal((await at(w, '.groupby span'))[0].x, (await at(w, '.filters .field'))[0].x, `${w}: one left edge in the panel`);
     const [out] = await at(w, '.top > .actions button');
     assert.equal(out.x + out.w, bar.x + bar.w, `${w}: Export at the end of the period row`);
   }
@@ -234,6 +233,21 @@ test('filterbar_has_one_left_edge (in a browser)', { skip }, async () => {
   assert.ok(a.y === b.y && a.w === b.w && a.w > 130, 'two to a row in a narrow bar');
   const [row] = await at(340, '.filters');
   assert.ok(c.w === row.w && d.w === row.w && d.y > c.y, 'and dates at full width');
+  await p.close();
+});
+
+// A panel is for two or more things to fill in: one field has none, and the only filter ends the period row.
+test('one_field_has_no_panel (in a browser)', { skip }, async () => {
+  const field = (l) => `<div class="field"><label>${l}</label><select aria-label="${l}"><option>Any ${'long '.repeat(20)}</option></select></div>`;
+  const row = (fields) => `<div class="filters">${fields}<div class="actions"><button>Show</button></div></div>`;
+  const bar = (id, rows, top = '') => `<form class="filterbar" id="${id}">${top}${rows && `<div class="filter-panel">${rows}</div>`}</form>`;
+  const p = await page(`</head><body>${bar('one', row(field('Id')))}${bar('two', row(field('Org') + field('App')))}`
+    + bar('dates', row(`<div class="pair">${field('From')}${field('To')}</div>`)) + bar('mixed', `<div class="filters"><div class="pair">${field('From')}</div></div>${row(field('Org'))}`)
+    + bar('top', '', `<div class="top"><div class="segmented"><button type="button">All time</button></div><div class="actions">${field('Org')}</div></div>`) + '</body></html>', { width: 900, height: 700 });
+  const edge = (id) => p.eval(`getComputedStyle(document.querySelector('#${id} .filter-panel')).borderTopWidth`);
+  assert.deepEqual([await edge('one'), await edge('two'), await edge('dates'), await edge('mixed')], ['0px', '1px', '1px', '1px']);
+  const only = await p.eval(`(() => { const r = (s) => document.querySelector('#top ' + s).getBoundingClientRect(); const s = r('select'), l = r('label'), b = r('.top'); return { w: s.width, end: Math.round(b.right - s.right), beside: l.right <= s.left && l.top < s.bottom && l.bottom > s.top }; })()`);
+  assert.deepEqual(only, { w: 160, end: 0, beside: true });
   await p.close();
 });
 
