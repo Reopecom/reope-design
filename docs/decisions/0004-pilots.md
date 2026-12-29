@@ -1,0 +1,163 @@
+# 0004: What the pilots taught
+
+Status: draft, 2026-12-29. It covers the Dokk pilot. ToolMaker and MCPTools are added when they have run. The owner has not decided on the verdicts yet.
+
+The question for each lesson is what Dokk had to build or bend by itself, and whether the next tool should have to do the same. How good Dokk looks is a different question, and the Impeccable reviews answer that one.
+
+## How a lesson gets a verdict
+
+| Verdict | When |
+|---|---|
+| **System** | Every web tool meets it (loading, errors, tables), or the system's own part or rule failed |
+| **Wait** | Useful, but only Dokk has needed it. It goes in when a second tool does |
+| **Dokk** | It is about Dokk's own content |
+
+This follows the entry gate in [product-findings.md](../backlog/product-findings.md): a shared part needs two or more products. The exception is a part the system already has that did not work.
+
+## The numbers
+
+Counted in Dokk's `ui/src` at commit 46e180d, with preview.3 of the web package.
+
+| System part | Files in Dokk that use it | What Dokk has beside it |
+|---|---|---|
+| `Table` | 1 | 24 hand-written tables in 17 files |
+| `Confirm` | 0 | Its own confirm on top of `Dialog`, used from 14 files |
+| `Button` | 24 uses | 67 plain `<button>` |
+| `Select` | 9 uses | 19 plain `<select>` |
+| `HelpDrawer`, `Onboarding`, `FirstRunBanner`, `Tabs` | 0 | Nothing |
+
+A plain `<button>` or `<select>` gets the system's look from `reope.css`, so those are not errors. They show that the component gives too little over the plain element.
+
+Dokk's own stylesheet has 472 rules. Sorted by class name, so the shares are approximate:
+
+| Part of the stylesheet | Share |
+|---|---|
+| Things every admin tool needs: tables 20 %, tiles 8 %, page frame and menu 6 %, title row and spacing 6 %, edit in place and save bar 4 %, charts 4 %, detail pane 2 %, hover card 2 % | about 52 % |
+| Dokk's own content: tool wall, conversation, permissions, billing, company context | about 36 % |
+| Small helpers, not sorted | about 11 % |
+| Dead rules left from before the pilot | about 2 % |
+
+So about half of what Dokk styles by itself is work the next web tool would repeat. That share is the number to bring down.
+
+## Lessons for the system
+
+### 1. `Table` fits only plain rows
+
+This is the biggest gap. Dokk's 24 tables need these things, and `Table` has none of them:
+
+| Need | Tables |
+|---|---|
+| A sideways scroll box | 23 |
+| A width or class per column | 18 |
+| A row for adding an item | 6 |
+| A row that opens an item, with `aria-current` | 5 |
+| A tone on a row, such as "not mapped yet" | 5 |
+| A row that unfolds details below it | 3 |
+
+Ten tables also have fields in their cells. `Table` can do that already, through `cell`.
+
+Dokk's `SortHeader` copies the markup of `Table`'s sortable heading, because the heading is not exported.
+
+**Verdict: System.** Give `Table` a scroll box, a column width, an open row, a row tone and an unfolding row, and export the sortable heading. On paper that covers the 18 tables without an add row. This is not tried yet. The six with an add row can stay hand-written, with the `tr.add` look the system has.
+
+### 2. A table has no narrow form
+
+At 375 px, Dokk's tables scroll sideways and hide the column that matters: the message in Logs, the role in Members. A docked Revit pane is just as narrow, so this is not only about phones.
+
+Dokk worked around it by giving two Logs columns zero width. That clashed with the system's rule that unfolds a clipped cell while its row has focus (`tr:focus-within > td.clip`). The hidden cells wrapped one letter per line, and an opened row grew from 32 px to 623 px.
+
+**Verdict: System.** Let a column say how important it is, so the table can drop it or move it under the first column when there is little room. Nobody then needs a zero width. Write a browser test at 360 px.
+
+### 3. Loading and failing have no pattern
+
+20 Dokk files write their own "Loading…", and 27 show errors with a `Message`. When a load fails, Logs says "No logs match" and Apps says "Loading…" for ever. No page has "Try again".
+
+`EmptyState` covers only the third case, where there is nothing to show. The rule for error texts exists in [Content](../manual/06-content-details.md#errors), but no part applies it.
+
+**Verdict: System.** One part that takes the state of a load (loading, failed, empty, ready) and shows only one of them, with "Try again" on a failure.
+
+### 4. `Confirm` asks only about destruction
+
+`Confirm` always has a danger button. Dokk also asks before it saves a price or adds credit, where nothing is destroyed. It also has a button that opens its own question, and a menu entry that does the same (`ConfirmButton`, `ActionMenu`, `DialogButton`).
+
+**Verdict: System.** Add a `tone` to `Confirm`, and a rule for when to ask first and when to offer Undo instead. The manual has an undo rule for Revit and none for the web. **Wait** with the buttons that open a dialog.
+
+### 5. Unsaved edits have no pattern
+
+Dokk has two forms with a save step, and each did it in its own way: one with a sticky bar and a count, one with buttons at the foot. Both now ask before leaving, with Dokk's `LeaveGuard`.
+
+**Verdict: System** for the save bar and the rule. **Wait** with the leave question as code, because it depends on each app's router.
+
+### 6. The page title row and the space under headings
+
+`reope.css` sets heading margins to zero and has no page title row. Dokk wrote its own title row and its own spacing rules, and got them wrong several times: titles inside the card on some pages and above it on others, and dialogs stuck to the top edge because a spacing rule removed their centring margin.
+
+**Verdict: System.** A page header with a title, one line of text and buttons at the end, and one rule for the space after a heading.
+
+### 7. The admin page frame is too thin
+
+The [admin page shell](../manual/05-layout-templates.md#admin-page-shell) is a bar, a side list and the content. Dokk has 11 entries in one flat list. On a phone they wrap to five rows and take 192 px before the page starts. The system's own rule does the same: at 760 px or less the side list goes above the content.
+
+**Verdict: System.** Groups with a heading in the side list, and one menu button when it is narrow.
+
+### 8. Editing a name in place
+
+Dokk's `InlineEdit` is used for orgs, plans, teams and permissions. The reviews found that it ignores Space, loses focus when it closes, and has no label. Each tool that builds its own will repeat these faults.
+
+**Verdict: Wait** for a second tool. It is the first in line when one asks.
+
+### 9. Class names clash
+
+The system's class names are plain words with no prefix. Dokk had `.field`, `.check` and `.detail` before it took the system in. Both sets of rules now hit the same elements, and the result depends on specificity and on the order of the files. `.steps` and `.readonly` exist on both sides too, but do not meet on one element today.
+
+**Verdict: System, before 1.0.** Either give the classes a prefix, or put `reope.css` in a cascade layer so that an app's rule always wins. A layer changes no markup in tools already adopted, but then an app's broad rules, such as Dokk's `th, td`, also win over the system's. This is a decision for the owner, because it is hard to change after 1.0.
+
+### 10. Built, but not used
+
+The help drawer, onboarding and first-run banner are in the package. Dokk uses none of them. The reviews still marked Dokk down for help written for insiders.
+
+**Verdict: open.** Dokk does not show that these parts are wrong, only that nothing led to them. Test them in MCPTools, where the first run matters more, and say in the adoption guide when a web admin needs help and when it does not.
+
+### 11. Rules that were written and not followed
+
+- An error says what happened and what to do next. Dokk shows a status code and `no_text`.
+- An open item lives in the URL. Dokk's open tool and open conversation do not.
+- No card in a card. Dokk's lists do it.
+
+A rule in the manual did not stop these, for a person or for an agent. **Verdict: System.** Put them in the review checklist, and look at which ones a lint can catch in plan 7.
+
+## Lessons that wait or stay in Dokk
+
+| What | Verdict | Why |
+|---|---|---|
+| Tiles for "on" and "off" items, grouped by owner | Wait | Made for plans and teams |
+| Hover card | Wait | Only Dokk is known to have one |
+| Stacked bars per day | Wait | The system has chart styles that Dokk did not use. Look at why when a second tool needs a chart |
+| Copy button, paste icon | Wait | Small |
+| Jump with Ctrl+K | Wait | Dokk does not have it, and no need is shown elsewhere |
+| Overview page per customer | Dokk | Dokk's own content |
+| Audit events as sentences | Dokk | Dokk's own words. The rule "no raw codes" is lesson 11 |
+| Tool wall, conversation, permissions, billing | Dokk | Dokk's own content |
+
+## Already given back
+
+The pilot has added these to the system. The first group is published, the second is on a branch.
+
+- **preview.2:** `Tag`, `Switch`, `FilterBar` and the group-by row, sortable `Table` columns, radio and check items in `Menu`, the list and detail pattern, the `text-subtle` token, icons, and an add-row look.
+- **preview.3, not published:** `Segmented`, a presets row in `FilterBar`, an outline for the open item, and a gap between the buttons at the end of a card's header.
+
+## Proposed order
+
+1. Decide on class names (9). It touches everything else.
+2. `Table` with its narrow form (1, 2).
+3. Loading and failing (3).
+4. Page header, side list groups and menu button (6, 7).
+5. `Confirm` tone, save bar, and the rule for ask or undo (4, 5).
+
+Then move Logs, Members and Company context to the new parts and count again. If Dokk's share of repeated styling does not drop, the parts are wrong. After that, start the next pilot.
+
+## Not checked
+
+- Whether ToolMaker or MCPTools need the parts marked **Wait**. Only Dokk was read.
+- Dark theme, high contrast and screen readers for the gaps above.
+- The estimate for Matrix Tool, which plan 6 takes from the MCPTools pilot.

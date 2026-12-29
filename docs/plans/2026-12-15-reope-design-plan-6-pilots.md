@@ -68,9 +68,9 @@
 
 ### Task 4: Lessons back into the system
 
-**Files (in this repo):** `docs/manual/` sections touched by what the pilots found; `docs/decisions/0003-pilots.md`.
+**Files (in this repo):** `docs/manual/` sections touched by what the pilots found; `docs/decisions/0004-pilots.md`.
 
-- [ ] **Step 4.1: Write `0003-pilots.md`:** what each pilot needed that the system lacked, each with the token, component or doc change it led to, and the Matrix Tool estimate. Include how onboarding worked on each surface, and update the "First run and help" section where a surface needs its own version.
+- [ ] **Step 4.1: Write `0004-pilots.md`:** what each pilot needed that the system lacked, each with the token, component or doc change it led to, and the Matrix Tool estimate. Include how onboarding worked on each surface, and update the "First run and help" section where a surface needs its own version.
 - [ ] **Step 4.2: Add any missing token or component** through plans 2–3's tasks (test first), not locally in a pilot.
 - [ ] **Step 4.3: Commit** `docs: what the pilots taught`.
 
