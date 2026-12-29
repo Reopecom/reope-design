@@ -132,7 +132,13 @@ table.two-line > tbody > tr:last-child { border-bottom: 0; }
 table.two-line :is(th, td) { height: auto; min-width: 0; padding-block: var(--reope-space-1); border: 0; }
 table.two-line td.clip { max-width: none; }
 table.two-line .under { grid-column: 1 / -1; }
-table.two-line :is(th, td):not(.under) ~ .under { padding-top: 0; }
+/* Several values under a row: each has its label beside it, and the header keeps only the labels that sort. */
+table.two-line th.quiet { padding: 0; }
+table.two-line .labelled { display: grid; grid-template-columns: /* px: label column */ 96px minmax(0, 1fr); align-items: baseline; gap: var(--reope-space-2); }
+table.two-line .labelled:empty { display: none; }
+.labelled > .label { color: var(--reope-text-muted); font-size: var(--reope-text-size-sm); white-space: normal; }
+.labelled > .clip { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+table.two-line :is(th, td):not(.under) ~ .under:not(.quiet) { padding-top: 0; }
 
 .i { width: var(--reope-icon-size-md); height: var(--reope-icon-size-md); flex: none; display: inline-block; background: currentColor; -webkit-mask: var(--src) center / contain no-repeat; mask: var(--src) center / contain no-repeat; }
 .bar { display: flex; align-items: center; gap: var(--reope-space-2); min-height: var(--reope-bar-height); padding: var(--reope-space-1-5) var(--reope-pane-padding); background: var(--reope-surface-raised); color: var(--reope-text); border-bottom: 2px solid var(--reope-title-bar-line); }
@@ -263,11 +269,13 @@ details.steps ul { padding: var(--reope-space-1) 0 0 var(--reope-space-4); color
 .side a[aria-current] { background: var(--reope-selection); font-weight: var(--reope-font-weight-semibold); }
 .filters { display: flex; flex-wrap: wrap; gap: var(--reope-space-2) var(--reope-space-3); align-items: end; }
 .filters .field { /* px: filter field width */ width: 160px; }
-/* Filter bar: the one filter panel, every row on one left edge: presets, the fields with Apply and Clear, then Export.
+/* Filter bar: the one filter panel, every row on one left edge: periods with Export at the end, the dates under Custom, then the fields with Apply and Clear.
    width: a size container has no width of its own, so without it a parent that shrinks to fit would collapse the bar. */
 .filterbar { display: grid; gap: var(--reope-space-2); container-type: inline-size; width: 100%; }
+.filterbar > .top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--reope-space-2) var(--reope-space-3); }
 @container (max-width: 480px) {
-  .filters :is(.field, .pair) { width: 100%; }
+  .filters .field { /* px: two to a row on a phone; one left over takes the row */ flex: 1 1 130px; width: auto; min-width: 0; }
+  .filters .pair { width: 100%; }
   .filters .pair { grid-template-columns: minmax(0, 1fr); gap: var(--reope-space-2); }
 }
 /* Group by: a labelled row of check boxes under the filter bar. It applies at once. */

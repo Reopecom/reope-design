@@ -97,6 +97,16 @@ describe('fitColumns', () => {
   it('leaves a table with no narrow columns to scroll', () => expect(fitColumns([col('A', 200), col('B')], 100, 0)).toMatchObject({ under: [], min: 328 }));
 });
 
+it('names each value under the row when there are several', () => {
+  const room = vi.spyOn(Element.prototype, 'clientWidth', 'get').mockReturnValue(200);
+  render(<Table rows={doors} rowId={(d) => d.mark} columns={[columns[0], { ...columns[1], narrow: 'below' }, { header: 'Note', cell: () => '', narrow: 'below' }]} />);
+  const [mark, level, note] = screen.getAllByRole('cell');
+  expect(mark.textContent).toBe(doors[0].mark);
+  expect(level.textContent).toMatch(/^Level./);
+  expect(note.textContent).toBe('');
+  room.mockRestore();
+});
+
 it('shows every column where nothing is laid out, as in a hidden tab or a test', () => {
   render(<Table rows={doors} columns={[columns[0], { ...columns[1], narrow: 'hide' }]} rowId={(d) => d.mark} />);
   expect(screen.getAllByRole('columnheader').map((h) => h.textContent)).toEqual(['Mark', 'Level']);

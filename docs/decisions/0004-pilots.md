@@ -60,7 +60,7 @@ Dokk's `SortHeader` copies the markup of `Table`'s sortable heading, because the
 
 **Verdict: System.** Give `Table` a scroll box, a column width, an open row, a row tone and an unfolding row, and export the sortable heading. On paper that covers the 18 tables without an add row. The six with an add row can stay hand-written, with the `tr.add` look the system has.
 
-**Built on 2026-12-29**, and tried on Dokk's Logs and Members. Everything but the row tone is in. Most of Dokk's toned rows use a class that has no style, so nothing shows the need yet. `Table` also got a way to leave out rows that cannot be selected, which Members needed. The other 16 tables have not been moved.
+**Built on 2026-12-29**, and tried on Dokk's Logs and Members. Everything but the row tone is in. Most of Dokk's toned rows use a class that has no style, so nothing shows the need yet. `Table` also got a way to leave out rows that cannot be selected, which Members needed. The other 16 tables without an add row moved the same day, and Dokk's own copy of the sortable heading is gone. Six tables with an add row are still written by hand. On a phone, two of them hide their last columns outside the screen.
 
 ### 2. A table has no narrow form
 
@@ -70,7 +70,7 @@ Dokk worked around it by giving two Logs columns zero width. That clashed with t
 
 **Verdict: System.** Let a column say how important it is, so the table can drop it or move it under the first column when there is little room. Nobody then needs a zero width. Write a browser test at 360 px.
 
-**Built on 2026-12-29.** There is no fixed breakpoint. The table compares the room it has with the widths of its columns, so it also adapts in a list beside an open item. In Logs, an opened row is 54 px at 375 px wide before and after. Members showed that a column must be able to say how little it can do with: the first try cut every email address to three letters.
+**Built on 2026-12-29.** There is no fixed breakpoint. The table compares the room it has with the widths of its columns, so it also adapts in a list beside an open item. In Logs, an opened row is 54 px at 375 px wide before and after. Members showed that a column must be able to say how little it can do with: the first try cut every email address to three letters. The 16 others showed that several values under one row need their labels beside them: a stack of headings at the top of the table did not say which value was which.
 
 ### 3. Loading and failing have no pattern
 
@@ -138,6 +138,14 @@ The help drawer, onboarding and first-run banner are in the package. Dokk uses n
 
 A rule in the manual did not stop these, for a person or for an agent. **Verdict: System.** Put them in the review checklist, and look at which ones a lint can catch in plan 7.
 
+### 12. The filter panel showed everything at once
+
+`FilterBar` was one panel with one look, and still too much of it. The date fields always took room, although a period button had already set them. On Operator activity the only real filter, Action, stood between the dates. Logs and an org's Usage had four rows.
+
+**Verdict: System. Built on 2026-12-29.** The bar now takes the periods and the dates itself, and shows the dates only under a last period, Custom. Export stands at the end of the period row. At 1280 px the panel in Logs went from 177 to 85 px, and an org's Usage from 121 to 28 px, with the group-by row under it as before. All eight pages with periods use it.
+
+Group by stays a row of its own. It changes the columns of the table, not which rows count.
+
 ## Lessons that wait or stay in Dokk
 
 | What | Verdict | Why |
@@ -156,12 +164,12 @@ A rule in the manual did not stop these, for a person or for an agent. **Verdict
 The pilot has added these to the system. The first group is published, the second is on a branch.
 
 - **preview.2:** `Tag`, `Switch`, `FilterBar` and the group-by row, sortable `Table` columns, radio and check items in `Menu`, the list and detail pattern, the `text-subtle` token, icons, and an add-row look.
-- **preview.3, not published:** `Segmented`, a presets row in `FilterBar`, an outline for the open item, and a gap between the buttons at the end of a card's header.
+- **preview.3, not published:** `Segmented`, periods and dates in `FilterBar`, a `Table` that fits its room and opens rows, an outline for the open item, and a gap between the buttons at the end of a card's header.
 
 ## Proposed order
 
 1. Class names (9). The layer is in, and the ToolMaker pilot confirms it or not.
-2. `Table` with its narrow form (1, 2). Done, and in use on two of Dokk's pages.
+2. `Table` with its narrow form (1, 2). Done, and in use for all of Dokk's tables without an add row. The filter panel (12) went with it.
 3. Loading and failing (3).
 4. Page header, side list groups and menu button (6, 7).
 5. `Confirm` tone, save bar, and the rule for ask or undo (4, 5).

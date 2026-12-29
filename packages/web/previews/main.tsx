@@ -199,7 +199,7 @@ const periods = [
   { value: 'all', label: 'All time' },
 ];
 
-/** The one filter panel, with a group-by row under it, over a table, as on a usage page. Show with other dates leaves no period chosen. */
+/** The one filter panel, with a group-by row under it, over a table, as on a usage page. Custom shows the dates. */
 function FilterBarStates() {
   const [org, setOrg] = useState('');
   const [period, setPeriod] = useState<string | null>('7d');
@@ -207,15 +207,17 @@ function FilterBarStates() {
   const flip = (g: string) => setGroup((s) => { const n = new Set(s); n.has(g) ? n.delete(g) : n.add(g); return n; });
   return (
     <section class="group stack">
-      <FilterBar onApply={() => setPeriod(null)} onClear={() => { setOrg(''); setPeriod('7d'); }} applyLabel="Show"
-        presets={<Segmented label="Period" options={periods} value={period} onChange={setPeriod} />}
+      <FilterBar onApply={() => {}} onClear={() => { setOrg(''); setPeriod('7d'); }} applyLabel="Show"
+        period={{ options: periods, value: period, onChange: setPeriod }}
+        dates={
+          <div class="pair">
+            <Field label="From"><input type="date" value="2026-12-11" onInput={() => setPeriod(null)} /></Field>
+            <Field label="To"><input type="date" value="2026-12-18" onInput={() => setPeriod(null)} /></Field>
+          </div>
+        }
         actions={<Button icon="download">Export JSON</Button>}>
         <Select label="Org" value={org} onChange={(e) => setOrg(e.currentTarget.value)}><option value="">Any org</option><option value="nordic">Nordic Build</option></Select>
         <Select label="App"><option value="">Any app</option><option>Door ratings</option></Select>
-        <div class="pair">
-          <Field label="From"><input type="date" value="2026-12-11" /></Field>
-          <Field label="To"><input type="date" value="2026-12-18" /></Field>
-        </div>
       </FilterBar>
       <div class="groupby" role="group" aria-labelledby="groupby-label">
         <span id="groupby-label">Group by</span>

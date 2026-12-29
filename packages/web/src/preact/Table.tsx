@@ -25,7 +25,7 @@ export type Column<T> = {
 export type Sort = { key: string; dir: 'asc' | 'desc' };
 
 export type TableProps<T> = {
-  rows: T[];
+  rows: readonly T[];
   columns: Column<T>[];
   rowId(row: T): string;
   /** What a row's check box is called, when the id is not for people. */
@@ -108,10 +108,12 @@ export function Table<T>({ rows, columns, rowId, rowLabel = rowId, selectable = 
   const { inline, under, min } = fitColumns(columns, fitted ? room : Infinity, selectable ? PICK : 0);
   const shown = [...inline, ...under];
   const two = under.length > 0;
+  // One value under the row is named by the header. Several need their names beside them.
+  const labelled = under.length > 1;
   // On two lines a row is a grid, which some browsers no longer read as a table without the roles.
   const role = (name: string) => (two ? name : undefined) as 'row';
-  // One column has to take what is left: one without a width, or else the last.
-  const last = inline.some((c) => !c.width) ? undefined : inline.at(-1);
+  // One column has to take what is left: one without a width, or else the last that is not just buttons.
+  const last = inline.some((c) => !c.width) ? undefined : [...inline].reverse().find((c) => !c.hideHeader);
   const track = (c: Column<T>) => (c.width && c !== last ? `${c.width}px` : 'minmax(0, 1fr)');
   const style = two ? { '--columns': [...(selectable ? [`${PICK}px`] : []), ...inline.map(track)].join(' ') } : fitted ? { minWidth: `${min}px` } : undefined;
   const cls = (...names: (string | false | undefined)[]) => names.filter(Boolean).join(' ') || undefined;
@@ -134,6 +136,8 @@ export function Table<T>({ rows, columns, rowId, rowLabel = rowId, selectable = 
   // The row passes its click on to its first cell's link or button; its other controls keep theirs.
   const open = (e: MouseEvent) => {
     if ((e.target as Element).closest('a, button, input, select, textarea, label, dialog, [popover]')) return;
+    // Dragging over a value to copy it is not a click on the row.
+    if (getSelection()?.toString()) return;
     (e.currentTarget as Element).querySelector<HTMLElement>('[data-open]')?.click();
   };
 
@@ -149,8 +153,9 @@ export function Table<T>({ rows, columns, rowId, rowLabel = rowId, selectable = 
           )}
           {shown.map((c) => {
             const key = c.key ?? c.header, line = under.includes(c) && 'under';
+            const quiet = c.hideHeader || (labelled && !!line);
             if (c.sortable) return <SortHeader key={key} label={c.header} num={c.num} class={line || undefined} sorted={sort?.key === key ? sort.dir : undefined} onSort={() => onSort?.(key)} />;
-            return <th key={key} scope="col" class={cls(c.num && 'num', line)} role={role('columnheader')}>{c.hideHeader ? <span class="sr-only">{c.header}</span> : c.header}</th>;
+            return <th key={key} scope="col" class={cls(c.num && 'num', line, line && quiet && 'quiet')} role={role('columnheader')}>{quiet ? <span class="sr-only">{c.header}</span> : c.header}</th>;
           })}
         </tr>
       </thead>
@@ -163,8 +168,9 @@ export function Table<T>({ rows, columns, rowId, rowLabel = rowId, selectable = 
               <tr class={cls(sel.has(id) && !!selectable && 'selected', opens && 'opens')} aria-current={current === id ? 'true' : undefined} role={role('row')} onClick={opens ? open : undefined}>
                 {selectable && <td class="pick" role={role('cell')}>{canSelect(row) && <input type="checkbox" aria-label={`Select ${rowLabel(row)}`} checked={sel.has(id)} onClick={() => toggle(id)} />}</td>}
                 {shown.map((c) => {
-                  const content = c.cell(row);
-                  return <td key={c.key ?? c.header} class={cls(c.num && 'num', c.clip && 'clip', under.includes(c) && 'under')} title={c.clip && typeof content === 'string' ? content : undefined} role={role('cell')}>{cell(row, c, content)}</td>;
+                  const content = c.cell(row), line = under.includes(c);
+                  if (line && labelled) return <td key={c.key ?? c.header} class="under labelled" role={role('cell')}>{content || content === 0 ? <><span class="label">{c.header}</span><div class={c.clip ? 'clip' : undefined} title={c.clip && typeof content === 'string' ? content : undefined}>{content}</div></> : null}</td>;
+                  return <td key={c.key ?? c.header} class={cls(c.num && 'num', c.clip && 'clip', line && 'under')} title={c.clip && typeof content === 'string' ? content : undefined} role={role('cell')}>{cell(row, c, content)}</td>;
                 })}
               </tr>
               {more && <tr class="detail-row" role={role('row')}><td class="under" colSpan={shown.length + (selectable ? 1 : 0)} role={role('cell')}>{more}</td></tr>}

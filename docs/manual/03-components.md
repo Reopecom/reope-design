@@ -174,7 +174,7 @@ In WPF, a check box column is a `DataGridTemplateColumn` that holds a `CheckBox`
 **Fitting its room.** Give the columns a `width` in px, and the table keeps its columns in place while rows load. Then say what may give way when there is little room, as in a docked pane, on a phone or in a list beside an open item:
 
 - `narrow: 'hide'` columns go first, one by one, the last one first. What a hidden column says must be in the row's detail or in the open item.
-- `narrow: 'below'` columns then move to a second line under the row. Use it for the value people came for, such as a message or a role.
+- `narrow: 'below'` columns then move to a second line under the row. Use it for the value people came for, such as a message or a role. When there are several, each gets a line with its label beside it.
 - `min` is the least px a column without a width can do with. It is 128 when left out. Set it for long values, such as an email address.
 - When the columns still do not fit, the table scrolls sideways.
 
@@ -234,32 +234,32 @@ In WPF, a check box column is a `DataGridTemplateColumn` that holds a `CheckBox`
 
 The filter bar is the one filter panel. Every filter panel in every product uses it, so filters look and work the same on every page.
 
-Anatomy: a form above the table it filters, with up to three rows. Every row starts at the same left edge.
+Anatomy: a form above the table it filters. It has two rows, and a third only while people set their own dates. Every row starts at the same left edge.
 
-1. **Presets**, optional: a [Segmented](#segmented) with named periods ("Last 7 days"), above the date fields it sets. Periods always go in the `presets` slot.
-2. **Fields**, which wrap, then **Apply** (a secondary button at its normal width, named for what it does, such as "Show") and **Clear** (a subtle button) beside them, lined up with the bottom of the fields. The fields are ordinary `Field` and `Select` controls, 160 px wide. In a bar of 480 px or less they take the full width.
-3. **Actions**, optional: what works on the filtered result, such as Export. A control that sets a filter never goes here.
+1. **Periods and actions.** `period` takes the named periods ("Last 7 days") and draws them as a [Segmented](#segmented). `actions` is at the end of the row, for what works on the filtered result, such as Export. A control that sets a filter never goes there.
+2. **Dates**, only under Custom. Give the From and To fields in `dates`, in a `<div class="pair">`. The bar then adds a last period, **Custom**, which shows them.
+3. **Fields**, which wrap, then **Apply** (a secondary button at its normal width, named for what it does, such as "Show") and **Clear** (a subtle button) beside them, lined up with the bottom of the fields. The fields are ordinary `Field` and `Select` controls, 160 px wide. In a bar of 480 px or less they stand two to a row.
 
-From and To go in a `<div class="pair">`, so they wrap to the next row together.
+A bar with only periods has one row. Apply and Clear come with the dates.
 
-Behaviour: the filters apply when people press Apply or Enter in a field, not on every change. A preset applies at once and fills in the dates. When people apply their own dates, no preset is chosen (`value={null}`). Clear empties every field and applies. A select's empty choice is `value=""` ("Any org").
+Behaviour: the fields apply when people press Apply or Enter, not on every change. A named period applies at once, fills in the dates and hides them. When the dates are people's own, pass `value: null`, and the bar shows Custom. When the page can show everything, offer "All time", so one period is always chosen. Clear empties every field, goes back to the first period and applies. A select's empty choice is `value=""` ("Any org").
 
 - Do: put every filter for a table in its filter bar, and say in the title or a count what the table shows ("42 runs").
-- Don't: filter from a column header, put Apply under the fields, stretch it to the row's width, or push a row to the right edge.
+- Don't: filter from a column header, put dates among the other fields, put Apply under the fields, or stretch it to the row's width.
 
 ```tsx
 <FilterBar onApply={load} onClear={clear} applyLabel="Show"
-  presets={<Segmented label="Period" options={periods} value={period} onChange={choosePeriod} />}
-  actions={<Button icon="download" onClick={exportJson}>Export JSON</Button>}>
-  <Select label="Org" value={org} onChange={(e) => setOrg(e.currentTarget.value)}><option value="">Any org</option>{orgOptions}</Select>
-  <div class="pair">
+  period={{ options: periods, value: period, onChange: choosePeriod }}
+  dates={<div class="pair">
     <Field label="From"><input type="date" value={from} onInput={(e) => setFrom(e.currentTarget.value)} /></Field>
     <Field label="To"><input type="date" value={to} onInput={(e) => setTo(e.currentTarget.value)} /></Field>
-  </div>
+  </div>}
+  actions={<Button icon="download" onClick={exportJson}>Export JSON</Button>}>
+  <Select label="Org" value={org} onChange={(e) => setOrg(e.currentTarget.value)}><option value="">Any org</option>{orgOptions}</Select>
 </FilterBar>
 ```
 
-**Group by.** When the rows can be grouped, a labelled row of check boxes sits under the filter bar. It applies at once, and each ticked box adds a grouping column in the order shown. It is a `group` named by its label:
+**Group by.** It belongs to the table, not to the filters, because it changes the columns and not which rows count. When the rows can be grouped, a labelled row of check boxes sits under the filter bar. It applies at once, and each ticked box adds a grouping column in the order shown. It is a `group` named by its label:
 
 ```tsx
 <div class="groupby" role="group" aria-labelledby="groupby">
