@@ -256,17 +256,17 @@ In WPF, a check box column is a `DataGridTemplateColumn` that holds a `CheckBox`
 
 ### Filter bar
 
-The filter bar is the one filter panel. Every filter panel in every product uses it, so filters look and work the same on every page.
+Every filter in every product uses the filter bar, so filters look and work the same on every page.
 
-Anatomy: a form above the table it filters. The periods stand on the page. What people fill in stands in one panel under them: the dates, the fields and Group by. In a card (`group`) the panel has no edge of its own. When a page has two filter bars, give each a heading.
+Anatomy: a form above the table it filters. The periods stand on the page. What people fill in stands under them. Two or more fields, or the dates, share a panel. One field has no panel, and in a card (`group`) there is none either. When a page has two filter bars, give each a heading.
 
-1. **Periods and actions.** `period` takes the named periods ("Last 7 days") and draws them as a [Segmented](#segmented). `actions` is at the end of the row, for what works on the filtered result, such as Export. A control that sets a filter never goes there.
+1. **Periods and actions.** `period` takes the named periods ("Last 7 days") and draws them as a [Segmented](#segmented). `actions` is at the end of the row, for what works on the filtered result, such as Export. When the table has only one filter and it is a `Select`, that goes here too, and applies at once.
 2. **Dates**, only under Custom. Give the From and To fields in `dates`, in a `<div class="pair">`. The bar then adds a last period, **Custom**, which shows them.
-3. **Fields**, which wrap, then **Apply** (a secondary button at its normal width, named for what it does, such as "Show") and **Clear** (a subtle button) beside them, lined up with the bottom of the fields. The fields are ordinary `Field` and `Select` controls, 160 px wide. In a bar of 480 px or less they stand two to a row.
+3. **Fields**, which wrap, then **Apply** (a secondary button at its normal width, named for what it does, such as "Show") and **Clear** (a subtle button) beside them, lined up with the bottom of the fields. The fields are ordinary `Field` and `Select` controls, 160 px wide. In a bar of 480 px or less they stand two to a row. Use them for two or more filters, or for one that people type in.
 
 A bar with only periods has no panel. Apply and Clear come with the dates.
 
-Behaviour: the fields apply when people press Apply or Enter, not on every change. A named period applies at once, fills in the dates and hides them. When the dates are people's own, pass `value: null`, and the bar shows Custom. When the page can show everything, offer "All time", so one period is always chosen. Clear empties every field, goes back to the first period and applies. A select's empty choice is `value=""` ("Any org").
+Behaviour: the fields apply when people press Apply or Enter, not on every change. The only filter on the period row applies at once, like a period, so an answer to an older choice must not replace a newer one. A named period applies at once, fills in the dates and hides them. When the dates are people's own, pass `value: null`, and the bar shows Custom. When the page can show everything, offer "All time", so one period is always chosen. Clear empties every field, goes back to the first period and applies. A select's empty choice is `value=""` ("Any org").
 
 - Do: put every filter for a table in its filter bar, and say in the title or a count what the table shows ("42 runs").
 - Don't: filter from a column header, put dates among the other fields, put Apply under the fields, or stretch it to the row's width.
@@ -278,16 +278,28 @@ Behaviour: the fields apply when people press Apply or Enter, not on every chang
     <Field label="From"><input type="date" value={from} onInput={(e) => setFrom(e.currentTarget.value)} /></Field>
     <Field label="To"><input type="date" value={to} onInput={(e) => setTo(e.currentTarget.value)} /></Field>
   </div>}
-  groupBy={<>
-    <Checkbox label="Org" checked={by.has('org')} onChange={() => flip('org')} />
-    <Checkbox label="App" checked={by.has('app')} onChange={() => flip('app')} />
-  </>}
   actions={<Button icon="download" onClick={exportJson}>Export JSON</Button>}>
   <Select label="Org" value={org} onChange={(e) => setOrg(e.currentTarget.value)}><option value="">Any org</option>{orgOptions}</Select>
+  <Select label="App" value={app} onChange={(e) => setApp(e.currentTarget.value)}><option value="">Any app</option>{appOptions}</Select>
 </FilterBar>
 ```
 
-**Group by.** When the rows can be grouped, give a `Checkbox` for each column in `groupBy`. They are the last row in the panel, after Apply and Clear, because they change the columns and not which rows count. A box applies at once, and each ticked one adds a grouping column in the order shown.
+With one filter:
+
+```tsx
+<FilterBar onApply={load} onClear={clear} period={{ options: periods, value: period, onChange: choosePeriod }}
+  actions={<Select label="Org" value={org} onChange={(e) => chooseOrg(e.currentTarget.value)}><option value="">Any org</option>{orgOptions}</Select>} />
+```
+
+**Group by.** It belongs to the table and not to the filters, because it changes the columns and not which rows count. When the rows can be grouped, a labelled row of check boxes stands right above the table, under any chart it does not change. A box applies at once, and each ticked one adds a grouping column in the order shown. It is a `group` named by its label:
+
+```tsx
+<div class="groupby" role="group" aria-labelledby="groupby">
+  <span id="groupby">Group by</span>
+  <Checkbox label="Org" checked={by.has('org')} onChange={() => flip('org')} />
+  <Checkbox label="App" checked={by.has('app')} onChange={() => flip('app')} />
+</div>
+```
 
 ### Tree
 

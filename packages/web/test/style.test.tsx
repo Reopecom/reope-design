@@ -17,7 +17,7 @@ it('no_component_sets_style', () => {
       <Table rows={[{ id: 'a' }]} columns={[{ header: 'Id', cell: (r: { id: string }) => r.id }]} rowId={(r) => r.id} selectable />
       <Tabs label="Tabs" tabs={[{ id: 'a', label: 'A', panel: 'A' }]} />
       <Message tone="info">Info</Message>
-      <FilterBar onApply={() => {}} onClear={() => {}} actions={<Button>Export</Button>} groupBy={<Checkbox label="App" />}><Select label="Org"><option value="">Any</option></Select></FilterBar>
+      <FilterBar onApply={() => {}} onClear={() => {}} actions={<Button>Export</Button>}><Select label="Org"><option value="">Any</option></Select></FilterBar>
       <Info about="Permissions">Text</Info>
       <Tag status="danger" onRemove={() => {}} removeLabel="Remove">Error</Tag>
       <Load what="the levels" value={null} error="No answer." onRetry={() => {}}>{() => null}</Load>
