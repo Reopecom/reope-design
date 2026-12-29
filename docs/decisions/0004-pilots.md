@@ -60,7 +60,7 @@ Dokk's `SortHeader` copies the markup of `Table`'s sortable heading, because the
 
 **Verdict: System.** Give `Table` a scroll box, a column width, an open row, a row tone and an unfolding row, and export the sortable heading. On paper that covers the 18 tables without an add row. The six with an add row can stay hand-written, with the `tr.add` look the system has.
 
-**Built on 2026-12-29**, and tried on Dokk's Logs and Members. Everything but the row tone is in. Most of Dokk's toned rows use a class that has no style, so nothing shows the need yet. `Table` also got a way to leave out rows that cannot be selected, which Members needed. The other 16 tables without an add row moved the same day, and Dokk's own copy of the sortable heading is gone. Six tables with an add row are still written by hand. On a phone, two of them hide their last columns outside the screen.
+**Built on 2026-12-29**, and tried on Dokk's Logs and Members. Everything but the row tone is in. Most of Dokk's toned rows use a class that has no style, so nothing shows the need yet. `Table` also got a way to leave out rows that cannot be selected, which Members needed. The other 16 tables without an add row moved the same day, and Dokk's own copy of the sortable heading is gone. Six tables with an add row are still written by hand. On a phone, three of them hide their last columns outside the screen.
 
 ### 2. A table has no narrow form
 
