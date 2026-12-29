@@ -171,17 +171,20 @@ test('split_fills_a_parent_that_shrinks_to_fit (in a browser)', { skip }, async 
 });
 
 // The open item has one mark, for a table row and a card in a list: the tint and a line all the way round, which moves nothing
-// and stays in high contrast.
+// and stays in high contrast. A table row is bold instead, and gets the line only in high contrast.
 test('open_item_has_an_outline (in a browser)', { skip }, async () => {
   const list = (id, open) => `<div id="${id}"><table><tbody><tr class="item"${open}><td>Door ratings</td></tr></tbody></table><ul><li class="item"${open}>Team</li><li class="group item"${open}>Team</li></ul></div>`;
   for (const forcedColors of [false, true]) {
     const p = await page(`</head><body>${list('open', ' aria-current="true"')}${list('rest', '')}</body></html>`, { forcedColors });
-    const items = (id) => p.eval(`[...document.querySelectorAll('#${id} .item')].map((e) => { const s = getComputedStyle(e), r = e.getBoundingClientRect(); return { line: s.outlineStyle, inside: parseFloat(s.outlineOffset) === -parseFloat(s.outlineWidth), bg: s.backgroundColor, size: [r.width, r.height] }; })`);
+    const items = (id) => p.eval(`[...document.querySelectorAll('#${id} .item')].map((e) => { const s = getComputedStyle(e), r = e.getBoundingClientRect(); return { line: s.outlineStyle, inside: parseFloat(s.outlineOffset) === -parseFloat(s.outlineWidth), bg: s.backgroundColor, bold: getComputedStyle(e.querySelector('td') ?? e).fontWeight, size: [r.width, r.height] }; })`);
     const open = await items('open'), rest = await items('rest');
     assert.equal(open.length, 3);
     for (const [i, o] of open.entries()) {
-      assert.ok(o.line === 'solid' && o.inside, `item ${i} has a line inside its edge (forced colours ${forcedColors})`);
-      assert.deepEqual(o.size, rest[i].size, 'and keeps its size');
+      const row = i === 0;
+      if (row) assert.ok(o.bold > rest[i].bold, 'an open row is bold');
+      if (row && !forcedColors) assert.equal(o.line, 'none', 'and has no line');
+      else assert.ok(o.line === 'solid' && o.inside, `item ${i} has a line inside its edge (forced colours ${forcedColors})`);
+      assert.deepEqual(row ? o.size[1] : o.size, row ? rest[i].size[1] : rest[i].size, 'and keeps its size');
       if (!forcedColors) assert.notEqual(o.bg, rest[i].bg, 'and the tint');
     }
     await p.close();

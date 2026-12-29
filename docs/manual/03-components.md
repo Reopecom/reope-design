@@ -176,6 +176,7 @@ In WPF, a check box column is a `DataGridTemplateColumn` that holds a `CheckBox`
 - `narrow: 'hide'` columns go first, one by one, the last one first. What a hidden column says must be in the row's detail or in the open item.
 - `narrow: 'below'` columns then move to a second line under the row. Use it for the value people came for, such as a message or a role. When there are several, each gets a line with its label beside it.
 - `min` is the least px a column without a width can do with. It is 128 when left out. Set it for long values, such as an email address.
+- Give a `width` only to values of a known length, such as a date or a count. Leave it out, and use `clip`, for every value that can grow, such as a name or a version. Those columns share the room that is left, and a long value ends in "…" instead of running into the next column.
 - When the columns still do not fit, the table scrolls sideways.
 
 **Rows that open.** With `onOpen`, a click anywhere on a row opens it, and its first cell is a button for the keyboard. With `href` as well, the first cell is a link, so the item can open in a new tab. `current` marks the row whose item is open. To unfold a row in place, return its content from `detail`. The first column is what opens the row, so never hide it.

@@ -347,7 +347,9 @@ details.steps ul { padding: var(--reope-space-1) 0 0 var(--reope-space-4); color
 /* The open item, a table row or a card in a list: an ink line all the way round as well as the tint, so the tint is never the
    only cue. An outline inside the edge moves nothing; a focused card keeps its focus ring instead. */
 :is(tbody tr, li, .group)[aria-current="true"] { background: var(--reope-selection); }
-:is(tbody tr, li, .group)[aria-current="true"]:not(:focus-visible) { outline: 1px solid var(--reope-text); outline-offset: -1px; }
+/* A row is square inside its rounded card, so it says it is open in bold, like the side list. An item with its own corners keeps the line. */
+tbody tr[aria-current="true"] > td:is(:first-child:not(.pick), .pick + td) { font-weight: var(--reope-font-weight-semibold); }
+:is(li, .group)[aria-current="true"]:not(:focus-visible) { outline: 1px solid var(--reope-text); outline-offset: -1px; }
 @container (max-width: 760px) {
   .split > :not(.detail) { display: none; }
   .split > .detail { grid-column: 1 / -1; position: static; max-height: none; overflow: visible; }

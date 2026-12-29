@@ -162,7 +162,7 @@ The help drawer, onboarding and first-run banner are in the package. Dokk uses n
 
 ### 11. Rules that were written and not followed
 
-- An error says what happened and what to do next. Dokk shows a status code and `no_text`.
+- An error says what happened and what to do next. Dokk shows a status code. (`no_text`, named here before, came from test data: ToolMaker sends whole sentences.)
 - An open item lives in the URL. Dokk's open tool and open conversation do not.
 - No card in a card. Dokk's lists do it.
 
@@ -185,12 +185,27 @@ No lint is written yet, and Dokk does not follow all of these rules yet.
 
 Group by stays a row of its own. It changes the columns of the table, not which rows count.
 
+### 13. The open row had a square line inside a rounded card
+
+The open item had a line all the way round. On a card it follows the corners. On a table row it is a hard box, and the owner of Dokk read it as a mistake.
+
+**Verdict: System. Built on 2026-12-29.** An open row now shows its first cell in semibold with the tint, like the open page in the side list. Cards keep the line, and high contrast keeps it for both.
+
+### 14. A long version ran into the next column
+
+Dokk gave its Version column a fixed width, and a beta version is longer than that.
+
+**Verdict: System, as a rule.** `Table` already shares the room between columns with no width. The manual now says to give a width only to values of a known length.
+
 ## Lessons that wait or stay in Dokk
 
 | What | Verdict | Why |
 |---|---|---|
 | Tiles for "on" and "off" items, grouped by owner | Wait | Made for plans and teams |
 | Hover card | Wait | Only Dokk is known to have one |
+| An "i" button with a tooltip that also opens on keyboard focus | Wait | Dokk uses it for permissions. The strongest candidate here: any settings page has words to explain |
+| A line of explanation under a `Switch` | Wait | Dokk's team settings. In the system it could be tied to the switch for screen readers, which Dokk's own line is not |
+| "Add …" button that opens a searchable list | Wait | Made for the members and apps of a team |
 | Stacked bars per day | Wait | The system has chart styles that Dokk did not use. Look at why when a second tool needs a chart |
 | Copy button, paste icon | Wait | Small |
 | `useRead`, the hook that runs a read and keeps its error and its retry | Wait | Every page in Dokk uses it with `Load`. Move it when a second tool writes the same |
