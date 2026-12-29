@@ -63,8 +63,8 @@ export type TableProps<T> = {
   empty?: ComponentChildren;
 };
 
-/** px: the default `min`, and the check box column. */
-const FLEX = 128, PICK = 36;
+/** px: the default `min`, the check box column, and the chevron of a row that unfolds. */
+const FLEX = 128, PICK = 36, CHEVRON = 18;
 
 /** The columns that fit in `room` px: those in the row, those on the line under it, and the row's least width. */
 export function fitColumns<T>(columns: Column<T>[], room: number, extra: number) {
@@ -95,7 +95,12 @@ function SortHeader({ label, sorted, num, class: cls, onSort }: { label: string;
  *  With a `width` or `narrow` on a column, the table keeps its column widths, fits itself to its room and scrolls when it cannot. */
 export function Table<T>({ rows, columns: given, rowId, rowLabel = rowId, selectable = false, selected, onSelect, count = true, sort, onSort, onOpen, href, current, detail, add, empty }: TableProps<T>) {
   const form = useId();
-  const columns = add ? given.map((c) => (c.add && c.narrow === 'hide' ? { ...c, narrow: 'below' as const } : c)) : given;
+  const unfolds = !!detail && !!onOpen && !href;
+  const columns = given.map((c, i) => ({
+    ...c,
+    narrow: c.add && add && c.narrow === 'hide' ? 'below' as const : c.narrow,
+    width: c.width && unfolds && i === 0 ? c.width + CHEVRON : c.width,
+  }));
   const [own, setOwn] = useState<Set<string>>(() => new Set());
   const sel = selected ?? own;
   const set = (ids: Set<string>) => { setOwn(ids); onSelect?.(ids); };

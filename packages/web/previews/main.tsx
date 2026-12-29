@@ -2,7 +2,7 @@
 // ReopePreviews.show('<Name>'); ?density=compact switches density. The ToolMaker mockup is in toolmaker.tsx.
 import { render, type ComponentChildren } from 'preact';
 import { useState } from 'preact/hooks';
-import { Button, Checkbox, Confirm, Dialog, EmptyState, Field, FilterBar, FirstRunBanner, HelpDrawer, Icon, Load, Menu, Message, Onboarding, PageHeader, SaveBar, Segmented, Select, SideNav, Switch, Table, Tabs, Tag, type Sort, type Step, Undo } from '../src/preact';
+import { Button, Checkbox, Confirm, Dialog, EmptyState, Field, FilterBar, FirstRunBanner, HelpDrawer, Icon, Info, Load, Menu, Message, Onboarding, PageHeader, SaveBar, Segmented, Select, SideNav, Switch, Table, Tabs, Tag, type Sort, type Step, Undo } from '../src/preact';
 import icons from '../src/icons.json';
 
 export { toolmaker } from './toolmaker';
@@ -249,14 +249,14 @@ const periods = [
   { value: 'all', label: 'All time' },
 ];
 
-/** The one filter panel, with a group-by row under it, over a table, as on a usage page. Custom shows the dates. */
+/** The one filter panel, with Group by, as on a usage page. Custom shows the dates. */
 function FilterBarStates() {
   const [org, setOrg] = useState('');
   const [period, setPeriod] = useState<string | null>('7d');
   const [group, setGroup] = useState(new Set(['Org']));
   const flip = (g: string) => setGroup((s) => { const n = new Set(s); n.has(g) ? n.delete(g) : n.add(g); return n; });
   return (
-    <section class="group stack">
+    <section class="stack">
       <FilterBar onApply={() => {}} onClear={() => { setOrg(''); setPeriod('7d'); }} applyLabel="Show"
         period={{ options: periods, value: period, onChange: setPeriod }}
         dates={
@@ -265,14 +265,11 @@ function FilterBarStates() {
             <Field label="To"><input type="date" value="2026-12-18" onInput={() => setPeriod(null)} /></Field>
           </div>
         }
+        groupBy={['Org', 'App', 'Event', 'Day'].map((g) => <Checkbox key={g} label={g} checked={group.has(g)} onChange={() => flip(g)} />)}
         actions={<Button icon="download">Export JSON</Button>}>
         <Select label="Org" value={org} onChange={(e) => setOrg(e.currentTarget.value)}><option value="">Any org</option><option value="nordic">Nordic Build</option></Select>
         <Select label="App"><option value="">Any app</option><option>Door ratings</option></Select>
       </FilterBar>
-      <div class="groupby" role="group" aria-labelledby="groupby-label">
-        <span id="groupby-label">Group by</span>
-        {['Org', 'App', 'Event', 'Day'].map((g) => <Checkbox key={g} label={g} checked={group.has(g)} onChange={() => flip(g)} />)}
-      </div>
     </section>
   );
 }
@@ -476,6 +473,14 @@ const previews: Record<string, () => ComponentChildren> = {
   Segmented: () => <SegmentedStates />,
   MasterDetail: () => <><MasterDetail /><CardList /></>,
   FilterBar: () => <FilterBarStates />,
+  Info: () => (
+    <>
+      <section class="group">
+        <header><h2>Permissions</h2><Info about="Permissions">What this member may do. Permissions from teams and plans can't be changed here.</Info></header>
+        <State name="Beside a word"><span>Edit company context</span><Info about="Edit company context">Change what every ToolMaker session knows about the company.</Info></State>
+      </section>
+    </>
+  ),
   Tag: () => (
     <>
       <State name="Status: icon, words and the status colour"><Tag status="danger">Error</Tag><Tag status="warning">Warning</Tag><Tag status="info">Info</Tag><Tag status="success">Signed</Tag></State>

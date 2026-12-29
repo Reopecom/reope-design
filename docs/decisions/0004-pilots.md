@@ -197,13 +197,37 @@ Dokk gave its Version column a fixed width, and a beta version is longer than th
 
 **Verdict: System, as a rule.** `Table` already shares the room between columns with no width. The manual now says to give a width only to values of a known length.
 
+### 15. A cross looked different from place to place
+
+Dokk's panes closed with a cross without a border, while the crosses that remove an app from a plan or a team had one, inside a tile that has a border too. Members hid its only common action, Remove, in a menu.
+
+**Verdict: System, as a rule.** A cross never has a border and always means "close" or "take off this list". Deleting for good goes in a menu. `Button` already has the subtle variant, so there is no new code.
+
+### 16. Filters stood in a card of their own
+
+Dokk put a card round every filter bar. A bar with only periods does not need one. With no card at all, the fields ran into the table under them, and two bars on one page looked like one form.
+
+**Verdict: System. Built on 2026-12-29.** The periods stand on the page. `FilterBar` puts the dates, the fields and Group by, now its own `groupBy`, in one panel. In a card the panel has no edge, so there is never a panel in a panel. Two bars on a page get a heading each.
+
+### 17. Nothing said that a row unfolds
+
+A row that unfolds in place looked like any other row, so Dokk's owner did not find what was under it.
+
+**Verdict: System. Built on 2026-12-29.** A `Table` with `detail` draws a chevron before the first cell's text, right when closed and down when open.
+
+### 18. Nothing decided what is a tooltip
+
+Dokk had visible text, "i" buttons, hover cards and plain `title` tooltips, and no rule for which to use. Some explanations stood only in a `title`, where a keyboard does not reach them.
+
+**Verdict: System. Built on 2026-12-29.** The manual has a table that chooses. `Info` is the "i" button, moved from Dokk: a rule that asks for one needs the part.
+
 ## Lessons that wait or stay in Dokk
 
 | What | Verdict | Why |
 |---|---|---|
 | Tiles for "on" and "off" items, grouped by owner | Wait | Made for plans and teams |
+| Table rows that open to be edited | Wait | Dokk's company documents: the row is text, and its fields unfold under it. `Table` already unfolds a row, so this is a way to use it. Make it a pattern when a second tool edits a list this way |
 | Hover card | Wait | Only Dokk is known to have one |
-| An "i" button with a tooltip that also opens on keyboard focus | Wait | Dokk uses it for permissions. The strongest candidate here: any settings page has words to explain |
 | A line of explanation under a `Switch` | Wait | Dokk's team settings. In the system it could be tied to the switch for screen readers, which Dokk's own line is not |
 | "Add …" button that opens a searchable list | Wait | Made for the members and apps of a team |
 | Stacked bars per day | Wait | The system has chart styles that Dokk did not use. Look at why when a second tool needs a chart |

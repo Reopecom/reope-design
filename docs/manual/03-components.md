@@ -28,6 +28,16 @@ Loading state: the button stays in place, is disabled, and says what runs ("Renu
 
 An icon-only button needs a name for screen readers: `aria-label` on the web, `AutomationProperties.Name` in WPF.
 
+**Close and remove.** A cross (`x`) is always a subtle button: no border, and a background on hover. It closes a pane or a message, or takes one item off the list it stands in. Its name says which ("Remove Door Ratings"). A **+** that adds keeps its border, so on and off items look different in one list.
+
+- Do: use the same cross for the same act in every list. When it cannot be undone, it asks first.
+- Do: edit a pane's item with a subtle `pencil` right after its name, not among the buttons that act on the pane.
+- Don't: use a cross to delete the thing itself, or put a lone Remove in a menu. Deleting for good and rare actions go in a [Menu](#menu).
+
+```tsx
+<Button variant="subtle" icon="x" aria-label="Remove Door Ratings" onClick={remove} />
+```
+
 `Button` takes every attribute of the native button. Its `type` is `button` unless you say `submit` or `reset`, so a button in a form never submits by accident.
 
 ### Field
@@ -179,7 +189,7 @@ In WPF, a check box column is a `DataGridTemplateColumn` that holds a `CheckBox`
 - Give a `width` only to values of a known length, such as a date or a count. Leave it out, and use `clip`, for every value that can grow, such as a name or a version. Those columns share the room that is left, and a long value ends in "…" instead of running into the next column.
 - When the columns still do not fit, the table scrolls sideways.
 
-**Rows that open.** With `onOpen`, a click anywhere on a row opens it, and its first cell is a button for the keyboard. With `href` as well, the first cell is a link, so the item can open in a new tab. `current` marks the row whose item is open. To unfold a row in place, return its content from `detail`. The first column is what opens the row, so never hide it.
+**Rows that open.** With `onOpen`, a click anywhere on a row opens it, and its first cell is a button for the keyboard. With `href` as well, the first cell is a link, so the item can open in a new tab. `current` marks the row whose item is open. To unfold a row in place, return its content from `detail`. The row then starts with a chevron, right when closed and down when open. The first column is what opens the row, so never hide it.
 
 - Do: open an item that has its own address with `href`, and unfold one that has not.
 - Don't: put a link of its own in the first cell of a row that opens.
@@ -228,7 +238,7 @@ In WPF, a check box column is a `DataGridTemplateColumn` that holds a `CheckBox`
 
 - **Edit cells, `table.edit`.** A table where people type straight into a column gets the compact edit cell: the input is 22 px high, so the row keeps `row-height`, and its text lines up with the column. At rest its edge is `border` (1.48:1), and it turns `border-strong` on hover and focus. That edge is under the 3:1 for controls, so use it only where the column header names what is typed, as in the WPF comp's Prefix column.
 - **Add row, `tr.add`.** The row that adds an item to a list (a name, an org, a domain, and a + button) is a form row, in any table. Its inputs and selects are `control-height` with `space-2` inside and the `border-strong` edge, and its icon button is a `control-height` square, so the field, the drop-down and the button line up. Put it last in the `tbody`, or in a `tfoot`.
-- **Row actions.** An icon button in an ordinary row is `target-min` square, so it fits `row-height`.
+- **Row actions.** An icon button in an ordinary row is `target-min` square, so it fits `row-height`. A row has at most one button with a border.
 
 ```html
 <table class="edit">
@@ -248,13 +258,13 @@ In WPF, a check box column is a `DataGridTemplateColumn` that holds a `CheckBox`
 
 The filter bar is the one filter panel. Every filter panel in every product uses it, so filters look and work the same on every page.
 
-Anatomy: a form above the table it filters. It has two rows, and a third only while people set their own dates. Every row starts at the same left edge.
+Anatomy: a form above the table it filters. The periods stand on the page. What people fill in stands in one panel under them: the dates, the fields and Group by. In a card (`group`) the panel has no edge of its own. When a page has two filter bars, give each a heading.
 
 1. **Periods and actions.** `period` takes the named periods ("Last 7 days") and draws them as a [Segmented](#segmented). `actions` is at the end of the row, for what works on the filtered result, such as Export. A control that sets a filter never goes there.
 2. **Dates**, only under Custom. Give the From and To fields in `dates`, in a `<div class="pair">`. The bar then adds a last period, **Custom**, which shows them.
 3. **Fields**, which wrap, then **Apply** (a secondary button at its normal width, named for what it does, such as "Show") and **Clear** (a subtle button) beside them, lined up with the bottom of the fields. The fields are ordinary `Field` and `Select` controls, 160 px wide. In a bar of 480 px or less they stand two to a row.
 
-A bar with only periods has one row. Apply and Clear come with the dates.
+A bar with only periods has no panel. Apply and Clear come with the dates.
 
 Behaviour: the fields apply when people press Apply or Enter, not on every change. A named period applies at once, fills in the dates and hides them. When the dates are people's own, pass `value: null`, and the bar shows Custom. When the page can show everything, offer "All time", so one period is always chosen. Clear empties every field, goes back to the first period and applies. A select's empty choice is `value=""` ("Any org").
 
@@ -268,20 +278,16 @@ Behaviour: the fields apply when people press Apply or Enter, not on every chang
     <Field label="From"><input type="date" value={from} onInput={(e) => setFrom(e.currentTarget.value)} /></Field>
     <Field label="To"><input type="date" value={to} onInput={(e) => setTo(e.currentTarget.value)} /></Field>
   </div>}
+  groupBy={<>
+    <Checkbox label="Org" checked={by.has('org')} onChange={() => flip('org')} />
+    <Checkbox label="App" checked={by.has('app')} onChange={() => flip('app')} />
+  </>}
   actions={<Button icon="download" onClick={exportJson}>Export JSON</Button>}>
   <Select label="Org" value={org} onChange={(e) => setOrg(e.currentTarget.value)}><option value="">Any org</option>{orgOptions}</Select>
 </FilterBar>
 ```
 
-**Group by.** It belongs to the table, not to the filters, because it changes the columns and not which rows count. When the rows can be grouped, a labelled row of check boxes sits under the filter bar. It applies at once, and each ticked box adds a grouping column in the order shown. It is a `group` named by its label:
-
-```tsx
-<div class="groupby" role="group" aria-labelledby="groupby">
-  <span id="groupby">Group by</span>
-  <Checkbox label="Org" checked={by.has('org')} onChange={() => flip('org')} />
-  <Checkbox label="App" checked={by.has('app')} onChange={() => flip('app')} />
-</div>
-```
+**Group by.** When the rows can be grouped, give a `Checkbox` for each column in `groupBy`. They are the last row in the panel, after Apply and Clear, because they change the columns and not which rows count. A box applies at once, and each ticked one adds a grouping column in the order shown.
 
 ### Tree
 
@@ -365,7 +371,7 @@ Put either one last in the card or the pane it belongs to. WPF has neither. In R
 
 A menu holds more actions behind an icon button. The arrow keys, Home and End move between items. Escape and a click outside close it.
 
-- Do: put rare actions here.
+- Do: put rare actions here, and deleting something for good. Taking an item off a list is a cross on its row, see [Button](#button).
 - Don't: hide the main action in a menu.
 
 ```tsx
@@ -516,13 +522,34 @@ In a `stack`, the stack's gap is the space under the header. An `h2` or `h3` rig
 
 ### Tooltip
 
-A tooltip is a short label in `tooltip-text` on `tooltip-bg`. It names the control and its key ("Run (Enter)").
+A tooltip only names or repeats something. It is never the only place where an explanation stands, because people on a keyboard or a touch screen may not see it. Choose by what the reader needs:
+
+| The reader needs it | Use |
+|---|---|
+| To do the task, or to avoid a mistake | Text on the page: a line under the heading, a `hint` on the field, or the words in the confirm |
+| Once, to know what a word means | An "i" button (`Info`) |
+| To know what an icon button does, or its key | A tooltip with the same words as its name |
+| To read text that is cut off | A tooltip with the full text |
+
+A tooltip is a short label in `tooltip-text` on `tooltip-bg` ("Run (Enter)").
 
 ```xml
 <Button Content="_Run" ToolTip="Run (Enter)" />
 ```
 
-The web has no tooltip component yet. The `tip` class in `reope.css` is the chart tooltip only.
+On the web, a tooltip is the `title` attribute, next to an `aria-label` on an icon button. The `tip` class in `reope.css` is the chart tooltip only.
+
+**Info.** A small "i" button right after the word or the heading it explains. The text shows on hover, on keyboard focus and on a tap. The pointer can move onto it, and Escape closes it without closing the pane around it.
+
+- Do: write one or two sentences in plain words.
+- Don't: put a link, a button, or a consequence people must know before they act behind an "i".
+
+```tsx
+<h3>Permissions</h3>
+<Info about="Permissions">What this member may do. Permissions from teams and plans can't be changed here.</Info>
+```
+
+`about` names the button ("About Permissions"). WPF has no such button yet: use a line of text.
 
 ### Title bar
 

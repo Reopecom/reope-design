@@ -1,6 +1,6 @@
 ## Versioning and migration
 
-The packages follow semantic versioning. `@reopecom/design` is at `1.0.0-preview.4` and the NuGet packages at `1.0.0-preview.1` today. In preview.2, `table.edit` became opt-in: a table that wants the compact edit cell must now ask for it. In preview.3, `FilterBar` takes named periods in `period` and the From and To fields in `dates`, which show under Custom, and `actions` moves to the end of the period row.
+The packages follow semantic versioning. `@reopecom/design` is at `1.0.0-preview.5` and the NuGet packages at `1.0.0-preview.1` today. In preview.2, `table.edit` became opt-in: a table that wants the compact edit cell must now ask for it. In preview.3, `FilterBar` takes named periods in `period` and the From and To fields in `dates`, which show under Custom, and `actions` moves to the end of the period row. In preview.5, `FilterBar` draws a panel round its dates and fields and takes the group-by check boxes in `groupBy`, and a table row that unfolds shows a chevron. Take a card of your own round a filter bar away.
 
 | Change | Version |
 |---|---|

@@ -5,6 +5,7 @@ export { Switch, type SwitchProps } from './Switch';
 export { Segmented, type SegmentedProps } from './Segmented';
 export { FilterBar, type FilterBarProps } from './FilterBar';
 export { Confirm, Dialog, type ConfirmProps, type DialogProps } from './Dialog';
+export { Info, type InfoProps } from './Info';
 export { Menu, type MenuItem } from './Menu';
 export { Table, type Column, type Sort, type TableProps } from './Table';
 export { Tabs, type Tab } from './Tabs';
