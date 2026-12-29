@@ -195,7 +195,20 @@ In WPF, a check box column is a `DataGridTemplateColumn` that holds a `CheckBox`
 
 **Selecting some rows.** `selectable` also takes a function that says which rows can be selected. `rowLabel` names a row's check box when its id is not for people. Set `count={false}` only when the app shows the count itself, as in a bar of actions.
 
-**Hand-written tables.** A table with an add row, or with rows of different shapes, is plain HTML. `SortHeader` gives it the same sortable header.
+**Adding a row.** With `add`, the first row adds an item. Each column gives its own field in its `add`, with the `form` it is handed as the field's form attribute, so Enter adds the item. The button stands in the last column, so give that one a hidden header. `add.note` is a line under the row, such as what the new item would do. After adding, focus goes back to the first field. Where there is little room, the fields move below the row and none is hidden.
+
+- Do: name each field with `aria-label`. The header does not name it.
+- Do: say what an empty table means with `empty`.
+- Don't: use an add row for an item that needs more than a few short fields. Open a dialog.
+
+```tsx
+<Table rows={levels} rowId={(l) => l.name} empty="No levels yet."
+  add={{ label: 'Add level', disabled: !name.trim(), onAdd: addLevel }} columns={[
+  { header: 'Level', cell: (l) => l.name,
+    add: (form) => <input form={form} aria-label="Level" value={name} onInput={(e) => setName(e.currentTarget.value)} /> },
+  { header: 'Actions', hideHeader: true, width: 48, cell: (l) => <RemoveLevel level={l} /> },
+]} />
+```
 
 **Sorting.** A column sorts only when its header says so. A sortable header is a button with its name and a `chevrons-up-down` icon in `text-subtle`. The column the rows are sorted by has `aria-sort` and shows `chevron-up` or `chevron-down` in `text`. A header that does not sort is plain text, with no icon. The table never sorts by itself: the app sorts the rows, passes `sort`, and handles `onSort(key)`, usually by flipping the direction of the same column.
 

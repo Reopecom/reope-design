@@ -2,7 +2,7 @@
 // ReopePreviews.show('<Name>'); ?density=compact switches density. The ToolMaker mockup is in toolmaker.tsx.
 import { render, type ComponentChildren } from 'preact';
 import { useState } from 'preact/hooks';
-import { Button, Checkbox, Confirm, Dialog, EmptyState, Field, FilterBar, FirstRunBanner, HelpDrawer, Icon, Menu, Message, Onboarding, Segmented, Select, SortHeader, Switch, Table, Tabs, Tag, type Sort, type Step } from '../src/preact';
+import { Button, Checkbox, Confirm, Dialog, EmptyState, Field, FilterBar, FirstRunBanner, HelpDrawer, Icon, Menu, Message, Onboarding, Segmented, Select, Switch, Table, Tabs, Tag, type Sort, type Step } from '../src/preact';
 import icons from '../src/icons.json';
 
 export { toolmaker } from './toolmaker';
@@ -135,19 +135,23 @@ function HelpDrawerStates() {
   );
 }
 
-/** An add row makes this a hand-written table; SortHeader gives it Table's header. */
-function AddRowTable() {
-  const [dir, setDir] = useState<Sort['dir']>('asc');
-  const levels = ['Level 01', 'Level 02', 'Roof'];
+function Levels({ width }: { width?: number }) {
+  const [levels, setLevels] = useState([{ name: 'Level 01', height: '0', use: 'Offices' }, { name: 'Level 02', height: '3600', use: 'Offices' }, { name: 'Roof', height: '7200', use: 'Plant' }]);
+  const [name, setName] = useState(''), [height, setHeight] = useState(''), [use, setUse] = useState('');
+  const taken = levels.some((l) => l.name === name.trim());
   return (
-    <section class="group"><header><h2>Levels</h2></header>
-      <table>
-        <thead><tr><SortHeader label="Level" sorted={dir} onSort={() => setDir(dir === 'asc' ? 'desc' : 'asc')} /><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
-        <tbody>
-          <tr class="add"><td><input aria-label="New level" placeholder="e.g. Level 03" /></td><td class="num"><Button icon="plus" aria-label="Add level" /></td></tr>
-          {(dir === 'asc' ? levels : [...levels].reverse()).map((l) => <tr key={l}><td>{l}</td><td /></tr>)}
-        </tbody>
-      </table>
+    <section class="group" style={width ? { width } : undefined}><header><h2>Levels, with an add row</h2></header>
+      <Table rows={levels} rowId={(l) => l.name} empty="No levels yet."
+        add={{
+          label: 'Add level', disabled: !name.trim() || taken, note: taken && `${name.trim()} is there already.`,
+          onAdd: () => { setLevels([...levels, { name: name.trim(), height: height || '0', use }]); setName(''); setHeight(''); setUse(''); },
+        }}
+        columns={[
+          { header: 'Level', cell: (l) => l.name, add: (form) => <input form={form} aria-label="Level" placeholder="e.g. Level 03" value={name} onInput={(e) => setName(e.currentTarget.value)} /> },
+          { header: 'Height (mm)', cell: (l) => l.height, width: 104, narrow: 'below', add: (form) => <input form={form} aria-label="Height (mm)" inputMode="numeric" value={height} onInput={(e) => setHeight(e.currentTarget.value)} /> },
+          { header: 'Use', cell: (l) => l.use, width: 160, narrow: 'hide', add: (form) => <input form={form} aria-label="Use" value={use} onInput={(e) => setUse(e.currentTarget.value)} /> },
+          { header: 'Actions', hideHeader: true, width: 48, cell: (l) => <Button icon="x" aria-label={`Remove ${l.name}`} onClick={() => setLevels(levels.filter((x) => x !== l))} /> },
+        ]} />
     </section>
   );
 }
@@ -378,6 +382,8 @@ const previews: Record<string, () => ComponentChildren> = {
       <SortableTable />
       <Runs />
       <Runs width={360} />
+      <Levels />
+      <Levels width={320} />
     </>
   ),
   Tabs: () => (
@@ -400,7 +406,6 @@ const previews: Record<string, () => ComponentChildren> = {
   ),
   Switch: () => <SwitchStates />,
   Segmented: () => <SegmentedStates />,
-  SortHeader: () => <AddRowTable />,
   MasterDetail: () => <><MasterDetail /><CardList /></>,
   FilterBar: () => <FilterBarStates />,
   Tag: () => (

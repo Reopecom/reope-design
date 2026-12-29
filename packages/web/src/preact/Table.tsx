@@ -1,6 +1,6 @@
 import { Fragment, type ComponentChildren } from 'preact';
-import { useLayoutEffect, useRef, useState } from 'preact/hooks';
-import { Icon } from './Button';
+import { useId, useLayoutEffect, useRef, useState } from 'preact/hooks';
+import { Button, Icon } from './Button';
 
 export type Column<T> = {
   header: string;
@@ -20,6 +20,9 @@ export type Column<T> = {
   narrow?: 'hide' | 'below';
   /** The header is for screen readers only, as over a column of row menus. */
   hideHeader?: boolean;
+  /** What the add row has in this column: a field, with `form` as its form attribute, or a value that follows what is typed.
+   *  A `hide` column with one moves below instead, so no field goes missing. */
+  add?(form: string): ComponentChildren;
 };
 
 export type Sort = { key: string; dir: 'asc' | 'desc' };
@@ -47,6 +50,17 @@ export type TableProps<T> = {
   current?: string;
   /** What an unfolded row shows below it; nothing while it is folded. onOpen folds and unfolds. */
   detail?(row: T): ComponentChildren;
+  /** A first row that adds an item, from the fields in the columns' `add`. Its button stands in the last column. */
+  add?: {
+    /** What the button does, such as "Add level". */
+    label: string;
+    disabled?: boolean;
+    onAdd(): void;
+    /** A line under the add row, such as what the new item would do. */
+    note?: ComponentChildren;
+  };
+  /** What the table says when it has no rows. */
+  empty?: ComponentChildren;
 };
 
 /** px: the default `min`, and the check box column. */
@@ -65,8 +79,7 @@ export function fitColumns<T>(columns: Column<T>[], room: number, extra: number)
   return { inline, under, min: min() };
 }
 
-/** A sortable column header for a hand-written table; Table draws the same one. */
-export function SortHeader({ label, sorted, num, class: cls, onSort }: { label: string; sorted?: Sort['dir']; num?: boolean; class?: string; onSort(): void }) {
+function SortHeader({ label, sorted, num, class: cls, onSort }: { label: string; sorted?: Sort['dir']; num?: boolean; class?: string; onSort(): void }) {
   return (
     <th scope="col" role="columnheader" class={[num && 'num', cls].filter(Boolean).join(' ') || undefined} aria-sort={sorted && (sorted === 'asc' ? 'ascending' : 'descending')}>
       <button type="button" class={sorted ? 'sort sorted' : 'sort'} onClick={onSort}>
@@ -80,7 +93,9 @@ export function SortHeader({ label, sorted, num, class: cls, onSort }: { label: 
  *  With `selectable`, a check box column (the cue that is not colour) and an "N selected" count.
  *  Pass `selected` to control the selection, or leave it out and listen to onSelect.
  *  With a `width` or `narrow` on a column, the table keeps its column widths, fits itself to its room and scrolls when it cannot. */
-export function Table<T>({ rows, columns, rowId, rowLabel = rowId, selectable = false, selected, onSelect, count = true, sort, onSort, onOpen, href, current, detail }: TableProps<T>) {
+export function Table<T>({ rows, columns: given, rowId, rowLabel = rowId, selectable = false, selected, onSelect, count = true, sort, onSort, onOpen, href, current, detail, add, empty }: TableProps<T>) {
+  const form = useId();
+  const columns = add ? given.map((c) => (c.add && c.narrow === 'hide' ? { ...c, narrow: 'below' as const } : c)) : given;
   const [own, setOwn] = useState<Set<string>>(() => new Set());
   const sel = selected ?? own;
   const set = (ids: Set<string>) => { setOwn(ids); onSelect?.(ids); };
@@ -141,6 +156,9 @@ export function Table<T>({ rows, columns, rowId, rowLabel = rowId, selectable = 
     (e.currentTarget as Element).querySelector<HTMLElement>('[data-open]')?.click();
   };
 
+  const spread = (children: ComponentChildren, name: string) =>
+    <tr class={name} role={role('row')}><td class="under" colSpan={shown.length + (selectable ? 1 : 0)} role={role('cell')}>{children}</td></tr>;
+
   const table = (
     <table class={cls(fitted && 'fitted', two && 'two-line')} style={style} role={role('table')}>
       {fitted && !two && <colgroup>{selectable && <col style={{ width: `${PICK}px` }} />}{inline.map((c) => <col key={c.key ?? c.header} style={c.width ? { width: `${c.width}px` } : undefined} />)}</colgroup>}
@@ -160,6 +178,19 @@ export function Table<T>({ rows, columns, rowId, rowLabel = rowId, selectable = 
         </tr>
       </thead>
       <tbody role={role('rowgroup')}>
+        {add && (
+          <tr class="add" role={role('row')}>
+            {selectable && <td class="pick" role={role('cell')} />}
+            {shown.map((c) => {
+              const line = under.includes(c), field = c.add?.(form);
+              const content = c === columns.at(-1) ? <>{field}<Button type="submit" form={form} icon="plus" disabled={add.disabled} aria-label={add.label} title={add.label} /></> : field;
+              if (line && labelled) return <td key={c.key ?? c.header} class="under labelled" role={role('cell')}>{content || content === 0 ? <><span class="label">{c.header}</span><div>{content}</div></> : null}</td>;
+              return <td key={c.key ?? c.header} class={cls(c.num && 'num', line && 'under')} role={role('cell')}>{content}</td>;
+            })}
+          </tr>
+        )}
+        {add?.note && spread(add.note, 'add add-note')}
+        {!rows.length && empty && spread(empty, 'empty-row')}
         {rows.map((row) => {
           const id = rowId(row), more = detail?.(row);
           const opens = href ? !!href(row) : !!onOpen;
@@ -173,7 +204,7 @@ export function Table<T>({ rows, columns, rowId, rowLabel = rowId, selectable = 
                   return <td key={c.key ?? c.header} class={cls(c.num && 'num', c.clip && 'clip', line && 'under')} title={c.clip && typeof content === 'string' ? content : undefined} role={role('cell')}>{cell(row, c, content)}</td>;
                 })}
               </tr>
-              {more && <tr class="detail-row" role={role('row')}><td class="under" colSpan={shown.length + (selectable ? 1 : 0)} role={role('cell')}>{more}</td></tr>}
+              {more && spread(more, 'detail-row')}
             </Fragment>
           );
         })}
@@ -183,6 +214,8 @@ export function Table<T>({ rows, columns, rowId, rowLabel = rowId, selectable = 
   return (
     <>
       {selectable && count && <p class="muted" role="status">{sel.size} selected</p>}
+      {/* A form cannot wrap a table row, so the add row's fields name it. Focus goes back to the first field for the next item. */}
+      {add && <form id={form} hidden onSubmit={(e) => { e.preventDefault(); (e.currentTarget.elements[0] as HTMLElement).focus(); add.onAdd(); }} />}
       {fitted ? <div class="scroll-x" ref={box}>{table}</div> : table}
     </>
   );

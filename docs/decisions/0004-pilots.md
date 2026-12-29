@@ -58,9 +58,9 @@ Ten tables also have fields in their cells. `Table` can do that already, through
 
 Dokk's `SortHeader` copies the markup of `Table`'s sortable heading, because the heading is not exported.
 
-**Verdict: System.** Give `Table` a scroll box, a column width, an open row, a row tone and an unfolding row, and export the sortable heading. On paper that covers the 18 tables without an add row. The six with an add row can stay hand-written, with the `tr.add` look the system has.
+**Verdict: System.** Give `Table` a scroll box, a column width, an open row, a row tone and an unfolding row, and export the sortable heading. On paper that covers the 18 tables without an add row. The six others need an add row as well.
 
-**Built on 2026-12-29**, and tried on Dokk's Logs and Members. Everything but the row tone is in. Most of Dokk's toned rows use a class that has no style, so nothing shows the need yet. `Table` also got a way to leave out rows that cannot be selected, which Members needed. The other 16 tables without an add row moved the same day, and Dokk's own copy of the sortable heading is gone. Six tables with an add row are still written by hand. On a phone, three of them hide their last columns outside the screen.
+**Built on 2026-12-29**, and tried on Dokk's Logs and Members. Everything but the row tone is in. Most of Dokk's toned rows use a class that has no style, so nothing shows the need yet. `Table` also got a way to leave out rows that cannot be selected, which Members needed. The other 16 tables without an add row moved the same day, and Dokk's own copy of the sortable heading is gone. The last six followed when `Table` got an add row. Five of them have one. The sixth, model prices, has a second row for a price's upper tier, which is now a row of its own in the same columns. Dokk has no hand-written table left, so the sortable heading is not exported.
 
 ### 2. A table has no narrow form
 
@@ -164,12 +164,12 @@ Group by stays a row of its own. It changes the columns of the table, not which 
 The pilot has added these to the system. The first group is published, the second is on a branch.
 
 - **preview.2:** `Tag`, `Switch`, `FilterBar` and the group-by row, sortable `Table` columns, radio and check items in `Menu`, the list and detail pattern, the `text-subtle` token, icons, and an add-row look.
-- **preview.3, not published:** `Segmented`, periods and dates in `FilterBar`, a `Table` that fits its room and opens rows, an outline for the open item, and a gap between the buttons at the end of a card's header.
+- **preview.3, not published:** `Segmented`, periods and dates in `FilterBar`, a `Table` that fits its room, opens rows and has an add row, an outline for the open item, and a gap between the buttons at the end of a card's header.
 
 ## Proposed order
 
 1. Class names (9). The layer is in, and the ToolMaker pilot confirms it or not.
-2. `Table` with its narrow form (1, 2). Done, and in use for all of Dokk's tables without an add row. The filter panel (12) went with it.
+2. `Table` with its narrow form (1, 2). Done, and in use for all 24 of Dokk's tables. The filter panel (12) went with it.
 3. Loading and failing (3).
 4. Page header, side list groups and menu button (6, 7).
 5. `Confirm` tone, save bar, and the rule for ask or undo (4, 5).

@@ -224,3 +224,26 @@ test('table_fits_itself_to_its_room', { skip }, async () => {
   assert.deepEqual(await at(800), { ...fits, heads: 'Started,Result,Tool,Project,Seconds,Message', below: false }, 'and back again');
   await p.close();
 });
+
+// The two Levels tables in the Table preview: wide, and 320 px where Height and Use stand under the row.
+test('table_add_row_adds_with_the_keyboard_at_every_width', { skip }, async () => {
+  const p = await browser.open(pathToFileURL(join(root, 'packages/web/previews/Table.html')).href, { width: 1900, height: 900 });
+  await p.settle();
+  const press = (key, code) => p.send('Input.dispatchKeyEvent', { type: 'keyDown', key, code: key, windowsVirtualKeyCode: code, text: key === 'Enter' ? '\r' : undefined });
+  for (const n of [0, 1]) {
+    const t = `[...document.querySelectorAll('table:has(tr.add)')][${n}]`;
+    const look = await p.eval(`(() => { const t = ${t}, box = t.closest('.scroll-x'), r = (e) => e.getBoundingClientRect(), add = t.querySelector('tr.add');
+      const text = document.createRange(); text.selectNodeContents(t.querySelector('tr:not(.add) td')); const input = add.querySelector('input'), css = getComputedStyle(input);
+      return { fits: box.scrollWidth <= box.clientWidth + 1, fields: [...add.querySelectorAll('input')].filter((i) => r(i).width > 40).length, offset: Math.round(r(text).left - r(input).left - parseFloat(css.paddingLeft) - 1) }; })()`);
+    assert.deepEqual(look, { fits: true, fields: 3, offset: n ? -9 : 0 }, `table ${n}`);
+    await p.eval(`${t}.querySelector('tr.add input').focus()`);
+    await press('Enter', 13);
+    assert.equal(await p.eval(`${t}.querySelectorAll('tbody tr:not(.add)').length`), 3, 'an empty name adds nothing');
+    await p.send('Input.insertText', { text: 'Level 03' });
+    await p.settle();
+    await press('Enter', 13);
+    await p.settle();
+    assert.deepEqual(await p.eval(`[${t}.querySelectorAll('tbody tr:not(.add)').length, document.activeElement === ${t}.querySelector('tr.add input'), document.activeElement.value]`), [4, true, '']);
+  }
+  await p.close();
+});

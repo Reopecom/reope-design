@@ -105,6 +105,7 @@ tbody tr.selected, tbody tr.selected:hover { background: var(--reope-selection);
 /* Row check box: the selection cue that is not colour, and the way to pick several rows. */
 :is(th, td).pick { width: 1px; padding-right: 0; }
 .pick input { display: block; }
+td > input:is([type="checkbox"], [type="radio"]) { vertical-align: middle; }
 td.clip { max-width: 0; width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 /* The full text shows while the row has keyboard focus, not only on hover (R26-F38). */
 td.clip:focus-within, tr:focus-within > td.clip { white-space: normal; overflow-wrap: anywhere; }
@@ -124,7 +125,12 @@ td .row-open:enabled:is(:hover, :active) { background: none; text-decoration: un
 /* Inside the edge: a cell that cuts its text would cut a ring outside it. */
 td :is([data-open]):focus-visible { outline-offset: calc(-1 * var(--reope-focus-ring-width)); }
 .detail-row > td { height: auto; padding-block: var(--reope-space-2); white-space: normal; overflow-wrap: anywhere; }
-tbody tr.detail-row:hover { background: none; }
+tbody tr:is(.detail-row, .add, .empty-row):hover { background: none; }
+:is(.add-note, .empty-row) > td { height: auto; color: var(--reope-text-muted); white-space: normal; overflow-wrap: anywhere; }
+/* The add row and its note are one entry. */
+tr.add:has(+ .add-note), tr.add:has(+ .add-note) > td { border-bottom: 0; }
+/* Text in the first column starts where the add row's typed text does: the input's border and padding. Stacked, it lines up with the labels. */
+table:not(.two-line) tr.add ~ tr:not(.add, .detail-row, .empty-row) > td:first-child:not(.pick) { padding-left: calc(2 * var(--reope-space-2) + 1px); }
 /* Two lines to a row, header too: a grid with one set of columns, and each .under cell on a line of its own. */
 table.two-line, table.two-line > * { display: block; }
 table.two-line tr { display: grid; grid-template-columns: var(--columns); align-items: center; border-bottom: 1px solid var(--reope-border); }

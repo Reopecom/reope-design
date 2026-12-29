@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, within } from '@testing-library/preact';
-import { SortHeader, Table, type Column } from '../src/preact';
+import { Table, type Column } from '../src/preact';
 import { fitColumns } from '../src/preact/Table';
 
 type Door = { mark: string; level: string; rating: string };
@@ -175,12 +175,38 @@ describe('Table headers and cut text', () => {
     expect(screen.getByText('Level 02, plant room mezzanine').title).toBe('Level 02, plant room mezzanine');
   });
 
-  it('SortHeader gives a hand-written table the same header', () => {
-    const asked = vi.fn();
-    render(<table><thead><tr><SortHeader label="Runs" num sorted="asc" onSort={asked} /></tr></thead></table>);
-    const th = screen.getByRole('columnheader', { name: 'Runs' });
-    expect([th.className, th.getAttribute('aria-sort')]).toEqual(['num', 'ascending']);
-    fireEvent.click(within(th).getByRole('button'));
-    expect(asked).toHaveBeenCalledOnce();
+  describe('the add row', () => {
+    const add = { label: 'Add door', onAdd: vi.fn() };
+    const cols: Column<Door>[] = [
+      { ...columns[0], width: 100, add: (form) => <input form={form} aria-label="Mark" /> },
+      { ...columns[1], width: 100, narrow: 'hide', add: (form) => <input form={form} aria-label="Level" /> },
+      { header: 'Actions', hideHeader: true, width: 48, cell: () => null },
+    ];
+
+    it('asks to add on submit, and goes back to the first field', () => {
+      render(<Table rows={doors} rowId={(d) => d.mark} columns={cols} add={add} />);
+      const first = screen.getAllByRole('row')[1], button = within(first).getByRole('button', { name: 'Add door' });
+      expect(button.closest('td')).toBe(first.lastElementChild);
+      fireEvent.click(button);
+      expect(add.onAdd).toHaveBeenCalledOnce();
+      expect(document.activeElement).toBe(screen.getByRole('textbox', { name: 'Mark' }));
+    });
+
+    it('keeps every field where there is little room, and shows its note', () => {
+      const room = vi.spyOn(Element.prototype, 'clientWidth', 'get').mockReturnValue(160);
+      const table = (more: object) => <Table rows={doors} rowId={(d) => d.mark} columns={cols} {...more} />;
+      const { rerender } = render(table({ add: { ...add, note: 'Would be on the roof' } }));
+      expect(screen.getByRole('textbox', { name: 'Level' }).closest('td')!.className).toBe('under');
+      expect(screen.getByText('Would be on the roof')).toBeTruthy();
+      rerender(table({}));
+      expect(screen.queryByRole('columnheader', { name: 'Level' })).toBeNull();
+      room.mockRestore();
+    });
+
+    it('stays when there are no rows, which the table says', () => {
+      render(<Table rows={[]} rowId={(d: Door) => d.mark} columns={cols} add={{ ...add, disabled: true }} empty="No doors yet." />);
+      expect(screen.getByRole('button', { name: 'Add door' })).toHaveProperty('disabled', true);
+      expect(screen.getByText('No doors yet.')).toBeTruthy();
+    });
   });
 });

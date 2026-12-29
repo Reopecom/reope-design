@@ -6,7 +6,7 @@ export { Segmented, type SegmentedProps } from './Segmented';
 export { FilterBar, type FilterBarProps } from './FilterBar';
 export { Confirm, Dialog, type ConfirmProps, type DialogProps } from './Dialog';
 export { Menu, type MenuItem } from './Menu';
-export { SortHeader, Table, type Column, type Sort, type TableProps } from './Table';
+export { Table, type Column, type Sort, type TableProps } from './Table';
 export { Tabs, type Tab } from './Tabs';
 export { EmptyState, Message } from './Message';
 export { Tag, type TagProps } from './Tag';
