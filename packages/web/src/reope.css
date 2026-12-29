@@ -225,7 +225,7 @@ dialog.dialog::backdrop { background: var(--reope-scrim); }
 .step-count { color: var(--reope-text-muted); font-size: var(--reope-text-size-sm); }
 .onboarding-actions { flex: 1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--reope-space-2); }
 .onboarding-actions .end { margin-left: auto; display: flex; gap: var(--reope-space-2); }
-/* First-run banner: an info message at the top of the tool with Got it, which wraps below in a narrow pane. */
+/* A message with a button at its end, which wraps below in a narrow pane: the first-run banner, and Try again in Load. */
 .banner { flex-wrap: wrap; }
 .banner > div { flex: 1 1 12em; display: grid; gap: var(--reope-space-1); }
 .banner > button { margin-left: auto; }
@@ -234,6 +234,12 @@ dialog.dialog::backdrop { background: var(--reope-scrim); }
 .drawer > header { display: flex; align-items: center; justify-content: space-between; gap: var(--reope-space-2); }
 .empty { display: grid; justify-items: center; align-content: center; gap: var(--reope-space-2); text-align: center; padding: var(--reope-space-4); }
 .empty p { max-width: 44ch; color: var(--reope-text-muted); }
+.loading { color: var(--reope-text-muted); }
+/* Loading and busy show after a moment, so a quick answer does not flicker. */
+.loading { animation: reope-appear var(--reope-duration-fast) calc(2 * var(--reope-duration-base)) backwards; }
+.load[aria-busy="true"] > :not(.loading) { animation: reope-wait var(--reope-duration-fast) calc(2 * var(--reope-duration-base)) forwards; }
+@keyframes reope-appear { from { opacity: 0; } }
+@keyframes reope-wait { to { opacity: .6; } }
 .actions { display: flex; flex-wrap: wrap; gap: var(--reope-space-2); }
 .stack { display: grid; gap: var(--reope-card-gap); align-content: start; }
 .stack > * { min-width: 0; }

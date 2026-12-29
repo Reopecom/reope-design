@@ -2,7 +2,7 @@
 // ReopePreviews.show('<Name>'); ?density=compact switches density. The ToolMaker mockup is in toolmaker.tsx.
 import { render, type ComponentChildren } from 'preact';
 import { useState } from 'preact/hooks';
-import { Button, Checkbox, Confirm, Dialog, EmptyState, Field, FilterBar, FirstRunBanner, HelpDrawer, Icon, Menu, Message, Onboarding, Segmented, Select, Switch, Table, Tabs, Tag, type Sort, type Step } from '../src/preact';
+import { Button, Checkbox, Confirm, Dialog, EmptyState, Field, FilterBar, FirstRunBanner, HelpDrawer, Icon, Load, Menu, Message, Onboarding, Segmented, Select, Switch, Table, Tabs, Tag, type Sort, type Step } from '../src/preact';
 import icons from '../src/icons.json';
 
 export { toolmaker } from './toolmaker';
@@ -131,6 +131,22 @@ function HelpDrawerStates() {
           <HelpTool />
         </Dialog>
       </State>
+    </>
+  );
+}
+
+/** Try again loads for a second and then works; the last one was shown before the failure. */
+function LoadStates() {
+  const [first, setFirst] = useState<{ levels: string[] | null; error: string | null }>({ levels: null, error: 'The server did not answer. Check your connection.' });
+  const retry = () => { setFirst({ levels: null, error: null }); setTimeout(() => setFirst({ levels: ['Level 01', 'Level 02'], error: null }), 1000); };
+  const list = (levels: string[]) => <ul>{levels.map((l) => <li key={l}>{l}</li>)}</ul>;
+  return (
+    <>
+      <section class="group"><header><h2>Loading</h2></header><Load what="the levels" value={null} onRetry={() => {}}>{list}</Load></section>
+      <section class="group"><header><h2>Failed</h2></header><Load what="the levels" value={first.levels} error={first.error} onRetry={retry}>{list}</Load></section>
+      <section class="group"><header><h2>Failed after it was shown</h2></header><Load what="the levels" value={['Level 01']} error="The server did not answer. Check your connection." onRetry={() => {}}>{list}</Load></section>
+      <section class="group"><header><h2>Empty</h2></header><Load what="the levels" value={[]} onRetry={() => {}} empty={<EmptyState title="No levels yet" text="Add a level in Revit, then load again." />}>{list}</Load></section>
+      <section class="group"><header><h2>Busy</h2></header><Load what="the levels" value={['Level 01']} busy onRetry={() => {}}>{list}</Load></section>
     </>
   );
 }
@@ -404,6 +420,7 @@ const previews: Record<string, () => ComponentChildren> = {
   EmptyState: () => (
     <section class="group"><EmptyState title="No tasks yet" text="Add this setup as a task to run several setups in one go." action={<Button>Add as task</Button>} /></section>
   ),
+  Load: () => <LoadStates />,
   Switch: () => <SwitchStates />,
   Segmented: () => <SegmentedStates />,
   MasterDetail: () => <><MasterDetail /><CardList /></>,

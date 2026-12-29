@@ -9,6 +9,7 @@ export { Menu, type MenuItem } from './Menu';
 export { Table, type Column, type Sort, type TableProps } from './Table';
 export { Tabs, type Tab } from './Tabs';
 export { EmptyState, Message } from './Message';
+export { Load, type LoadProps } from './Load';
 export { Tag, type TagProps } from './Tag';
 export { Onboarding, type OnboardingProps, type Step } from './Onboarding';
 export { FirstRunBanner, type FirstRunBannerProps } from './FirstRunBanner';

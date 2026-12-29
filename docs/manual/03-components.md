@@ -436,6 +436,30 @@ An empty state sits in the centre of the space it fills. It has a short title, o
 
 WPF has no empty state control. Centre a title, one line of text and one button.
 
+### Loading and failing
+
+`Load` shows one read from a server as loading, failed, empty or ready. It never shows two of them at once.
+
+- **Loading.** "Loading the apps…" in `text-muted`. It appears after a short wait, so a quick answer does not flicker.
+- **Failed.** A danger message says what could not load and why, with **Try again** at its end. When something was shown before the failure, it stays under the message, which says that it may be old or incomplete.
+- **Empty.** When the value is an empty list, `empty` is shown. A `Table` with an add row says it is empty by itself.
+- **Busy.** A new answer is on its way for what is shown, such as after a new filter. The old content fades until it comes.
+
+- Do: keep one error for the read and another for what people do on the page. **Try again** only reads.
+- Do: put a `Load` around each part of a page that loads by itself. One failure then leaves the rest in use.
+- Don't: say that nothing matches when the read failed.
+- Don't: use `Load` for something that is not there. Trying again does not help, so use an empty state ("App not found").
+
+```tsx
+<Load what="the apps" value={apps} error={loadError} onRetry={load} empty={<EmptyState title="No apps yet" text="Register the first app." />}>
+  {(apps) => <Table rows={apps} rowId={(a) => a.id} columns={columns} />}
+</Load>
+```
+
+`value` is `null` until the first answer. Clear `error` when a new try starts. The error says why, and what to do about it ("Dokk did not answer. Check your connection."), never a bare status code. See [Errors](#errors).
+
+WPF has no `Load`. For a Revit job, see [Revit patterns](#revit-patterns).
+
 ### Tooltip
 
 A tooltip is a short label in `tooltip-text` on `tooltip-bg`. It names the control and its key ("Run (Enter)").

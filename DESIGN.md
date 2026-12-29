@@ -404,6 +404,7 @@ The web components are `@reopecom/design/preact`; the WPF styles are `Reope.Desi
 - **Tag.** Write the status in the tag ("Error", "Expired"), and keep one meaning per colour in a view.
 - **Progress.** Count in the units of the task.
 - **Empty state.** An empty state sits in the centre of the space it fills.
+- **Loading and failing.** Keep one error for the read and another for what people do on the page. **Try again** only reads.
 - **Tooltip.** A tooltip is a short label in `tooltip-text` on `tooltip-bg`.
 - **Title bar.** The title bar is at the top of every tool window.
 - **First-run banner and help drawer.** `FirstRunBanner` and `HelpDrawer` are on the web and in WPF.

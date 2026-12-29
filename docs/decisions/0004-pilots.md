@@ -80,6 +80,15 @@ Dokk worked around it by giving two Logs columns zero width. That clashed with t
 
 **Verdict: System.** One part that takes the state of a load (loading, failed, empty, ready) and shows only one of them, with "Try again" on a failure.
 
+**Built on 2026-12-29** as `Load`, and in use on every Dokk page that reads a list or an item. With every read refused, 29 pages said what failed at 1280 and 375 px, none said "Loading…" or "No … match", and Try again brought each page back. Dokk taught four things:
+
+- A page needs one error for its reads and one for what people do on it. With one shared error, a failed save looked like a failed load, or the next load wiped it.
+- After a filter fails, the old rows must go. They would look like the answer to the new filter.
+- "Not there" is not a failure. Trying again does not help, so it is an empty state.
+- What a page fetches on the side, such as names for a filter, fails in silence. Try again must fetch that too. At first, nine Dokk pages did not come back the same after Try again.
+
+When the whole server was down, Dokk showed the sign-in form. It now says that Dokk did not answer.
+
 ### 4. `Confirm` asks only about destruction
 
 `Confirm` always has a danger button. Dokk also asks before it saves a price or adds credit, where nothing is destroyed. It also has a button that opens its own question, and a menu entry that does the same (`ConfirmButton`, `ActionMenu`, `DialogButton`).
@@ -154,6 +163,7 @@ Group by stays a row of its own. It changes the columns of the table, not which 
 | Hover card | Wait | Only Dokk is known to have one |
 | Stacked bars per day | Wait | The system has chart styles that Dokk did not use. Look at why when a second tool needs a chart |
 | Copy button, paste icon | Wait | Small |
+| `useRead`, the hook that runs a read and keeps its error and its retry | Wait | Every page in Dokk uses it with `Load`. Move it when a second tool writes the same |
 | Jump with Ctrl+K | Wait | Dokk does not have it, and no need is shown elsewhere |
 | Overview page per customer | Dokk | Dokk's own content |
 | Audit events as sentences | Dokk | Dokk's own words. The rule "no raw codes" is lesson 11 |
@@ -164,13 +174,13 @@ Group by stays a row of its own. It changes the columns of the table, not which 
 The pilot has added these to the system. The first group is published, the second is on a branch.
 
 - **preview.2:** `Tag`, `Switch`, `FilterBar` and the group-by row, sortable `Table` columns, radio and check items in `Menu`, the list and detail pattern, the `text-subtle` token, icons, and an add-row look.
-- **preview.3, not published:** `Segmented`, periods and dates in `FilterBar`, a `Table` that fits its room, opens rows and has an add row, an outline for the open item, and a gap between the buttons at the end of a card's header.
+- **preview.3, not published:** `Segmented`, periods and dates in `FilterBar`, a `Table` that fits its room, opens rows and has an add row, `Load` for loading and failing, an outline for the open item, and a gap between the buttons at the end of a card's header.
 
 ## Proposed order
 
 1. Class names (9). The layer is in, and the ToolMaker pilot confirms it or not.
 2. `Table` with its narrow form (1, 2). Done, and in use for all 24 of Dokk's tables. The filter panel (12) went with it.
-3. Loading and failing (3).
+3. Loading and failing (3). Done, and in use on all of Dokk's pages.
 4. Page header, side list groups and menu button (6, 7).
 5. `Confirm` tone, save bar, and the rule for ask or undo (4, 5).
 

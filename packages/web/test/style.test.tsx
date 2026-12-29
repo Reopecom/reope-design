@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
 import { render } from '@testing-library/preact';
-import { Button, Checkbox, Confirm, Dialog, EmptyState, Field, FilterBar, FirstRunBanner, HelpDrawer, Menu, Message, Onboarding, Segmented, Select, Switch, Table, Tabs, Tag } from '../src/preact';
+import { Button, Checkbox, Confirm, Dialog, EmptyState, Field, FilterBar, FirstRunBanner, HelpDrawer, Load, Menu, Message, Onboarding, Segmented, Select, Switch, Table, Tabs, Tag } from '../src/preact';
 
 it('no_component_sets_style', () => {
   const { container } = render(
@@ -19,6 +19,7 @@ it('no_component_sets_style', () => {
       <Message tone="info">Info</Message>
       <FilterBar onApply={() => {}} onClear={() => {}} actions={<Button>Export</Button>}><Select label="Org"><option value="">Any</option></Select></FilterBar>
       <Tag status="danger" onRemove={() => {}} removeLabel="Remove">Error</Tag>
+      <Load what="the levels" value={null} error="No answer." onRetry={() => {}}>{() => null}</Load>
       <EmptyState title="Empty" text="Nothing yet." />
       <Onboarding open variant="panel" steps={[{ title: 'One', text: 'Text' }, { title: 'Two', text: 'Text' }]} finishLabel="Done" onFinish={() => {}} onSkip={() => {}} />
       <FirstRunBanner open does="Does" changes="Changes" onDismiss={() => {}} />
