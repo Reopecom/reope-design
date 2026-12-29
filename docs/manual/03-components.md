@@ -374,7 +374,7 @@ WPF has no menu style yet.
 
 ### Message and toast
 
-An inline message sits on its status tint (`danger-tint` and so on), with an icon in the status text colour and words. A danger message is an alert. Screen readers read the others without interrupting.
+An inline message sits on its status tint (`danger-tint` and so on), with an edge and an icon in the status text colour, and words. A danger message is an alert. Screen readers read the others without interrupting.
 
 - Do: say what happened and what to do next, with counts ("3 ducts could not be renumbered. They are locked by another user.").
 - Don't: use a status colour without an icon and words.

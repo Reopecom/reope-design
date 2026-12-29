@@ -173,13 +173,14 @@ table.two-line :is(th, td):not(.under) ~ .under:not(.quiet) { padding-top: 0; }
 /* Removable tag: the close button fills the tag's height at the end, at least target-min wide. */
 .tag > button.icon { width: var(--reope-target-min); height: 100%; margin-right: calc(-1 * var(--reope-space-1-5)); border-radius: 0 var(--reope-radius-sm) var(--reope-radius-sm) 0; color: inherit; }
 .tag > button.icon .i { width: var(--reope-icon-size-sm); height: var(--reope-icon-size-sm); }
-/* Inline message: on its status tint, with an icon in the status text colour, so colour is never the only cue. */
-.message { display: flex; gap: var(--reope-space-2); align-items: flex-start; padding: var(--reope-space-1-5) var(--reope-space-2); border-radius: var(--reope-radius-sm); }
-.message .i { margin-top: 1px; }
-.message.danger { background: var(--reope-danger-tint); }
-.message.warning { background: var(--reope-warning-tint); }
-.message.success { background: var(--reope-success-tint); }
-.message.info { background: var(--reope-info-tint); }
+/* Inline message: on its status tint, with an edge and an icon in the status text colour, so colour is never the only cue.
+   The tint alone does not stand out from the page. */
+.message { display: flex; gap: var(--reope-space-2); align-items: flex-start; padding: var(--reope-space-1-5) var(--reope-space-2); border: 1px solid; border-radius: var(--reope-radius-sm); }
+.message .i { margin-top: calc((var(--reope-line-height-md) - var(--reope-icon-size-md)) / 2); }
+.message.danger { background: var(--reope-danger-tint); border-color: var(--reope-danger-text); }
+.message.warning { background: var(--reope-warning-tint); border-color: var(--reope-warning-text); }
+.message.success { background: var(--reope-success-tint); border-color: var(--reope-success-text); }
+.message.info { background: var(--reope-info-tint); border-color: var(--reope-info-text); }
 .message.danger .i { color: var(--reope-danger-text); }
 .message.warning .i { color: var(--reope-warning-text); }
 .message.success .i { color: var(--reope-success-text); }
@@ -227,7 +228,9 @@ dialog.dialog::backdrop { background: var(--reope-scrim); }
 .onboarding-actions .end { margin-left: auto; display: flex; gap: var(--reope-space-2); }
 /* A message with a button at its end, which wraps below in a narrow pane: the first-run banner, and Try again in Load. */
 .banner { flex-wrap: wrap; }
-.banner > div { flex: 1 1 12em; display: grid; gap: var(--reope-space-1); }
+/* The icon and the first line of text line up with the middle of the button. The sentences share a line when they fit. */
+.banner > .i { margin-top: calc((var(--reope-control-height) - var(--reope-icon-size-md)) / 2); }
+.banner > div { flex: 1 1 12em; display: flex; flex-wrap: wrap; gap: 0 var(--reope-space-1); padding-block: calc((var(--reope-control-height) - var(--reope-line-height-md)) / 2); }
 .banner > button { margin-left: auto; }
 /* Help drawer: over the right side of its nearest positioned box, the whole width in a narrow pane. */
 .drawer { /* px: drawer width */ position: absolute; inset-block: 0; right: 0; z-index: var(--reope-z-index-menu); width: min(320px, 100%); overflow: auto; display: grid; gap: var(--reope-space-2); align-content: start; padding: var(--reope-pane-padding); background: var(--reope-surface-raised); color: var(--reope-text); border-left: 1px solid var(--reope-border); box-shadow: var(--reope-shadow-popover); }
@@ -366,7 +369,7 @@ tr.add button.icon { width: var(--reope-control-height); height: var(--reope-con
   .cat-plum { /* px: pattern */ --hc-fill: radial-gradient(circle, CanvasText 1px, Canvas 1.5px) 0 0 / 4px 4px; }
   .cat-teal { --hc-fill: Canvas; }
   .day i, .legend i, .tip i { forced-color-adjust: none; background: var(--hc-fill); outline: 1px solid CanvasText; outline-offset: -1px; }
-  .selbar, .said, .banner { outline: 1px solid CanvasText; }
+  .selbar, .said { outline: 1px solid CanvasText; }
   .tabs [role="tab"] { border-bottom-color: Canvas; }
   .tabs [role="tab"][aria-selected="true"] { border-bottom-color: Highlight; }
   .side a[aria-current] { outline: 1px solid CanvasText; }
