@@ -197,11 +197,24 @@ Dokk gave its Version column a fixed width, and a beta version is longer than th
 
 **Verdict: System, as a rule.** `Table` already shares the room between columns with no width. The manual now says to give a width only to values of a known length.
 
+### 15. A cross looked different from place to place
+
+Dokk's panes closed with a cross without a border, while the crosses that remove an app from a plan or a team had one, inside a tile that has a border too. Members hid its only common action, Remove, in a menu.
+
+**Verdict: System, as a rule.** A cross never has a border and always means "close" or "take off this list". Deleting for good goes in a menu. `Button` already has the subtle variant, so there is no new code.
+
+### 16. Filters stood in a card of their own
+
+The card said that the filters were content, and cost 24 px on every page.
+
+**Verdict: System, as a rule.** A filter bar has no card of its own. Without the card, two filter bars on one page looked like one form, so each then needs a heading.
+
 ## Lessons that wait or stay in Dokk
 
 | What | Verdict | Why |
 |---|---|---|
 | Tiles for "on" and "off" items, grouped by owner | Wait | Made for plans and teams |
+| Table rows that open to be edited | Wait | Dokk's company documents: the row is text, and its fields unfold under it. `Table` already unfolds a row, so this is a way to use it. Make it a pattern when a second tool edits a list this way |
 | Hover card | Wait | Only Dokk is known to have one |
 | An "i" button with a tooltip that also opens on keyboard focus | Wait | Dokk uses it for permissions. The strongest candidate here: any settings page has words to explain |
 | A line of explanation under a `Switch` | Wait | Dokk's team settings. In the system it could be tied to the switch for screen readers, which Dokk's own line is not |

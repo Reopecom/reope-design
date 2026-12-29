@@ -400,7 +400,7 @@ The web components are `@reopecom/design/preact`; the WPF styles are `Reope.Desi
 - **Tabs.** Use tabs for views of the same thing.
 - **Dialog and confirm.** Name what goes and what it affects, and say whether it can be undone.
 - **Save bar and undo.** Say in words why Save is off ("Every document needs a description").
-- **Menu.** Put rare actions here.
+- **Menu.** Put rare actions here, and deleting something for good. Taking an item off a list is a cross on its row, see [Button](#button).
 - **Message and toast.** Say what happened and what to do next, with counts ("3 ducts could not be renumbered. They are locked by another user.").
 - **Tag.** Write the status in the tag ("Error", "Expired"), and keep one meaning per colour in a view.
 - **Progress.** Count in the units of the task.

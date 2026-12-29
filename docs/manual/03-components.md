@@ -28,6 +28,15 @@ Loading state: the button stays in place, is disabled, and says what runs ("Renu
 
 An icon-only button needs a name for screen readers: `aria-label` on the web, `AutomationProperties.Name` in WPF.
 
+**Close and remove.** A cross (`x`) is always a subtle button: no border, and a background on hover. It closes a pane or a message, or takes one item off the list it stands in. Its name says which ("Remove Door Ratings"). A **+** that adds keeps its border, so on and off items look different in one list.
+
+- Do: use the same cross for the same act in every list. When it cannot be undone, it asks first.
+- Don't: use a cross to delete the thing itself, or put a lone Remove in a menu. Deleting for good and rare actions go in a [Menu](#menu).
+
+```tsx
+<Button variant="subtle" icon="x" aria-label="Remove Door Ratings" onClick={remove} />
+```
+
 `Button` takes every attribute of the native button. Its `type` is `button` unless you say `submit` or `reset`, so a button in a form never submits by accident.
 
 ### Field
@@ -228,7 +237,7 @@ In WPF, a check box column is a `DataGridTemplateColumn` that holds a `CheckBox`
 
 - **Edit cells, `table.edit`.** A table where people type straight into a column gets the compact edit cell: the input is 22 px high, so the row keeps `row-height`, and its text lines up with the column. At rest its edge is `border` (1.48:1), and it turns `border-strong` on hover and focus. That edge is under the 3:1 for controls, so use it only where the column header names what is typed, as in the WPF comp's Prefix column.
 - **Add row, `tr.add`.** The row that adds an item to a list (a name, an org, a domain, and a + button) is a form row, in any table. Its inputs and selects are `control-height` with `space-2` inside and the `border-strong` edge, and its icon button is a `control-height` square, so the field, the drop-down and the button line up. Put it last in the `tbody`, or in a `tfoot`.
-- **Row actions.** An icon button in an ordinary row is `target-min` square, so it fits `row-height`.
+- **Row actions.** An icon button in an ordinary row is `target-min` square, so it fits `row-height`. A row has at most one button with a border.
 
 ```html
 <table class="edit">
@@ -248,7 +257,7 @@ In WPF, a check box column is a `DataGridTemplateColumn` that holds a `CheckBox`
 
 The filter bar is the one filter panel. Every filter panel in every product uses it, so filters look and work the same on every page.
 
-Anatomy: a form above the table it filters. It has two rows, and a third only while people set their own dates. Every row starts at the same left edge.
+Anatomy: a form above the table it filters. It has two rows, and a third only while people set their own dates. Every row starts at the same left edge. The bar has no card of its own: it stands on the page, or in the card of the table it filters. When a page has two filter bars, give each a heading.
 
 1. **Periods and actions.** `period` takes the named periods ("Last 7 days") and draws them as a [Segmented](#segmented). `actions` is at the end of the row, for what works on the filtered result, such as Export. A control that sets a filter never goes there.
 2. **Dates**, only under Custom. Give the From and To fields in `dates`, in a `<div class="pair">`. The bar then adds a last period, **Custom**, which shows them.
@@ -365,7 +374,7 @@ Put either one last in the card or the pane it belongs to. WPF has neither. In R
 
 A menu holds more actions behind an icon button. The arrow keys, Home and End move between items. Escape and a click outside close it.
 
-- Do: put rare actions here.
+- Do: put rare actions here, and deleting something for good. Taking an item off a list is a cross on its row, see [Button](#button).
 - Don't: hide the main action in a menu.
 
 ```tsx
