@@ -104,6 +104,13 @@ test('tool_override_after_reope_css_wins', () => {
   assert.ok(css.lastIndexOf('--bg:') > css.lastIndexOf('--reope-surface:'), 'aliases come after the tokens');
 });
 
+// Tokens in the layer would let one broad app rule undo the dark theme.
+test('only_the_look_is_in_the_layer', () => {
+  const layer = css.indexOf('@layer reope {');
+  assert.ok(layer > css.lastIndexOf('--reope-surface:') && layer > css.lastIndexOf('@font-face'), 'fonts and tokens come before it');
+  assert.match(css.slice(layer), /\n\}\n\/\* ToolMaker's old variable names/, 'it closes before the aliases');
+});
+
 test('aliases_follow_nested_theme', () => {
   const [sel] = aliasRule();
   assert.equal(sel, ':root, [data-theme], [data-density]');

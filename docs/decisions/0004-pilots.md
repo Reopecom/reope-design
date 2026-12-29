@@ -110,7 +110,15 @@ Dokk's `InlineEdit` is used for orgs, plans, teams and permissions. The reviews 
 
 The system's class names are plain words with no prefix. Dokk had `.field`, `.check` and `.detail` before it took the system in. Both sets of rules now hit the same elements, and the result depends on specificity and on the order of the files. `.steps` and `.readonly` exist on both sides too, but do not meet on one element today.
 
-**Verdict: System, before 1.0.** Either give the classes a prefix, or put `reope.css` in a cascade layer so that an app's rule always wins. A layer changes no markup in tools already adopted, but then an app's broad rules, such as Dokk's `th, td`, also win over the system's. This is a decision for the owner, because it is hard to change after 1.0.
+**Verdict: System, before 1.0.** There were two ways: give the classes a prefix, or put the look in a cascade layer so that an app's rule always wins. The layer needs no new markup, so it was tried on 2026-12-29.
+
+It was tested on 30 Dokk pages with made-up data, by reading the style of every element with and without the layer. The pages were checked at 1280, 900 and 375 px in light, and at 1280 px in dark. Hover, focus, dialogs and menus were checked at 1280 px in light.
+
+- Two of Dokk's broad rules had to change. `th, td` turned number columns to the left, and `.card` hid the tint of the open item.
+- After that, no page looks different at rest. On hover, Dokk's own rules now hold: a field with an error stays red, and the tool wall keeps its colours.
+- The risk is an app with broad rules. A reset such as `* { padding: 0; }` takes the padding from every control. One line that sets the layer order cures it. The [adoption guide](../manual/14-adoption-guide.md#your-css-and-the-layer) has it.
+
+ToolMaker is the open question. Its generated tools write broad rules, and none was tested. The layer is final when that pilot has passed.
 
 ### 10. Built, but not used
 
@@ -148,7 +156,7 @@ The pilot has added these to the system. The first group is published, the secon
 
 ## Proposed order
 
-1. Decide on class names (9). It touches everything else.
+1. Class names (9). The layer is in, and the ToolMaker pilot confirms it or not.
 2. `Table` with its narrow form (1, 2).
 3. Loading and failing (3).
 4. Page header, side list groups and menu button (6, 7).

@@ -27,6 +27,16 @@ test('tool_override_after_reope_css_wins (in a browser)', { skip }, async () => 
   await p.close();
 });
 
+// The class names are plain words, so an app can have the same ones. Its rule wins, even loaded first and with a weaker selector.
+test('an_app_rule_beats_the_system_look', { skip }, async () => {
+  const p = await page('</head><body><button class="primary">Run</button><div class="field"><span>Name</span></div></body></html>', { reducedMotion: true });
+  await p.eval(`document.head.insertAdjacentHTML('afterbegin', '<style>button { background: rgb(1, 2, 3); } .field { display: flex; }</style>')`);
+  assert.equal(await p.eval('getComputedStyle(document.querySelector("button")).backgroundColor'), 'rgb(1, 2, 3)');
+  assert.equal(await p.eval('getComputedStyle(document.querySelector(".field")).display'), 'flex');
+  assert.equal(await p.eval('getComputedStyle(document.querySelector("button")).cursor'), 'pointer', 'what the app leaves alone stays ours');
+  await p.close();
+});
+
 test('aliases_follow_nested_theme (in a browser)', { skip }, async () => {
   const p = await page('</head><body><div id="d" data-theme="dark"><p style="background: var(--bg)">Dark</p></div><p id="l" style="background: var(--bg)">Light</p></body></html>');
   assert.equal(await p.eval('getComputedStyle(document.querySelector("#d p")).backgroundColor'), 'rgb(16, 15, 14)');

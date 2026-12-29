@@ -17,9 +17,12 @@ export function reopeCss({ tokenCss, src, aliases, icons, logoPng, version }) {
     '   Fonts: Inter and IBM Plex Mono (SIL OFL 1.1, fonts/OFL-*.txt). Icons: Lucide, lucide-static 1.91.0 (ISC, LICENSE-lucide.txt). */',
     ...fonts,
     tokenCss.replace(/^\/\*.*\*\/\n/, ''),
+    '/* The look is in a layer, so any rule of the app outside a layer wins over it. Fonts, tokens and aliases are not. */',
+    '@layer reope {',
     src.replace(/url\(reope-logo-small\.png\)/g, `url("data:image/png;base64,${logoPng.toString('base64')}")`),
     '/* Icons: <span class="i" data-i="name"></span>, names in packages/web/src/icons.json. */',
     ...iconRules,
+    '}',
     aliases,
   ].join('\n');
 }
