@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, within } from '@testing-library/preact';
 import { useState } from 'preact/hooks';
-import { Button, Field, FilterBar, Select } from '../src/preact';
+import { Button, Checkbox, Field, FilterBar, Select } from '../src/preact';
 
 const options = [{ value: '7d', label: 'Last 7 days' }, { value: 'all', label: 'All time' }];
 const names = () => within(screen.getByRole('form', { name: 'Filters' })).getAllByRole('button').map((b) => b.textContent);
@@ -67,6 +67,15 @@ describe('FilterBar', () => {
     expect(names()).toEqual(['Last 7 days', 'All time', 'Custom', 'Export JSON']);
     press('Custom');
     expect(names()).toEqual(['Last 7 days', 'All time', 'Custom', 'Export JSON', 'Show', 'Clear']);
+  });
+
+  it('puts Group by after the fields in the same panel, and a bar with only periods has no panel', () => {
+    const { container, rerender } = render(<FilterBar onApply={() => {}} onClear={() => {}} groupBy={<Checkbox label="App" />}><Select label="Org"><option value="">Any org</option></Select></FilterBar>);
+    const group = screen.getByRole('group', { name: 'Group by' });
+    expect(within(group).getByLabelText('App')).toBeTruthy();
+    expect(group.parentElement!.contains(screen.getByLabelText('Org'))).toBe(true);
+    rerender(<FilterBar onApply={() => {}} onClear={() => {}} period={{ options, value: '7d', onChange: () => {} }} />);
+    expect(container.querySelector('.filter-panel')).toBeNull();
   });
 
   it('Custom loads nothing, so it stays on while a period loads', () => {

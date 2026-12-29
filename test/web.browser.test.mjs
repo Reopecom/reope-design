@@ -210,18 +210,20 @@ test('segmented_wraps_and_marks_the_chosen_one (in a browser)', { skip }, async 
   await p.close();
 });
 
-// Filter bar: every row starts on one left edge, Export ends the period row, From and To wrap together, and fields stand two to a row in a narrow bar,
+// Filter bar: every row in the panel starts on one left edge, Export ends the period row, From and To wrap together, and fields stand two to a row in a narrow bar,
 // also inside a parent that shrinks to fit.
 test('filterbar_has_one_left_edge (in a browser)', { skip }, async () => {
   const field = (l) => `<div class="field"><label>${l}</label><input type="date" aria-label="${l}"></div>`;
   const bar = (w) => `<div style="width: ${w}px; display: flex; flex-direction: column; align-items: flex-start"><form class="filterbar" id="b${w}"><div class="top"><div class="segmented"><button type="button">All time</button></div><div class="actions"><button type="button">Export</button></div></div>`
-    + `<div class="filters">${field('Org')}${field('App')}<div class="pair">${field('From')}${field('To')}</div><div class="actions"><button>Show</button></div></div></form></div>`;
+    + `<div class="filter-panel"><div class="filters">${field('Org')}${field('App')}<div class="pair">${field('From')}${field('To')}</div><div class="actions"><button>Show</button></div></div><div class="groupby"><span>Group by</span></div></div></form></div>`;
   const p = await page(`</head><body>${[1100, 600, 340].map(bar).join('')}</body></html>`, { width: 1200, height: 900 });
   const at = (w, sel) => p.eval(`[...document.querySelectorAll('#b${w} ${sel}')].map((e) => { const r = e.getBoundingClientRect(); return { x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width) }; })`);
   for (const w of [1100, 600, 340]) {
     const [bar] = await at(w, '');
     assert.equal(bar.w, w, 'the bar fills its parent');
-    for (const row of [await at(w, '.segmented button'), await at(w, '.filters .field')]) assert.equal(row[0].x, bar.x, `${w}: one left edge`);
+    const [panel] = await at(w, '.filter-panel');
+    assert.deepEqual([(await at(w, '.segmented button'))[0].x, panel.x, panel.w], [bar.x, bar.x, w], `${w}: the periods and the panel on one left edge`);
+    assert.equal((await at(w, '.groupby span'))[0].x, (await at(w, '.filters .field'))[0].x, `${w}: one left edge in the panel`);
     const [out] = await at(w, '.top > .actions button');
     assert.equal(out.x + out.w, bar.x + bar.w, `${w}: Export at the end of the period row`);
   }
@@ -230,11 +232,27 @@ test('filterbar_has_one_left_edge (in a browser)', { skip }, async () => {
   assert.ok(from.y > org.y && from.y === to.y, 'From and To move to the next row together');
   const [a, b, c, d] = await at(340, '.field');
   assert.ok(a.y === b.y && a.w === b.w && a.w > 130, 'two to a row in a narrow bar');
-  assert.ok(c.w === 340 && d.w === 340 && d.y > c.y, 'and dates at full width');
+  const [row] = await at(340, '.filters');
+  assert.ok(c.w === row.w && d.w === row.w && d.y > c.y, 'and dates at full width');
   await p.close();
 });
 
-// The Runs table in the Table preview: 640 px of columns and 128 px for the message, in a card with 12 px of padding a side.
+// Info: the text stands by its button, also at the window's right edge and over a box that cuts what is outside it.
+test('info_text_stands_by_its_button (in a browser)', { skip }, async () => {
+  const p = await browser.open(pathToFileURL(join(root, 'packages/web/previews/Info.html')).href, { width: 700, height: 500 });
+  const box = (sel) => p.eval(`(() => { const r = document.querySelector('${sel}').getBoundingClientRect(); return { x: r.x, y: r.y, right: r.right, bottom: r.bottom, w: r.width }; })()`);
+  await p.eval(`Object.assign(document.querySelector('.info-tip').closest('section').style, { overflow: 'hidden', height: '40px' }); document.querySelector('.info-tip > button').focus()`);
+  await p.settle();
+  const button = await box('.info-tip > button'), text = await box('.info-text');
+  assert.ok(text.w > 100 && text.y >= button.bottom && text.y - button.bottom < 12 && Math.abs(text.x - button.x) < 2, JSON.stringify({ button, text }));
+  await p.eval(`Object.assign(document.querySelector('.info-tip').style, { position: 'fixed', right: '4px', top: '200px' })`);
+  await p.settle();
+  const edge = await box('.info-text');
+  assert.ok(edge.w > 100 && edge.x >= 0 && edge.right <= 700, JSON.stringify(edge));
+  await p.close();
+});
+
+// The Runs table in the Table preview: 640 px of columns, 18 px for the chevron and 128 px for the message, in a card with 12 px of padding a side.
 test('table_fits_itself_to_its_room', { skip }, async () => {
   const p = await browser.open(pathToFileURL(join(root, 'packages/web/previews/Table.html')).href, { width: 1900, height: 900 });
   const at = async (width) => {
@@ -248,11 +266,11 @@ test('table_fits_itself_to_its_room', { skip }, async () => {
     })()`);
   };
   const fits = { scrolls: false, lined: true, detail: 0 };
-  assert.deepEqual(await at(800), { ...fits, heads: 'Started,Result,Tool,Project,Seconds,Message', below: false });
-  assert.deepEqual(await at(720), { ...fits, heads: 'Started,Result,Tool,Project,Message', below: false });
-  assert.deepEqual(await at(560), { ...fits, heads: 'Started,Result,Tool,Message', below: false });
+  assert.deepEqual(await at(820), { ...fits, heads: 'Started,Result,Tool,Project,Seconds,Message', below: false });
+  assert.deepEqual(await at(740), { ...fits, heads: 'Started,Result,Tool,Project,Message', below: false });
+  assert.deepEqual(await at(580), { ...fits, heads: 'Started,Result,Tool,Message', below: false });
   assert.deepEqual(await at(360), { ...fits, heads: 'Started,Result,Tool,Message', below: true });
-  assert.deepEqual(await at(800), { ...fits, heads: 'Started,Result,Tool,Project,Seconds,Message', below: false }, 'and back again');
+  assert.deepEqual(await at(820), { ...fits, heads: 'Started,Result,Tool,Project,Seconds,Message', below: false }, 'and back again');
   await p.close();
 });
 

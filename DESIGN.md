@@ -408,7 +408,7 @@ The web components are `@reopecom/design/preact`; the WPF styles are `Reope.Desi
 - **Loading and failing.** Keep one error for the read and another for what people do on the page. **Try again** only reads.
 - **Page header.** Put the title above the cards, never inside the first one.
 - **Side list.** Keep a page's full name in its title and in the browser tab ("ToolMaker Usage"), since the short one means little there.
-- **Tooltip.** A tooltip is a short label in `tooltip-text` on `tooltip-bg`.
+- **Tooltip.** Write one or two sentences in plain words.
 - **Title bar.** The title bar is at the top of every tool window.
 - **First-run banner and help drawer.** `FirstRunBanner` and `HelpDrawer` are on the web and in WPF.
 - **Onboarding.** Onboarding shows a few short steps in a card at the top of a pane, or in a dialog.

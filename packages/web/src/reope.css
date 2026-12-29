@@ -122,6 +122,9 @@ tr.opens { cursor: pointer; }
 /* The button that opens a row reads as the cell's own text. */
 td .row-open { display: block; height: auto; max-width: 100%; padding: 0; border: 0; background: none; color: inherit; text-align: inherit; white-space: inherit; overflow: hidden; text-overflow: ellipsis; }
 td .row-open:enabled:is(:hover, :active) { background: none; text-decoration: underline; }
+/* A row that unfolds in place says so: the chevron points right when closed and down when open. */
+.row-open[aria-expanded]::before { content: ""; display: inline-block; /* em: a chevron as large as the text */ width: .4em; height: .4em; margin: 0 .7em .15em .15em; border: solid currentColor; border-width: 0 .1em .1em 0; transform: rotate(-45deg); }
+.row-open[aria-expanded="true"]::before { transform: rotate(45deg); }
 /* Inside the edge: a cell that cuts its text would cut a ring outside it. */
 td :is([data-open]):focus-visible { outline-offset: calc(-1 * var(--reope-focus-ring-width)); }
 .detail-row > td { height: auto; padding-block: var(--reope-space-2); white-space: normal; overflow-wrap: anywhere; }
@@ -220,6 +223,14 @@ dialog.dialog::backdrop { background: var(--reope-scrim); }
 .menu [role="group"]:not(:first-child) { margin-top: var(--reope-space-1); padding-top: var(--reope-space-1); border-top: 1px solid var(--reope-border); }
 .menu-label { padding: var(--reope-space-1) var(--reope-space-3) 0; color: var(--reope-text-muted); font-size: var(--reope-text-size-sm); }
 
+/* Info: an "i" button and the explanation it shows. The text is a popover, so no card or pane cuts it. */
+.info-tip { display: inline-flex; anchor-scope: --info; }
+.info-tip > button { anchor-name: --info; width: var(--reope-target-min); height: var(--reope-target-min); color: var(--reope-text-muted); }
+.info-text { /* px: widest line that reads well */ max-width: min(360px, calc(100vw - 2 * var(--reope-space-4))); padding: var(--reope-space-2) var(--reope-space-3); border: 1px solid var(--reope-border); border-radius: var(--reope-radius-md); background: var(--reope-surface-raised); color: var(--reope-text); box-shadow: var(--reope-shadow-popover); font-size: var(--reope-text-size-md); font-weight: var(--reope-font-weight-regular); line-height: var(--reope-line-height-md); white-space: normal; text-align: start; }
+@supports (position-area: block-end) {
+  .info-text { margin: var(--reope-space-1) 0; position-anchor: --info; position-area: block-end span-inline-end; position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline; }
+}
+
 /* Tabs: an ink line under the selected tab. The row scrolls sideways in a narrow pane. */
 .tabs [role="tablist"] { display: flex; gap: var(--reope-space-1); border-bottom: 1px solid var(--reope-border); overflow-x: auto; scrollbar-width: none; }
 .tabs [role="tab"] { flex: none; padding: 0 var(--reope-space-2); border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: transparent; }
@@ -302,16 +313,18 @@ details.steps ul { padding: var(--reope-space-1) 0 0 var(--reope-space-4); color
 .side a[aria-current] { background: var(--reope-selection); font-weight: var(--reope-font-weight-semibold); }
 .filters { display: flex; flex-wrap: wrap; gap: var(--reope-space-2) var(--reope-space-3); align-items: end; }
 .filters .field { /* px: filter field width */ width: 160px; }
-/* Filter bar: the one filter panel, every row on one left edge: periods with Export at the end, the dates under Custom, then the fields with Apply and Clear.
+/* Filter bar: periods with Export at the end, then one panel with the dates under Custom, the fields with Apply and Clear, and Group by.
    width: a size container has no width of its own, so without it a parent that shrinks to fit would collapse the bar. */
 .filterbar { display: grid; gap: var(--reope-space-2); container-type: inline-size; width: 100%; }
+.filter-panel { display: grid; gap: var(--reope-space-2); padding: var(--reope-space-3); border: 1px solid var(--reope-border); border-radius: var(--reope-card-radius); background: var(--reope-surface-raised); box-shadow: var(--reope-shadow-card); }
+.group .filter-panel { padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; } /* no panel inside a panel */
 .filterbar > .top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--reope-space-2) var(--reope-space-3); }
 @container (max-width: 480px) {
   .filters .field { /* px: two to a row on a phone; one left over takes the row */ flex: 1 1 130px; width: auto; min-width: 0; }
   .filters .pair { width: 100%; }
   .filters .pair { grid-template-columns: minmax(0, 1fr); gap: var(--reope-space-2); }
 }
-/* Group by: a labelled row of check boxes under the filter bar. It applies at once. */
+/* Group by: a labelled row of check boxes, the last in the filter panel. It applies at once. */
 .groupby { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--reope-space-3); }
 .groupby > :first-child { color: var(--reope-text-muted); font-size: var(--reope-text-size-sm); }
 .legend { display: flex; flex-wrap: wrap; gap: var(--reope-space-1) var(--reope-space-4); font-size: var(--reope-text-size-sm); }

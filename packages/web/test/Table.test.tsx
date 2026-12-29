@@ -148,6 +148,13 @@ describe('Table rows that open', () => {
     expect(screen.queryByRole('link', { name: 'D-221' })).toBeNull();
   });
 
+  it('gives the first column room for the chevron, only when its rows unfold', () => {
+    const sized = columns.map((c, i) => (i === 0 ? { ...c, width: 100 } : c));
+    const first = (el: Element) => el.querySelector<HTMLElement>('col')!.style.width;
+    expect(first(render(<Table rows={doors} columns={sized} rowId={(d) => d.mark} onOpen={() => {}} />).container)).toBe('100px');
+    expect(first(render(<Table rows={doors} columns={sized} rowId={(d) => d.mark} onOpen={() => {}} detail={() => null} />).container)).toBe('118px');
+  });
+
   it('a row unfolds its detail below it, over every column', () => {
     render(<Table rows={doors} columns={columns} rowId={(d) => d.mark} selectable onOpen={() => {}} detail={(d) => d.mark === 'D-203' && <p>Mezzanine door</p>} />);
     expect(screen.getByRole('button', { name: 'D-203' }).getAttribute('aria-expanded')).toBe('true');

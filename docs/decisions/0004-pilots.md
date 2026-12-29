@@ -207,13 +207,19 @@ Dokk's panes closed with a cross without a border, while the crosses that remove
 
 Dokk put a card round every filter bar. A bar with only periods does not need one. With no card at all, the fields ran into the table under them, and two bars on one page looked like one form.
 
-**Verdict: System, not built.** Dokk now lets the periods stand on the page and puts the dates, the fields and Group by in one panel, with its own styles. `reope.css` should draw that panel. Until then, the manual only says to give two bars on a page a heading each.
+**Verdict: System. Built on 2026-12-29.** The periods stand on the page. `FilterBar` puts the dates, the fields and Group by, now its own `groupBy`, in one panel. In a card the panel has no edge, so there is never a panel in a panel. Two bars on a page get a heading each.
 
 ### 17. Nothing said that a row unfolds
 
 A row that unfolds in place looked like any other row, so Dokk's owner did not find what was under it.
 
-**Verdict: System, not built.** Dokk draws a chevron before the first cell's text, right when closed and down when open, on every table with `detail`. `Table` should do it by itself.
+**Verdict: System. Built on 2026-12-29.** A `Table` with `detail` draws a chevron before the first cell's text, right when closed and down when open.
+
+### 18. Nothing decided what is a tooltip
+
+Dokk had visible text, "i" buttons, hover cards and plain `title` tooltips, and no rule for which to use. Some explanations stood only in a `title`, where a keyboard does not reach them.
+
+**Verdict: System. Built on 2026-12-29.** The manual has a table that chooses. `Info` is the "i" button, moved from Dokk: a rule that asks for one needs the part.
 
 ## Lessons that wait or stay in Dokk
 
@@ -222,7 +228,6 @@ A row that unfolds in place looked like any other row, so Dokk's owner did not f
 | Tiles for "on" and "off" items, grouped by owner | Wait | Made for plans and teams |
 | Table rows that open to be edited | Wait | Dokk's company documents: the row is text, and its fields unfold under it. `Table` already unfolds a row, so this is a way to use it. Make it a pattern when a second tool edits a list this way |
 | Hover card | Wait | Only Dokk is known to have one |
-| An "i" button with a tooltip that also opens on keyboard focus | Wait | Dokk uses it for permissions. The strongest candidate here: any settings page has words to explain |
 | A line of explanation under a `Switch` | Wait | Dokk's team settings. In the system it could be tied to the switch for screen readers, which Dokk's own line is not |
 | "Add …" button that opens a searchable list | Wait | Made for the members and apps of a team |
 | Stacked bars per day | Wait | The system has chart styles that Dokk did not use. Look at why when a second tool needs a chart |
