@@ -31,6 +31,7 @@ An icon-only button needs a name for screen readers: `aria-label` on the web, `A
 **Close and remove.** A cross (`x`) is always a subtle button: no border, and a background on hover. It closes a pane or a message, or takes one item off the list it stands in. Its name says which ("Remove Door Ratings"). A **+** that adds keeps its border, so on and off items look different in one list.
 
 - Do: use the same cross for the same act in every list. When it cannot be undone, it asks first.
+- Do: edit a pane's item with a subtle `pencil` right after its name, not among the buttons that act on the pane.
 - Don't: use a cross to delete the thing itself, or put a lone Remove in a menu. Deleting for good and rare actions go in a [Menu](#menu).
 
 ```tsx
@@ -257,7 +258,7 @@ In WPF, a check box column is a `DataGridTemplateColumn` that holds a `CheckBox`
 
 The filter bar is the one filter panel. Every filter panel in every product uses it, so filters look and work the same on every page.
 
-Anatomy: a form above the table it filters. It has two rows, and a third only while people set their own dates. Every row starts at the same left edge. The bar has no card of its own: it stands on the page, or in the card of the table it filters. When a page has two filter bars, give each a heading.
+Anatomy: a form above the table it filters. It has two rows, and a third only while people set their own dates. Every row starts at the same left edge. When a page has two filter bars, give each a heading.
 
 1. **Periods and actions.** `period` takes the named periods ("Last 7 days") and draws them as a [Segmented](#segmented). `actions` is at the end of the row, for what works on the filtered result, such as Export. A control that sets a filter never goes there.
 2. **Dates**, only under Custom. Give the From and To fields in `dates`, in a `<div class="pair">`. The bar then adds a last period, **Custom**, which shows them.

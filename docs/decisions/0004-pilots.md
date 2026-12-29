@@ -205,9 +205,15 @@ Dokk's panes closed with a cross without a border, while the crosses that remove
 
 ### 16. Filters stood in a card of their own
 
-The card said that the filters were content, and cost 24 px on every page.
+Dokk put a card round every filter bar. A bar with only periods does not need one. With no card at all, the fields ran into the table under them, and two bars on one page looked like one form.
 
-**Verdict: System, as a rule.** A filter bar has no card of its own. Without the card, two filter bars on one page looked like one form, so each then needs a heading.
+**Verdict: System, not built.** Dokk now lets the periods stand on the page and puts the dates, the fields and Group by in one panel, with its own styles. `reope.css` should draw that panel. Until then, the manual only says to give two bars on a page a heading each.
+
+### 17. Nothing said that a row unfolds
+
+A row that unfolds in place looked like any other row, so Dokk's owner did not find what was under it.
+
+**Verdict: System, not built.** Dokk draws a chevron before the first cell's text, right when closed and down when open, on every table with `detail`. `Table` should do it by itself.
 
 ## Lessons that wait or stay in Dokk
 
