@@ -15,6 +15,8 @@ The Design Manual's chart order (olive, burgundy, olive-dark, yellow, gold) is n
 ### Chart rules
 
 - Label series directly where you can.
+- A series keeps its colour on every page and with every filter. Fix the colour to the name, not to the place in the list.
+- Every value can be read without a mouse. Let the bars take keyboard focus, or show the same values in a table.
 - Draw gridlines in `chart-grid` and axes in `chart-axis`.
 - Use tabular figures for values and the number format in [Units, numbers and dates](#units-numbers-and-dates).
 - Colour is never the only cue. In Windows high contrast, each series gets a pattern, the same in bars, legend and tooltip.

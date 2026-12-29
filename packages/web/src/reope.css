@@ -13,6 +13,8 @@ h3 { font-size: var(--reope-text-size-md); line-height: var(--reope-line-height-
 :focus-visible { outline: var(--reope-focus-ring-width) solid var(--reope-focus-ring); outline-offset: var(--reope-focus-ring-offset); }
 a { color: var(--reope-accent-text); text-underline-offset: 2px; }
 .muted { color: var(--reope-text-muted); }
+/* For screen readers only. */
+.sr-only { /* px: the smallest box a reader still finds */ position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .dim { color: var(--reope-text-subtle); }
 .num { font-variant-numeric: tabular-nums; text-align: right; }
 code { font: var(--reope-text-size-sm)/var(--reope-line-height-sm) var(--reope-font-mono); }
@@ -65,6 +67,13 @@ input[type="checkbox"][role="switch"] {
 }
 input[type="checkbox"][role="switch"]:checked { /* px: the thumb's 2 px inset */ background-color: var(--reope-accent); border-color: var(--reope-accent); --thumb: var(--reope-on-accent); background-position: right 2px center; }
 input[type="checkbox"][role="switch"]:disabled { background-color: var(--reope-disabled-bg); border-color: var(--reope-disabled-border); --thumb: var(--reope-text-disabled); cursor: default; }
+/* Segmented: joined buttons, one chosen: the selection tint and an ink edge. A row that wraps ends square, so it reads as going on. */
+.segmented { isolation: isolate; display: flex; flex-wrap: wrap; gap: var(--reope-space-1) 0; padding-left: 1px; }
+.segmented > button { margin-left: -1px; border-radius: 0; }
+.segmented > button:first-child { border-radius: var(--reope-radius-sm) 0 0 var(--reope-radius-sm); }
+.segmented > button:last-child { border-radius: 0 var(--reope-radius-sm) var(--reope-radius-sm) 0; }
+.segmented > button[aria-pressed="true"] { z-index: 1; background: var(--reope-selection); border-color: var(--reope-text); }
+.segmented > button:focus-visible { z-index: 2; }
 .field { display: grid; gap: var(--reope-space-1); min-width: 0; align-content: start; }
 .field > :first-child:is(span, label) { color: var(--reope-text-muted); font-size: var(--reope-text-size-sm); }
 .suffix { display: flex; align-items: center; gap: var(--reope-space-2); }
@@ -95,6 +104,8 @@ tbody tr:hover { background: var(--reope-surface); }
 tbody tr.selected, tbody tr.selected:hover { background: var(--reope-selection); }
 /* Row check box: the selection cue that is not colour, and the way to pick several rows. */
 :is(th, td).pick { width: 1px; padding-right: 0; }
+.pick input { display: block; }
+td > input:is([type="checkbox"], [type="radio"]) { vertical-align: middle; }
 td.clip { max-width: 0; width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 /* The full text shows while the row has keyboard focus, not only on hover (R26-F38). */
 td.clip:focus-within, tr:focus-within > td.clip { white-space: normal; overflow-wrap: anywhere; }
@@ -104,6 +115,36 @@ tr.issue th a { float: right; font-weight: var(--reope-font-weight-regular); }
 tr.issue .i { width: var(--reope-icon-size-sm); height: var(--reope-icon-size-sm); margin-right: var(--reope-space-1-5); vertical-align: -2px; color: var(--reope-warning-text); }
 tbody tr.issue:hover { background: transparent; }
 .scroll-x { overflow-x: auto; }
+/* A table that fits itself to its room (Table with a width or narrow on a column). Its widths come from the columns, never from the
+   rows, so rows that load later move nothing. */
+table.fitted { table-layout: fixed; }
+tr.opens { cursor: pointer; }
+/* The button that opens a row reads as the cell's own text. */
+td .row-open { display: block; height: auto; max-width: 100%; padding: 0; border: 0; background: none; color: inherit; text-align: inherit; white-space: inherit; overflow: hidden; text-overflow: ellipsis; }
+td .row-open:enabled:is(:hover, :active) { background: none; text-decoration: underline; }
+/* Inside the edge: a cell that cuts its text would cut a ring outside it. */
+td :is([data-open]):focus-visible { outline-offset: calc(-1 * var(--reope-focus-ring-width)); }
+.detail-row > td { height: auto; padding-block: var(--reope-space-2); white-space: normal; overflow-wrap: anywhere; }
+tbody tr:is(.detail-row, .add, .empty-row):hover { background: none; }
+:is(.add-note, .empty-row) > td { height: auto; color: var(--reope-text-muted); white-space: normal; overflow-wrap: anywhere; }
+/* The add row and its note are one entry. */
+tr.add:has(+ .add-note), tr.add:has(+ .add-note) > td { border-bottom: 0; }
+/* Text in the first column starts where the add row's typed text does: the input's border and padding. Stacked, it lines up with the labels. */
+table:not(.two-line) tr.add ~ tr:not(.add, .detail-row, .empty-row) > td:first-child:not(.pick) { padding-left: calc(2 * var(--reope-space-2) + 1px); }
+/* Two lines to a row, header too: a grid with one set of columns, and each .under cell on a line of its own. */
+table.two-line, table.two-line > * { display: block; }
+table.two-line tr { display: grid; grid-template-columns: var(--columns); align-items: center; border-bottom: 1px solid var(--reope-border); }
+table.two-line > tbody > tr:last-child { border-bottom: 0; }
+table.two-line :is(th, td) { height: auto; min-width: 0; padding-block: var(--reope-space-1); border: 0; }
+table.two-line td.clip { max-width: none; }
+table.two-line .under { grid-column: 1 / -1; }
+/* Several values under a row: each has its label beside it, and the header keeps only the labels that sort. */
+table.two-line th.quiet { padding: 0; }
+table.two-line .labelled { display: grid; grid-template-columns: /* px: label column */ 96px minmax(0, 1fr); align-items: baseline; gap: var(--reope-space-2); }
+table.two-line .labelled:empty { display: none; }
+.labelled > .label { color: var(--reope-text-muted); font-size: var(--reope-text-size-sm); white-space: normal; }
+.labelled > .clip { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+table.two-line :is(th, td):not(.under) ~ .under:not(.quiet) { padding-top: 0; }
 
 .i { width: var(--reope-icon-size-md); height: var(--reope-icon-size-md); flex: none; display: inline-block; background: currentColor; -webkit-mask: var(--src) center / contain no-repeat; mask: var(--src) center / contain no-repeat; }
 .bar { display: flex; align-items: center; gap: var(--reope-space-2); min-height: var(--reope-bar-height); padding: var(--reope-space-1-5) var(--reope-pane-padding); background: var(--reope-surface-raised); color: var(--reope-text); border-bottom: 2px solid var(--reope-title-bar-line); }
@@ -113,9 +154,11 @@ tbody tr.issue:hover { background: transparent; }
 .bar .end { margin-left: auto; display: flex; gap: 2px; align-items: center; }
 .group { background: var(--reope-surface-raised); border: 1px solid var(--reope-border); border-radius: var(--reope-card-radius); box-shadow: var(--reope-shadow-card); padding: var(--reope-card-padding-top) var(--reope-card-padding) var(--reope-card-padding); min-width: 0; }
 .group > header { display: flex; align-items: center; gap: var(--reope-space-2); min-height: var(--reope-line-height-md); margin-bottom: var(--reope-space-2); }
-.group > header .end { margin-left: auto; display: flex; }
+.group > header .end { margin-left: auto; display: flex; gap: var(--reope-space-2); }
 .group > header button { margin-block: calc(-1 * var(--reope-space-1)); } /* a button must not push the title down */
 .group > .flush { margin: 0 calc(-1 * var(--reope-card-padding)) calc(-1 * var(--reope-card-padding)); }
+/* The last row follows the card's round corners, so its tint and open-item line stay inside the card. */
+.group > .flush:last-child tbody:last-child tr:last-child { border-radius: 0 0 calc(var(--reope-card-radius) - 1px) calc(var(--reope-card-radius) - 1px); }
 .figures { display: flex; gap: var(--reope-space-2) var(--reope-figure-gap); flex-wrap: wrap; }
 .figures div { display: flex; flex-direction: column-reverse; min-width: 0; }
 .figures dt { color: var(--reope-text-muted); font-size: var(--reope-text-size-sm); }
@@ -130,13 +173,14 @@ tbody tr.issue:hover { background: transparent; }
 /* Removable tag: the close button fills the tag's height at the end, at least target-min wide. */
 .tag > button.icon { width: var(--reope-target-min); height: 100%; margin-right: calc(-1 * var(--reope-space-1-5)); border-radius: 0 var(--reope-radius-sm) var(--reope-radius-sm) 0; color: inherit; }
 .tag > button.icon .i { width: var(--reope-icon-size-sm); height: var(--reope-icon-size-sm); }
-/* Inline message: on its status tint, with an icon in the status text colour, so colour is never the only cue. */
-.message { display: flex; gap: var(--reope-space-2); align-items: flex-start; padding: var(--reope-space-1-5) var(--reope-space-2); border-radius: var(--reope-radius-sm); }
-.message .i { margin-top: 1px; }
-.message.danger { background: var(--reope-danger-tint); }
-.message.warning { background: var(--reope-warning-tint); }
-.message.success { background: var(--reope-success-tint); }
-.message.info { background: var(--reope-info-tint); }
+/* Inline message: on its status tint, with an edge and an icon in the status text colour, so colour is never the only cue.
+   The tint alone does not stand out from the page. */
+.message { display: flex; gap: var(--reope-space-2); align-items: flex-start; padding: var(--reope-space-1-5) var(--reope-space-2); border: 1px solid; border-radius: var(--reope-radius-sm); }
+.message .i { margin-top: calc((var(--reope-line-height-md) - var(--reope-icon-size-md)) / 2); }
+.message.danger { background: var(--reope-danger-tint); border-color: var(--reope-danger-text); }
+.message.warning { background: var(--reope-warning-tint); border-color: var(--reope-warning-text); }
+.message.success { background: var(--reope-success-tint); border-color: var(--reope-success-text); }
+.message.info { background: var(--reope-info-tint); border-color: var(--reope-info-text); }
 .message.danger .i { color: var(--reope-danger-text); }
 .message.warning .i { color: var(--reope-warning-text); }
 .message.success .i { color: var(--reope-success-text); }
@@ -145,6 +189,12 @@ tbody tr.issue:hover { background: transparent; }
 .selbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--reope-space-2); padding: var(--reope-space-1) var(--reope-space-2); border-radius: var(--reope-radius-sm); background: var(--reope-selection); }
 .selbar select { width: auto; }
 .selbar .actions { flex-wrap: nowrap; align-items: center; }
+
+/* The bar at the foot of a form or a pane: what waits to be saved, or what was just done and its Undo. It stays in view while
+   the content above it scrolls. */
+.foot-bar { position: sticky; bottom: 0; /* over a pressed or focused segment in the content */ z-index: 3; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--reope-space-2); padding: var(--reope-space-2) var(--reope-space-3); border: 1px solid var(--reope-border-strong); border-radius: var(--reope-radius-md); background: var(--reope-surface-raised); box-shadow: var(--reope-shadow-popover); }
+.foot-bar > p { flex: 1 1 12em; min-width: 0; max-width: none; display: flex; flex-wrap: wrap; gap: 0 var(--reope-space-3); overflow-wrap: anywhere; }
+.foot-bar > .actions { flex-wrap: nowrap; }
 
 /* Modal confirm: scrim behind, one question, the safe button takes focus. */
 .scrim { position: fixed; inset: 0; z-index: var(--reope-z-index-dialog); display: grid; place-items: center; padding: var(--reope-space-4); background: var(--reope-scrim); }
@@ -182,18 +232,35 @@ dialog.dialog::backdrop { background: var(--reope-scrim); }
 .step-count { color: var(--reope-text-muted); font-size: var(--reope-text-size-sm); }
 .onboarding-actions { flex: 1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--reope-space-2); }
 .onboarding-actions .end { margin-left: auto; display: flex; gap: var(--reope-space-2); }
-/* First-run banner: an info message at the top of the tool with Got it, which wraps below in a narrow pane. */
+/* A message with a button at its end, which wraps below in a narrow pane: the first-run banner, and Try again in Load. */
 .banner { flex-wrap: wrap; }
-.banner > div { flex: 1 1 12em; display: grid; gap: var(--reope-space-1); }
+/* The icon and the first line of text line up with the middle of the button. The sentences share a line when they fit. */
+.banner > .i { margin-top: calc((var(--reope-control-height) - var(--reope-icon-size-md)) / 2); }
+.banner > div { flex: 1 1 12em; display: flex; flex-wrap: wrap; gap: 0 var(--reope-space-1); padding-block: calc((var(--reope-control-height) - var(--reope-line-height-md)) / 2); }
 .banner > button { margin-left: auto; }
 /* Help drawer: over the right side of its nearest positioned box, the whole width in a narrow pane. */
 .drawer { /* px: drawer width */ position: absolute; inset-block: 0; right: 0; z-index: var(--reope-z-index-menu); width: min(320px, 100%); overflow: auto; display: grid; gap: var(--reope-space-2); align-content: start; padding: var(--reope-pane-padding); background: var(--reope-surface-raised); color: var(--reope-text); border-left: 1px solid var(--reope-border); box-shadow: var(--reope-shadow-popover); }
 .drawer > header { display: flex; align-items: center; justify-content: space-between; gap: var(--reope-space-2); }
 .empty { display: grid; justify-items: center; align-content: center; gap: var(--reope-space-2); text-align: center; padding: var(--reope-space-4); }
 .empty p { max-width: 44ch; color: var(--reope-text-muted); }
+.loading { color: var(--reope-text-muted); }
+/* Loading and busy show after a moment, so a quick answer does not flicker. */
+.loading { animation: reope-appear var(--reope-duration-fast) calc(2 * var(--reope-duration-base)) backwards; }
+.load[aria-busy="true"] > :not(.loading) { animation: reope-wait var(--reope-duration-fast) calc(2 * var(--reope-duration-base)) forwards; }
+@keyframes reope-appear { from { opacity: 0; } }
+@keyframes reope-wait { to { opacity: .6; } }
 .actions { display: flex; flex-wrap: wrap; gap: var(--reope-space-2); }
 .stack { display: grid; gap: var(--reope-card-gap); align-content: start; }
 .stack > * { min-width: 0; }
+/* A titled section in a stack starts well below the block above it, and its title sits close over its own content.
+   Not a dialog after a title: a margin would take it out of the middle of the window. */
+.stack > :is(h2, h3):not(:first-child) { margin-top: calc(var(--reope-space-6) - var(--reope-card-gap)); }
+.stack > :is(h2, h3) + :not(dialog) { margin-top: calc(var(--reope-space-1) - var(--reope-card-gap)); }
+/* Page title row. As high without buttons as with them, so the title stays put from page to page. */
+.page-header { display: grid; gap: var(--reope-space-1); }
+.page-header > div { display: flex; flex-wrap: wrap; align-items: center; gap: var(--reope-space-2); min-height: var(--reope-control-height); }
+.page-header .end { margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: var(--reope-space-2); }
+.page-header > p { max-width: 72ch; color: var(--reope-text-muted); }
 
 /* Tool window and docked pane: header, scrolling middle, footer that stays. */
 .window { height: 100vh; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
@@ -226,15 +293,24 @@ details.steps ul { padding: var(--reope-space-1) 0 0 var(--reope-space-4); color
 .bar nav a:hover, .side a:hover { background: var(--reope-control-hover); }
 .bar nav a[aria-current] { font-weight: var(--reope-font-weight-semibold); text-decoration: underline 2px var(--reope-text); text-underline-offset: var(--reope-space-1-5); }
 .shell { /* px: page shell widths: side nav, page width, page padding */ display: grid; grid-template-columns: 184px minmax(0, 1fr); gap: var(--reope-space-6); max-width: 1240px; margin: 0 auto; padding: 20px 20px 40px; }
-.shell h1 { font-size: var(--reope-text-size-2xl); line-height: var(--reope-line-height-2xl); }
+:is(.shell, .page-header) h1 { font-size: var(--reope-text-size-2xl); line-height: var(--reope-line-height-2xl); }
 .side ul { display: grid; gap: 2px; }
+.side-title { margin-bottom: var(--reope-space-2); padding: 0 var(--reope-space-2); }
+.side-label { padding: var(--reope-space-3) var(--reope-space-2) var(--reope-space-1); color: var(--reope-text-muted); font-size: var(--reope-text-size-sm); }
+.side-toggle { display: none; }
 .side a { display: flex; align-items: center; gap: var(--reope-space-2); height: var(--reope-row-height); padding: 0 var(--reope-space-2); color: inherit; text-decoration: none; border-radius: var(--reope-radius-sm); }
 .side a[aria-current] { background: var(--reope-selection); font-weight: var(--reope-font-weight-semibold); }
 .filters { display: flex; flex-wrap: wrap; gap: var(--reope-space-2) var(--reope-space-3); align-items: end; }
 .filters .field { /* px: filter field width */ width: 160px; }
-/* Filter bar: the one filter panel. Apply and Clear sit beside the fields; presets and Export sit end-aligned under them. */
-.filterbar { display: grid; gap: var(--reope-space-2); }
-.filterbar > .actions { justify-content: flex-end; }
+/* Filter bar: the one filter panel, every row on one left edge: periods with Export at the end, the dates under Custom, then the fields with Apply and Clear.
+   width: a size container has no width of its own, so without it a parent that shrinks to fit would collapse the bar. */
+.filterbar { display: grid; gap: var(--reope-space-2); container-type: inline-size; width: 100%; }
+.filterbar > .top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--reope-space-2) var(--reope-space-3); }
+@container (max-width: 480px) {
+  .filters .field { /* px: two to a row on a phone; one left over takes the row */ flex: 1 1 130px; width: auto; min-width: 0; }
+  .filters .pair { width: 100%; }
+  .filters .pair { grid-template-columns: minmax(0, 1fr); gap: var(--reope-space-2); }
+}
 /* Group by: a labelled row of check boxes under the filter bar. It applies at once. */
 .groupby { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--reope-space-3); }
 .groupby > :first-child { color: var(--reope-text-muted); font-size: var(--reope-text-size-sm); }
@@ -264,13 +340,14 @@ details.steps ul { padding: var(--reope-space-1) 0 0 var(--reope-space-4); color
 .wide { grid-column: 1 / -1; }
 /* Master-detail: a .split with a .detail keeps the list beside the detail, which scrolls on its own and has a close button.
    When the split is narrower than 760 px the detail is the page: the list hides and the back link shows. */
-.split:has(> .detail) { container-type: inline-size; }
+.split:has(> .detail) { container-type: inline-size; width: 100%; } /* width: as for the filter bar, or a parent that shrinks to fit collapses it */
 .split > .detail { position: sticky; top: var(--reope-space-4); max-height: calc(100vh - 2 * var(--reope-space-4)); overflow: auto; }
 .detail > header { flex-wrap: wrap; }
 .detail .back { display: none; flex-basis: 100%; }
-/* The open row: a 2 px ink mark at its start as well as the tint, so the tint is never the only cue. */
-tbody tr[aria-current="true"] { background: var(--reope-selection); }
-tbody tr[aria-current="true"] > :first-child { box-shadow: inset 2px 0 var(--reope-text); }
+/* The open item, a table row or a card in a list: an ink line all the way round as well as the tint, so the tint is never the
+   only cue. An outline inside the edge moves nothing; a focused card keeps its focus ring instead. */
+:is(tbody tr, li, .group)[aria-current="true"] { background: var(--reope-selection); }
+:is(tbody tr, li, .group)[aria-current="true"]:not(:focus-visible) { outline: 1px solid var(--reope-text); outline-offset: -1px; }
 @container (max-width: 760px) {
   .split > :not(.detail) { display: none; }
   .split > .detail { grid-column: 1 / -1; position: static; max-height: none; overflow: visible; }
@@ -286,13 +363,21 @@ tr.add button.icon { width: var(--reope-control-height); height: var(--reope-con
 
 /* Narrow pane: tighter cells, so short values still fit beside a scrollbar. */
 @media (max-width: 360px) {
-  :not(.flush) > table :is(th, td) { padding-inline: var(--reope-space-1); }
+  :not(.flush, .flush *) > table :is(th, td) { padding-inline: var(--reope-space-1); }
   /* The main button takes the whole row in a narrow docked pane; the others wrap below it (R26-F14). */
   .actions > button.primary { flex: 1 1 100%; }
 }
 @media (max-width: 760px) {
   .split, .shell { grid-template-columns: minmax(0, 1fr); }
-  .side ul { display: flex; flex-wrap: wrap; }
+  /* The side list folds into one button that names the open page. */
+  .side { display: grid; gap: var(--reope-space-2); }
+  .side-title { margin: 0; padding: 0; }
+  .side-toggle { display: flex; min-width: 0; justify-content: flex-start; }
+  .side-toggle > span:not(.i) { overflow: hidden; text-overflow: ellipsis; }
+  .side-toggle > :last-child { margin-left: auto; }
+  .side-toggle, .side a { /* px: high enough for a finger */ height: 36px; }
+  .side.folds > .side-list:not(.open) { display: none; }
+  .side.folds > .side-list { padding: var(--reope-space-1); border: 1px solid var(--reope-border); border-radius: var(--reope-radius-md); background: var(--reope-surface-raised); }
   .shell { padding: var(--reope-space-3); gap: var(--reope-space-4); }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
@@ -310,15 +395,17 @@ tr.add button.icon { width: var(--reope-control-height); height: var(--reope-con
   .cat-plum { /* px: pattern */ --hc-fill: radial-gradient(circle, CanvasText 1px, Canvas 1.5px) 0 0 / 4px 4px; }
   .cat-teal { --hc-fill: Canvas; }
   .day i, .legend i, .tip i { forced-color-adjust: none; background: var(--hc-fill); outline: 1px solid CanvasText; outline-offset: -1px; }
-  .selbar, .said, .banner { outline: 1px solid CanvasText; }
+  .selbar, .said { outline: 1px solid CanvasText; }
   .tabs [role="tab"] { border-bottom-color: Canvas; }
   .tabs [role="tab"][aria-selected="true"] { border-bottom-color: Highlight; }
   .side a[aria-current] { outline: 1px solid CanvasText; }
-  tbody tr[aria-current="true"] { outline: 2px solid Highlight; outline-offset: -2px; }
+  :is(tbody tr, li, .group)[aria-current="true"]:not(:focus-visible) { outline: 2px solid Highlight; outline-offset: -2px; }
   button.primary, button.danger, :is(input, select, textarea)[aria-invalid="true"] { border-width: 2px; }
   progress { forced-color-adjust: none; background: Canvas; outline: 1px solid CanvasText; }
   progress::-webkit-progress-value { background: Highlight; }
   .field .error .i, .message.danger .i { background: CanvasText; }
+  .segmented > button[aria-pressed="true"] { forced-color-adjust: none; background: Highlight; border-color: Highlight; color: HighlightText; outline-color: CanvasText; }
+  .segmented > button[aria-pressed="true"]:disabled { background: GrayText; border-color: GrayText; color: Canvas; }
   /* The switch draws its own track and thumb, so it picks the system colours itself. */
   input[type="checkbox"][role="switch"] { forced-color-adjust: none; background-color: Canvas; border-color: CanvasText; --thumb: CanvasText; }
   input[type="checkbox"][role="switch"]:checked { background-color: Highlight; border-color: Highlight; --thumb: HighlightText; }

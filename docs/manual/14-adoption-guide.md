@@ -32,7 +32,24 @@ A tool with many hard-coded colours can start with `ApplyReopeTheme(lightOnly: t
 2. Import `@reopecom/design/reope.css`. With no `data-theme`, the page follows the operating system's theme.
 3. Use `@reopecom/design/preact` for Preact pages. Other pages use the same elements and classes in plain HTML.
 4. Use the admin page shell from [Layout templates](#layout-templates).
+5. Check your own CSS for broad rules, as below.
+
+### Your CSS and the layer
+
+The look in `reope.css` is in a cascade layer named `reope`. Any rule of yours outside a layer wins over it, whatever the selectors and the order of the files. So a class of yours that has the same name as one of ours, such as `.field`, does what you wrote. Fonts, tokens and the old ToolMaker variable names are not in the layer.
+
+This also means that a broad rule of yours wins over our components. `button { background: gray; }` makes the main button gray, and `* { padding: 0; }` takes the padding from every control. Remove such rules, or put them in a layer that comes before ours. The order must be set before `reope.css` loads:
+
+```css
+/* order.css, loaded before reope.css */
+@layer reset, reope;
+```
+
+```css
+/* your own CSS */
+@layer reset { * { margin: 0; padding: 0; } }
+```
 
 ### ToolMaker tool
 
-ToolMaker injects its theme CSS before the tool's own CSS. In the ToolMaker pilot, `reope.css` replaces that file, and ToolMaker gets its own theme message. A tool uses the theme's variables and does not declare its own colours. Tools made before the change keep their old variable names through major version 1.
+ToolMaker injects its theme CSS before the tool's own CSS. In the ToolMaker pilot, `reope.css` replaces that file, and ToolMaker gets its own theme message. A tool uses the theme's variables and does not declare its own colours. A generated tool often writes broad rules such as `button { … }`, and those win over the `reope` layer, so the pilot must test that first. Tools made before the change keep their old variable names through major version 1.

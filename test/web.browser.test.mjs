@@ -27,6 +27,16 @@ test('tool_override_after_reope_css_wins (in a browser)', { skip }, async () => 
   await p.close();
 });
 
+// The class names are plain words, so an app can have the same ones. Its rule wins, even loaded first and with a weaker selector.
+test('an_app_rule_beats_the_system_look', { skip }, async () => {
+  const p = await page('</head><body><button class="primary">Run</button><div class="field"><span>Name</span></div></body></html>', { reducedMotion: true });
+  await p.eval(`document.head.insertAdjacentHTML('afterbegin', '<style>button { background: rgb(1, 2, 3); } .field { display: flex; }</style>')`);
+  assert.equal(await p.eval('getComputedStyle(document.querySelector("button")).backgroundColor'), 'rgb(1, 2, 3)');
+  assert.equal(await p.eval('getComputedStyle(document.querySelector(".field")).display'), 'flex');
+  assert.equal(await p.eval('getComputedStyle(document.querySelector("button")).cursor'), 'pointer', 'what the app leaves alone stays ours');
+  await p.close();
+});
+
 test('aliases_follow_nested_theme (in a browser)', { skip }, async () => {
   const p = await page('</head><body><div id="d" data-theme="dark"><p style="background: var(--bg)">Dark</p></div><p id="l" style="background: var(--bg)">Light</p></body></html>');
   assert.equal(await p.eval('getComputedStyle(document.querySelector("#d p")).backgroundColor'), 'rgb(16, 15, 14)');
@@ -122,7 +132,146 @@ test('master_detail_keeps_the_list_until_narrow (in a browser)', { skip }, async
   assert.equal(await p.eval('getComputedStyle(document.querySelector("#detail-1100")).overflowY'), 'auto', 'the detail scrolls on its own');
   assert.deepEqual([await shown('#list-600'), await shown('#detail-600'), await shown('#detail-600 .back'), await shown('#detail-600 .close')], [false, true, true, false], 'narrow');
   assert.equal(await p.eval('Math.round(document.querySelector("#detail-600").getBoundingClientRect().width)'), 600, 'the detail takes the page');
-  const cue = await p.eval('getComputedStyle(document.querySelector("#list-1100 td")).boxShadow');
-  assert.notEqual(cue, 'none', 'the open row has a mark, not only a tint');
+  await p.close();
+});
+
+// The side list folds into one button in a narrow window, and the title row of a page stays above its text inside a card.
+test('side_list_folds_in_a_narrow_window (in a browser)', { skip }, async () => {
+  const preview = (n, width) => browser.open(pathToFileURL(join(root, `packages/web/previews/${n}.html`)).href, { width, height: 800 });
+  const shown = (p) => p.eval('[".side-toggle", ".side-list"].map((s) => document.querySelector(s).getBoundingClientRect().height > 0)');
+  const wide = await preview('SideNav', 1000);
+  assert.deepEqual(await shown(wide), [false, true], 'wide');
+  await wide.close();
+  const p = await preview('SideNav', 375);
+  assert.deepEqual(await shown(p), [true, false], 'narrow');
+  await p.eval('document.querySelector(".side-toggle").click()');
+  await new Promise((r) => setTimeout(r, 100));
+  assert.deepEqual(await shown(p), [true, true], 'open');
+  await p.close();
+  const h = await preview('PageHeader', 1000);
+  assert.ok(await h.eval('[...document.querySelectorAll(".page-header > p")].every((t) => t.getBoundingClientRect().top >= t.previousElementSibling.getBoundingClientRect().bottom)'), 'the text is under the title');
+  await h.close();
+});
+
+// The bar with Save or Undo stays at the foot of the window while a long form scrolls, over the form's own controls.
+test('foot_bar_stays_in_view (in a browser)', { skip }, async () => {
+  const p = await page('</head><body><section class="group stack"><div style="height: 2000px"><button style="position: absolute; top: 560px">Under</button></div><div class="foot-bar"><p>A long sentence that says what waits and why</p><div class="actions"><button class="primary">Save</button><button>Discard</button></div></div></section></body></html>', { width: 320, height: 600 });
+  const [bottom, tops, left] = await p.eval('(() => { const r = (s) => [...document.querySelectorAll(s)].map((e) => e.getBoundingClientRect()); return [r(".foot-bar")[0].bottom, r(".foot-bar button").map((b) => b.top), r(".foot-bar p")[0].left - r(".foot-bar")[0].left]; })()');
+  assert.equal(bottom, 600, 'at the foot of the window');
+  assert.equal(tops[0], tops[1], 'the buttons stay on one row');
+  assert.ok(left < 20, 'the text starts at the left');
+  await p.close();
+});
+
+// A size container has no width of its own, so a parent that shrinks to fit must not collapse the split to nothing.
+test('split_fills_a_parent_that_shrinks_to_fit (in a browser)', { skip }, async () => {
+  const p = await page(`</head><body><div style="display: flex; flex-direction: column; align-items: flex-start"><div class="split"><section class="group">List</section><section class="group detail">Detail</section></div></div></body></html>`, { width: 375, height: 800 });
+  assert.deepEqual(await p.eval('[".split", ".detail"].map((s) => document.querySelector(s).getBoundingClientRect().width)'), [375, 375]);
+  await p.close();
+});
+
+// The open item has one mark, for a table row and a card in a list: the tint and a line all the way round, which moves nothing
+// and stays in high contrast.
+test('open_item_has_an_outline (in a browser)', { skip }, async () => {
+  const list = (id, open) => `<div id="${id}"><table><tbody><tr class="item"${open}><td>Door ratings</td></tr></tbody></table><ul><li class="item"${open}>Team</li><li class="group item"${open}>Team</li></ul></div>`;
+  for (const forcedColors of [false, true]) {
+    const p = await page(`</head><body>${list('open', ' aria-current="true"')}${list('rest', '')}</body></html>`, { forcedColors });
+    const items = (id) => p.eval(`[...document.querySelectorAll('#${id} .item')].map((e) => { const s = getComputedStyle(e), r = e.getBoundingClientRect(); return { line: s.outlineStyle, inside: parseFloat(s.outlineOffset) === -parseFloat(s.outlineWidth), bg: s.backgroundColor, size: [r.width, r.height] }; })`);
+    const open = await items('open'), rest = await items('rest');
+    assert.equal(open.length, 3);
+    for (const [i, o] of open.entries()) {
+      assert.ok(o.line === 'solid' && o.inside, `item ${i} has a line inside its edge (forced colours ${forcedColors})`);
+      assert.deepEqual(o.size, rest[i].size, 'and keeps its size');
+      if (!forcedColors) assert.notEqual(o.bg, rest[i].bg, 'and the tint');
+    }
+    await p.close();
+  }
+});
+
+// Segmented: one row of joined buttons that wraps instead of clipping, marks the chosen one without colour and without a width
+// jump, and stays a 24 px target in the compact density.
+test('segmented_wraps_and_marks_the_chosen_one (in a browser)', { skip }, async () => {
+  const group = (id, chosen) => `<div class="segmented" role="group" aria-label="Period" id="${id}">${['Last 24 hours', 'Last 7 days', 'Last 30 days', 'All time']
+    .map((l, i) => `<button type="button" aria-pressed="${i === chosen}">${l}</button>`).join('')}</div>`;
+  const p = await page(`</head><body data-density="compact"><div style="width: 600px">${group('wide', 1)}${group('none', -1)}</div><div style="width: 200px" id="pane">${group('narrow', 1)}</div></body></html>`);
+  const boxes = (id) => p.eval(`[...document.querySelectorAll('#${id} button')].map((b) => { const r = b.getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height, right: r.right, edge: getComputedStyle(b).borderTopColor }; })`);
+  const wide = await boxes('wide'), none = await boxes('none'), narrow = await boxes('narrow');
+  assert.equal(new Set(wide.map((b) => b.y)).size, 1, 'one row when there is room');
+  for (let i = 1; i < 4; i++) assert.ok(Math.abs(wide[i].x - (wide[i - 1].right - 1)) < 0.1, 'joined: neighbours share one edge');
+  assert.deepEqual(wide.map((b) => b.w), none.map((b) => b.w), 'choosing one moves nothing');
+  assert.notEqual(wide[1].edge, wide[2].edge, 'the chosen one has its own edge, not only a tint');
+  assert.ok(new Set(narrow.map((b) => b.y)).size > 1, 'wraps in a narrow pane');
+  const pane = await p.eval('document.getElementById("pane").getBoundingClientRect().right');
+  for (const b of [...wide, ...narrow]) assert.ok(b.h >= 24 && b.w >= 24, `target ${b.w}x${b.h}`);
+  for (const b of narrow) assert.ok(b.right <= pane, 'nothing is clipped');
+  await p.close();
+});
+
+// Filter bar: every row starts on one left edge, Export ends the period row, From and To wrap together, and fields stand two to a row in a narrow bar,
+// also inside a parent that shrinks to fit.
+test('filterbar_has_one_left_edge (in a browser)', { skip }, async () => {
+  const field = (l) => `<div class="field"><label>${l}</label><input type="date" aria-label="${l}"></div>`;
+  const bar = (w) => `<div style="width: ${w}px; display: flex; flex-direction: column; align-items: flex-start"><form class="filterbar" id="b${w}"><div class="top"><div class="segmented"><button type="button">All time</button></div><div class="actions"><button type="button">Export</button></div></div>`
+    + `<div class="filters">${field('Org')}${field('App')}<div class="pair">${field('From')}${field('To')}</div><div class="actions"><button>Show</button></div></div></form></div>`;
+  const p = await page(`</head><body>${[1100, 600, 340].map(bar).join('')}</body></html>`, { width: 1200, height: 900 });
+  const at = (w, sel) => p.eval(`[...document.querySelectorAll('#b${w} ${sel}')].map((e) => { const r = e.getBoundingClientRect(); return { x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width) }; })`);
+  for (const w of [1100, 600, 340]) {
+    const [bar] = await at(w, '');
+    assert.equal(bar.w, w, 'the bar fills its parent');
+    for (const row of [await at(w, '.segmented button'), await at(w, '.filters .field')]) assert.equal(row[0].x, bar.x, `${w}: one left edge`);
+    const [out] = await at(w, '.top > .actions button');
+    assert.equal(out.x + out.w, bar.x + bar.w, `${w}: Export at the end of the period row`);
+  }
+  assert.deepEqual((await at(1100, '.field')).map((f) => f.w), [160, 160, 160, 160]);
+  const [org, , from, to] = await at(600, '.field');
+  assert.ok(from.y > org.y && from.y === to.y, 'From and To move to the next row together');
+  const [a, b, c, d] = await at(340, '.field');
+  assert.ok(a.y === b.y && a.w === b.w && a.w > 130, 'two to a row in a narrow bar');
+  assert.ok(c.w === 340 && d.w === 340 && d.y > c.y, 'and dates at full width');
+  await p.close();
+});
+
+// The Runs table in the Table preview: 640 px of columns and 128 px for the message, in a card with 12 px of padding a side.
+test('table_fits_itself_to_its_room', { skip }, async () => {
+  const p = await browser.open(pathToFileURL(join(root, 'packages/web/previews/Table.html')).href, { width: 1900, height: 900 });
+  const at = async (width) => {
+    await p.eval(`document.querySelector('table.fitted').closest('section').style.width = '${width}px'`);
+    await p.settle();
+    return p.eval(`(() => {
+      const t = document.querySelector('table.fitted'), box = t.parentElement, r = (e) => e.getBoundingClientRect(), row = t.tBodies[0].rows[0], head = t.tHead.rows[0];
+      return { heads: [...head.cells].map((c) => c.textContent).join(), scrolls: box.scrollWidth > box.clientWidth + 1,
+        lined: [...row.cells].every((c, i) => Math.abs(r(c).left - r(head.cells[i]).left) < 1), detail: Math.round(r(t.querySelector('.detail-row td')).width - r(t).width),
+        below: r(row.cells[row.cells.length - 1]).top >= r(row.cells[0]).bottom - 1 };
+    })()`);
+  };
+  const fits = { scrolls: false, lined: true, detail: 0 };
+  assert.deepEqual(await at(800), { ...fits, heads: 'Started,Result,Tool,Project,Seconds,Message', below: false });
+  assert.deepEqual(await at(720), { ...fits, heads: 'Started,Result,Tool,Project,Message', below: false });
+  assert.deepEqual(await at(560), { ...fits, heads: 'Started,Result,Tool,Message', below: false });
+  assert.deepEqual(await at(360), { ...fits, heads: 'Started,Result,Tool,Message', below: true });
+  assert.deepEqual(await at(800), { ...fits, heads: 'Started,Result,Tool,Project,Seconds,Message', below: false }, 'and back again');
+  await p.close();
+});
+
+// The two Levels tables in the Table preview: wide, and 320 px where Height and Use stand under the row.
+test('table_add_row_adds_with_the_keyboard_at_every_width', { skip }, async () => {
+  const p = await browser.open(pathToFileURL(join(root, 'packages/web/previews/Table.html')).href, { width: 1900, height: 900 });
+  await p.settle();
+  const press = (key, code) => p.send('Input.dispatchKeyEvent', { type: 'keyDown', key, code: key, windowsVirtualKeyCode: code, text: key === 'Enter' ? '\r' : undefined });
+  for (const n of [0, 1]) {
+    const t = `[...document.querySelectorAll('table:has(tr.add)')][${n}]`;
+    const look = await p.eval(`(() => { const t = ${t}, box = t.closest('.scroll-x'), r = (e) => e.getBoundingClientRect(), add = t.querySelector('tr.add');
+      const text = document.createRange(); text.selectNodeContents(t.querySelector('tr:not(.add) td')); const input = add.querySelector('input'), css = getComputedStyle(input);
+      return { fits: box.scrollWidth <= box.clientWidth + 1, fields: [...add.querySelectorAll('input')].filter((i) => r(i).width > 40).length, offset: Math.round(r(text).left - r(input).left - parseFloat(css.paddingLeft) - 1) }; })()`);
+    assert.deepEqual(look, { fits: true, fields: 3, offset: n ? -9 : 0 }, `table ${n}`);
+    await p.eval(`${t}.querySelector('tr.add input').focus()`);
+    await press('Enter', 13);
+    assert.equal(await p.eval(`${t}.querySelectorAll('tbody tr:not(.add)').length`), 3, 'an empty name adds nothing');
+    await p.send('Input.insertText', { text: 'Level 03' });
+    await p.settle();
+    await press('Enter', 13);
+    await p.settle();
+    assert.deepEqual(await p.eval(`[${t}.querySelectorAll('tbody tr:not(.add)').length, document.activeElement === ${t}.querySelector('tr.add input'), document.activeElement.value]`), [4, true, '']);
+  }
   await p.close();
 });

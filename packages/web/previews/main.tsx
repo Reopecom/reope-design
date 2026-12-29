@@ -2,7 +2,7 @@
 // ReopePreviews.show('<Name>'); ?density=compact switches density. The ToolMaker mockup is in toolmaker.tsx.
 import { render, type ComponentChildren } from 'preact';
 import { useState } from 'preact/hooks';
-import { Button, Checkbox, Confirm, Dialog, EmptyState, Field, FilterBar, FirstRunBanner, HelpDrawer, Icon, Menu, Message, Onboarding, Select, Switch, Table, Tabs, Tag, type Sort, type Step } from '../src/preact';
+import { Button, Checkbox, Confirm, Dialog, EmptyState, Field, FilterBar, FirstRunBanner, HelpDrawer, Icon, Load, Menu, Message, Onboarding, PageHeader, SaveBar, Segmented, Select, SideNav, Switch, Table, Tabs, Tag, type Sort, type Step, Undo } from '../src/preact';
 import icons from '../src/icons.json';
 
 export { toolmaker } from './toolmaker';
@@ -49,11 +49,30 @@ function DialogStates() {
 
 function ConfirmStates() {
   const [open, setOpen] = useState(false);
+  const [adding, setAdding] = useState(false);
   return (
+    <>
     <State name="Closed: the button that opens it">
       <Button onClick={() => setOpen(true)}>Delete setup…</Button>
       <Confirm open={open} title="Delete the setup “Room numbers to doors”?" text="It is removed from this computer, and the 2 tasks that use it stop running. You can't undo this."
         action="Delete setup" onConfirm={() => setOpen(false)} onCancel={() => setOpen(false)} />
+    </State>
+    <State name="An action that adds: tone primary">
+      <Button onClick={() => setAdding(true)}>Add everyone…</Button>
+      <Confirm open={adding} tone="primary" title="Add every member to Structural?" text="Adds 42 members. They get its apps when they next start Revit."
+        action="Add everyone" onConfirm={() => setAdding(false)} onCancel={() => setAdding(false)} />
+    </State>
+    </>
+  );
+}
+
+function UndoStates() {
+  const [members, setMembers] = useState(['Ada', 'Bo', 'Cleo']);
+  const [gone, setGone] = useState('Dag');
+  return (
+    <State name="Remove a member to see it name them">
+      {members.map((m) => <Tag key={m} removeLabel={`Remove ${m}`} onRemove={() => { setMembers(members.filter((o) => o !== m)); setGone(m); }}>{m}</Tag>)}
+      {gone && <Undo key={gone} onUndo={() => { setMembers([...members, gone].sort()); setGone(''); }} onClose={() => setGone('')}>Removed {gone} from Structural.</Undo>}
     </State>
   );
 }
@@ -135,6 +154,80 @@ function HelpDrawerStates() {
   );
 }
 
+/** Under 760 px the list folds into one button. */
+function SideNavPage() {
+  const [page, setPage] = useState('#usage');
+  return (
+    <SideNav label="Admin" title={<h2>Northlight Architects</h2>} current={page} onNavigate={setPage} groups={[
+      { items: [{ label: 'Members', href: '#members', icon: 'users' }, { label: 'Apps', href: '#apps', icon: 'layout-grid' }, { label: 'Usage', href: '#usage', icon: 'chart-column' }] },
+      { label: 'ToolMaker', items: [{ label: 'Billing', href: '#billing', icon: 'scroll-text', end: <Icon name="shield" /> }, { label: 'Usage', href: '#toolmaker', icon: 'sparkles' }] },
+    ]} />
+  );
+}
+
+/** Try again loads for a second and then works; the last one was shown before the failure. */
+function LoadStates() {
+  const [first, setFirst] = useState<{ levels: string[] | null; error: string | null }>({ levels: null, error: 'The server did not answer. Check your connection.' });
+  const retry = () => { setFirst({ levels: null, error: null }); setTimeout(() => setFirst({ levels: ['Level 01', 'Level 02'], error: null }), 1000); };
+  const list = (levels: string[]) => <ul>{levels.map((l) => <li key={l}>{l}</li>)}</ul>;
+  return (
+    <>
+      <section class="group"><header><h2>Loading</h2></header><Load what="the levels" value={null} onRetry={() => {}}>{list}</Load></section>
+      <section class="group"><header><h2>Failed</h2></header><Load what="the levels" value={first.levels} error={first.error} onRetry={retry}>{list}</Load></section>
+      <section class="group"><header><h2>Failed after it was shown</h2></header><Load what="the levels" value={['Level 01']} error="The server did not answer. Check your connection." onRetry={() => {}}>{list}</Load></section>
+      <section class="group"><header><h2>Empty</h2></header><Load what="the levels" value={[]} onRetry={() => {}} empty={<EmptyState title="No levels yet" text="Add a level in Revit, then load again." />}>{list}</Load></section>
+      <section class="group"><header><h2>Busy</h2></header><Load what="the levels" value={['Level 01']} busy onRetry={() => {}}>{list}</Load></section>
+    </>
+  );
+}
+
+function Levels({ width }: { width?: number }) {
+  const [levels, setLevels] = useState([{ name: 'Level 01', height: '0', use: 'Offices' }, { name: 'Level 02', height: '3600', use: 'Offices' }, { name: 'Roof', height: '7200', use: 'Plant' }]);
+  const [name, setName] = useState(''), [height, setHeight] = useState(''), [use, setUse] = useState('');
+  const taken = levels.some((l) => l.name === name.trim());
+  return (
+    <section class="group" style={width ? { width } : undefined}><header><h2>Levels, with an add row</h2></header>
+      <Table rows={levels} rowId={(l) => l.name} empty="No levels yet."
+        add={{
+          label: 'Add level', disabled: !name.trim() || taken, note: taken && `${name.trim()} is there already.`,
+          onAdd: () => { setLevels([...levels, { name: name.trim(), height: height || '0', use }]); setName(''); setHeight(''); setUse(''); },
+        }}
+        columns={[
+          { header: 'Level', cell: (l) => l.name, add: (form) => <input form={form} aria-label="Level" placeholder="e.g. Level 03" value={name} onInput={(e) => setName(e.currentTarget.value)} /> },
+          { header: 'Height (mm)', cell: (l) => l.height, width: 104, narrow: 'below', add: (form) => <input form={form} aria-label="Height (mm)" inputMode="numeric" value={height} onInput={(e) => setHeight(e.currentTarget.value)} /> },
+          { header: 'Use', cell: (l) => l.use, width: 160, narrow: 'hide', add: (form) => <input form={form} aria-label="Use" value={use} onInput={(e) => setUse(e.currentTarget.value)} /> },
+          { header: 'Actions', hideHeader: true, width: 48, cell: (l) => <Button icon="x" aria-label={`Remove ${l.name}`} onClick={() => setLevels(levels.filter((x) => x !== l))} /> },
+        ]} />
+    </section>
+  );
+}
+
+type Run = { id: string; at: string; status: 'danger' | 'success' | 'warning'; result: string; tool: string; project: string; seconds: number; message: string };
+const runs: Run[] = [
+  { id: 'r3', at: '2026-12-29 14:05', status: 'danger', result: 'Failed', tool: 'Door ratings', project: 'Harbour House', seconds: 12, message: 'The model was closed before the run ended. Nothing was changed.' },
+  { id: 'r2', at: '2026-12-29 11:40', status: 'warning', result: '2 skipped', tool: 'Room sync', project: 'Harbour House', seconds: 48, message: '124 rooms were updated. 2 rooms have no number and were skipped.' },
+  { id: 'r1', at: '2026-12-28 16:22', status: 'success', result: 'Done', tool: 'Sheet export with a long name', project: 'North Quay, block B', seconds: 7, message: '18 sheets were exported.' },
+];
+
+/** The table fits itself: as its room shrinks, Seconds and Project go, and then the message moves under its row. */
+function Runs({ width }: { width?: number }) {
+  const [open, setOpen] = useState<string | null>(width ? null : 'r2');
+  return (
+    <section class="group" style={width ? { width } : undefined}><header><h2>Runs, newest first</h2></header>
+      <Table rows={runs} rowId={(r) => r.id} onOpen={(r) => setOpen(open === r.id ? null : r.id)}
+        detail={(r) => open === r.id && <><p>{r.message}</p><p class="muted">{r.project}, {r.seconds} seconds.</p></>}
+        columns={[
+          { header: 'Started', cell: (r) => r.at, width: 136 },
+          { header: 'Result', cell: (r) => <Tag status={r.status}>{r.result}</Tag>, width: 104 },
+          { header: 'Tool', cell: (r) => r.tool, clip: true, width: 160 },
+          { header: 'Project', cell: (r) => r.project, clip: true, width: 160, narrow: 'hide' },
+          { header: 'Seconds', cell: (r) => r.seconds, num: true, width: 80, narrow: 'hide' },
+          { header: 'Message', cell: (r) => r.message, clip: true, narrow: 'below' },
+        ]} />
+    </section>
+  );
+}
+
 /** Sorting is the app's: the table shows the sort and asks for a new one. Here Mark and Level sort, Wall and Door do not. */
 function SortableTable() {
   const [sort, setSort] = useState<Sort>({ key: 'Level', dir: 'asc' });
@@ -149,19 +242,32 @@ function SortableTable() {
   );
 }
 
-/** The one filter panel, with a group-by row under it, over a table, as on a usage page. */
+const periods = [
+  { value: '24h', label: 'Last 24 hours' },
+  { value: '7d', label: 'Last 7 days' },
+  { value: '30d', label: 'Last 30 days' },
+  { value: 'all', label: 'All time' },
+];
+
+/** The one filter panel, with a group-by row under it, over a table, as on a usage page. Custom shows the dates. */
 function FilterBarStates() {
   const [org, setOrg] = useState('');
+  const [period, setPeriod] = useState<string | null>('7d');
   const [group, setGroup] = useState(new Set(['Org']));
   const flip = (g: string) => setGroup((s) => { const n = new Set(s); n.has(g) ? n.delete(g) : n.add(g); return n; });
   return (
     <section class="group stack">
-      <FilterBar onApply={() => {}} onClear={() => setOrg('')} applyLabel="Show"
-        actions={<><Button variant="subtle">Last 7 days</Button><Button variant="subtle">Last 30 days</Button><Button icon="download">Export JSON</Button></>}>
+      <FilterBar onApply={() => {}} onClear={() => { setOrg(''); setPeriod('7d'); }} applyLabel="Show"
+        period={{ options: periods, value: period, onChange: setPeriod }}
+        dates={
+          <div class="pair">
+            <Field label="From"><input type="date" value="2026-12-11" onInput={() => setPeriod(null)} /></Field>
+            <Field label="To"><input type="date" value="2026-12-18" onInput={() => setPeriod(null)} /></Field>
+          </div>
+        }
+        actions={<Button icon="download">Export JSON</Button>}>
         <Select label="Org" value={org} onChange={(e) => setOrg(e.currentTarget.value)}><option value="">Any org</option><option value="nordic">Nordic Build</option></Select>
         <Select label="App"><option value="">Any app</option><option>Door ratings</option></Select>
-        <Field label="From"><input type="date" value="2026-12-01" /></Field>
-        <Field label="To"><input type="date" value="2026-12-18" /></Field>
       </FilterBar>
       <div class="groupby" role="group" aria-labelledby="groupby-label">
         <span id="groupby-label">Group by</span>
@@ -228,6 +334,33 @@ function MasterDetail() {
   );
 }
 
+function SegmentedStates() {
+  const [period, setPeriod] = useState<string | null>('7d');
+  return (
+    <>
+      <section class="stack"><h3>One chosen</h3><Segmented label="Period" options={periods} value={period} onChange={setPeriod} /></section>
+      <section class="stack"><h3>None chosen: people set their own dates</h3><Segmented label="Period" options={periods} value={null} onChange={() => {}} /></section>
+      <section class="stack"><h3>Disabled while it loads</h3><Segmented label="Period" options={periods} value="30d" disabled onChange={() => {}} /></section>
+    </>
+  );
+}
+
+/** The same mark on a card in a list, as on a teams page. */
+function CardList() {
+  const [open, setOpen] = useState('design');
+  return (
+    <section class="stack"><h3>Cards in a list</h3>
+      <ul class="stack">
+        {[['design', 'Design', 4], ['site', 'Site', 11], ['bim', 'BIM coordination', 7]].map(([id, name, members]) => (
+          <li key={id} class="group" aria-current={id === open ? 'true' : undefined}>
+            <a href={`?team=${id}`} onClick={(e) => { e.preventDefault(); setOpen(id as string); }}>{name}</a> <span class="dim">{members} members</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 function SwitchStates() {
   const [own, setOwn] = useState(true);
   return (
@@ -279,6 +412,14 @@ const previews: Record<string, () => ComponentChildren> = {
   ),
   Dialog: () => <DialogStates />,
   Confirm: () => <ConfirmStates />,
+  SaveBar: () => (
+    <>
+      <State name="Changes to save"><SaveBar count={3} onSave={() => {}} onDiscard={() => {}} /></State>
+      <State name="Not ready to save"><SaveBar count={1} blocked="Every document needs a description" onSave={() => {}} onDiscard={() => {}} /></State>
+      <State name="Saving"><SaveBar busy action="Save setup" onSave={() => {}} onDiscard={() => {}} /></State>
+    </>
+  ),
+  Undo: () => <UndoStates />,
   Menu: () => (
     <>
       <State name="Closed; open it with its button or the keyboard">
@@ -293,6 +434,10 @@ const previews: Record<string, () => ComponentChildren> = {
       <section class="group"><header><h2>Doors, read only</h2></header><div class="flush scroll-x"><Table rows={doors} columns={columns} rowId={(d) => d.mark} /></div></section>
       <section class="group"><header><h2>Doors, selectable</h2></header><Table rows={doors} columns={columns} rowId={(d) => d.mark} selectable /></section>
       <SortableTable />
+      <Runs />
+      <Runs width={360} />
+      <Levels />
+      <Levels width={320} />
     </>
   ),
   Tabs: () => (
@@ -313,8 +458,23 @@ const previews: Record<string, () => ComponentChildren> = {
   EmptyState: () => (
     <section class="group"><EmptyState title="No tasks yet" text="Add this setup as a task to run several setups in one go." action={<Button>Add as task</Button>} /></section>
   ),
+  Load: () => <LoadStates />,
+  PageHeader: () => (
+    <div class="stack">
+      <PageHeader title="Members" text="People who can open the tools of this org." actions={<Button icon="plus">Add members</Button>} />
+      <PageHeader title="Usage" />
+      <section class="group stack">
+        <PageHeader level={2} title="License keys" text="A mapped key decides a line before its id does." actions={<Button>Scan now</Button>} />
+        <p>3 keys are mapped.</p>
+        <h3>A section in the stack</h3>
+        <p>Its title sits close over its content.</p>
+      </section>
+    </div>
+  ),
+  SideNav: () => <SideNavPage />,
   Switch: () => <SwitchStates />,
-  MasterDetail: () => <MasterDetail />,
+  Segmented: () => <SegmentedStates />,
+  MasterDetail: () => <><MasterDetail /><CardList /></>,
   FilterBar: () => <FilterBarStates />,
   Tag: () => (
     <>

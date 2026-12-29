@@ -66,7 +66,7 @@ colors:
   danger-hover-dark: "#f2716a"
   danger-pressed: "#90101a"
   danger-pressed-dark: "#ffaba3"
-  danger-tint: "#fff4f3"
+  danger-tint: "#fee9e6"
   danger-tint-dark: "#3a0708"
   warning: "#efa831"
   warning-dark: "#efa831"
@@ -74,7 +74,7 @@ colors:
   warning-text-dark: "#fcb442"
   on-warning: "#211f1b"
   on-warning-dark: "#100f0e"
-  warning-tint: "#fff5e9"
+  warning-tint: "#ffebd2"
   warning-tint-dark: "#2a1900"
   success: "#33854a"
   success-dark: "#56a76a"
@@ -82,7 +82,7 @@ colors:
   success-text-dark: "#89da9b"
   on-success: "#ffffff"
   on-success-dark: "#100f0e"
-  success-tint: "#e9fdec"
+  success-tint: "#d3fbda"
   success-tint-dark: "#02240c"
   info: "#3275b4"
   info-dark: "#5497d9"
@@ -90,7 +90,7 @@ colors:
   info-text-dark: "#96c9ff"
   on-info: "#ffffff"
   on-info-dark: "#100f0e"
-  info-tint: "#f1f8ff"
+  info-tint: "#e3f0fe"
   info-tint-dark: "#031e38"
   scrollbar-thumb: "#c7c4be"
   scrollbar-thumb-dark: "#474540"
@@ -393,16 +393,21 @@ The web components are `@reopecom/design/preact`; the WPF styles are `Reope.Desi
 - **Select.** Use the native select, which has keyboard and screen reader support built in.
 - **Check box and radio button.** Write the label as the thing that is true when the box is ticked ("Skip elements that already have a number").
 - **Switch.** Use a switch for a setting that applies at once ("Self managed"), and name the setting, not the action.
+- **Segmented.** Prefer Segmented only for a view or a period, with two to five short labels.
 - **Table.** Show the check box and the count whenever rows can be selected.
 - **Filter bar.** Put every filter for a table in its filter bar, and say in the title or a count what the table shows ("42 runs").
 - **Tree.** A tree shows items that open and close.
 - **Tabs.** Use tabs for views of the same thing.
 - **Dialog and confirm.** Name what goes and what it affects, and say whether it can be undone.
+- **Save bar and undo.** Say in words why Save is off ("Every document needs a description").
 - **Menu.** Put rare actions here.
 - **Message and toast.** Say what happened and what to do next, with counts ("3 ducts could not be renumbered. They are locked by another user.").
 - **Tag.** Write the status in the tag ("Error", "Expired"), and keep one meaning per colour in a view.
 - **Progress.** Count in the units of the task.
 - **Empty state.** An empty state sits in the centre of the space it fills.
+- **Loading and failing.** Keep one error for the read and another for what people do on the page. **Try again** only reads.
+- **Page header.** Put the title above the cards, never inside the first one.
+- **Side list.** Keep a page's full name in its title and in the browser tab ("ToolMaker Usage"), since the short one means little there.
 - **Tooltip.** A tooltip is a short label in `tooltip-text` on `tooltip-bg`.
 - **Title bar.** The title bar is at the top of every tool window.
 - **First-run banner and help drawer.** `FirstRunBanner` and `HelpDrawer` are on the web and in WPF.

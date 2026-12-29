@@ -258,7 +258,7 @@
   "danger-tint": {
     "$type": "color",
     "$value": {
-      "light": "{red.light.2}",
+      "light": "{red.light.3}",
       "dark": "{red.dark.3}"
     },
     "$description": "Background of an inline error message, with danger-text."
@@ -290,7 +290,7 @@
   "warning-tint": {
     "$type": "color",
     "$value": {
-      "light": "{amber.light.2}",
+      "light": "{amber.light.3}",
       "dark": "{amber.dark.3}"
     },
     "$description": "Background of an inline warning message, with warning-text."
@@ -322,7 +322,7 @@
   "success-tint": {
     "$type": "color",
     "$value": {
-      "light": "{green.light.2}",
+      "light": "{green.light.3}",
       "dark": "{green.dark.3}"
     },
     "$description": "Background of an inline success message, with success-text."
@@ -354,7 +354,7 @@
   "info-tint": {
     "$type": "color",
     "$value": {
-      "light": "{blue.light.2}",
+      "light": "{blue.light.3}",
       "dark": "{blue.dark.3}"
     },
     "$description": "Background of an inline info message, with info-text."

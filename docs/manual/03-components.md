@@ -117,6 +117,37 @@ States: off, on, hover, focus (the `focus-ring` around the track), and disabled 
 
 In plain HTML: `<label class="switch"><span>Self managed</span><input type="checkbox" role="switch"></label>`. Rows of switches and fields share one left edge: put them in the same `stack`. WPF has no switch yet.
 
+### Segmented
+
+A segmented control is a row of joined buttons where people pick one of a few: a period, or a view of the same data. It is a named `group` of buttons with `aria-pressed`. Each button is a tab stop, and an arrow key never starts a load.
+
+Anatomy: buttons of `control-height` with the `border-strong` edge, joined into one row. The chosen button has the `selection` tint and an edge in `text`, so it reads without colour, and choosing it moves nothing. In a narrow pane the row wraps, and nothing is clipped.
+
+States: those of a button. With `value={null}` no button is chosen, as when people set their own dates. When `disabled`, every button is off and the chosen one keeps its tint and edge. In high contrast the chosen button is filled with the system highlight colour.
+
+Pick the control by what it sets:
+
+| It sets | Use |
+|---|---|
+| A period or a view, applied at once | Segmented |
+| A permission, or anything on or off | [Switch](#switch) |
+| A level or a role, one of several | [Select](#select) |
+
+- Do: prefer Segmented only for a view or a period, with two to five short labels.
+- Don't: use it for a stored setting, or give the chosen button a warning, status or brand colour. Being chosen is not a status.
+
+```tsx
+<Segmented label="Period" value={period} onChange={setPeriod} options={[
+  { value: '7d', label: 'Last 7 days' },
+  { value: '30d', label: 'Last 30 days' },
+  { value: 'all', label: 'All time' },
+]} />
+```
+
+**Periods.** Every product uses the same words in the same order: Last hour, Last 24 hours, Last 7 days, Last 30 days, This month, Last month, This year, All time. Show the few that fit the data and leave out the rest. Write the whole label, never "7 days" after a loose "Last".
+
+In plain HTML: `<div class="segmented" role="group" aria-label="Period"><button type="button" aria-pressed="true">Last 7 days</button>…</div>`. WPF has no segmented control yet.
+
 ### Table
 
 A table has a header row and rows of `row-height`. Numbers are right-aligned with tabular figures. When people act on rows, the table gets a check box column and an "N selected" count above it.
@@ -139,6 +170,45 @@ States: a hovered row is `surface`. A selected row is `selection`, and its check
 ```
 
 In WPF, a check box column is a `DataGridTemplateColumn` that holds a `CheckBox`. A `DataGridCheckBoxColumn` brings its own style. `ListBox` and `ListView` are styled too.
+
+**Fitting its room.** Give the columns a `width` in px, and the table keeps its columns in place while rows load. Then say what may give way when there is little room, as in a docked pane, on a phone or in a list beside an open item:
+
+- `narrow: 'hide'` columns go first, one by one, the last one first. What a hidden column says must be in the row's detail or in the open item.
+- `narrow: 'below'` columns then move to a second line under the row. Use it for the value people came for, such as a message or a role. When there are several, each gets a line with its label beside it.
+- `min` is the least px a column without a width can do with. It is 128 when left out. Set it for long values, such as an email address.
+- When the columns still do not fit, the table scrolls sideways.
+
+**Rows that open.** With `onOpen`, a click anywhere on a row opens it, and its first cell is a button for the keyboard. With `href` as well, the first cell is a link, so the item can open in a new tab. `current` marks the row whose item is open. To unfold a row in place, return its content from `detail`. The first column is what opens the row, so never hide it.
+
+- Do: open an item that has its own address with `href`, and unfold one that has not.
+- Don't: put a link of its own in the first cell of a row that opens.
+
+```tsx
+<Table rows={runs} rowId={(r) => r.id} onOpen={(r) => setOpen(open === r.id ? null : r.id)}
+  detail={(r) => open === r.id && <RunDetail run={r} />} columns={[
+  { header: 'Started', cell: (r) => r.at, width: 136 },
+  { header: 'Tool', cell: (r) => r.tool, width: 160, clip: true },
+  { header: 'Project', cell: (r) => r.project, width: 160, clip: true, narrow: 'hide' },
+  { header: 'Message', cell: (r) => r.message, clip: true, narrow: 'below' },
+]} />
+```
+
+**Selecting some rows.** `selectable` also takes a function that says which rows can be selected. `rowLabel` names a row's check box when its id is not for people. Set `count={false}` only when the app shows the count itself, as in a bar of actions.
+
+**Adding a row.** With `add`, the first row adds an item. Each column gives its own field in its `add`, with the `form` it is handed as the field's form attribute, so Enter adds the item. The button stands in the last column, so give that one a hidden header. `add.note` is a line under the row, such as what the new item would do. After adding, focus goes back to the first field. Where there is little room, the fields move below the row and none is hidden.
+
+- Do: name each field with `aria-label`. The header does not name it.
+- Do: say what an empty table means with `empty`.
+- Don't: use an add row for an item that needs more than a few short fields. Open a dialog.
+
+```tsx
+<Table rows={levels} rowId={(l) => l.name} empty="No levels yet."
+  add={{ label: 'Add level', disabled: !name.trim(), onAdd: addLevel }} columns={[
+  { header: 'Level', cell: (l) => l.name,
+    add: (form) => <input form={form} aria-label="Level" value={name} onInput={(e) => setName(e.currentTarget.value)} /> },
+  { header: 'Actions', hideHeader: true, width: 48, cell: (l) => <RemoveLevel level={l} /> },
+]} />
+```
 
 **Sorting.** A column sorts only when its header says so. A sortable header is a button with its name and a `chevrons-up-down` icon in `text-subtle`. The column the rows are sorted by has `aria-sort` and shows `chevron-up` or `chevron-down` in `text`. A header that does not sort is plain text, with no icon. The table never sorts by itself: the app sorts the rows, passes `sort`, and handles `onSort(key)`, usually by flipping the direction of the same column.
 
@@ -177,21 +247,32 @@ In WPF, a check box column is a `DataGridTemplateColumn` that holds a `CheckBox`
 
 The filter bar is the one filter panel. Every filter panel in every product uses it, so filters look and work the same on every page.
 
-Anatomy: a form above the table it filters. The first row holds the fields, which wrap, then **Apply** (a secondary button at its normal width, named for what it does, such as "Show") and **Clear** (a subtle button) beside them, lined up with the bottom of the fields. An optional second row, end-aligned, holds presets ("Last 7 days") and Export. The fields are ordinary `Field` and `Select` controls, 160 px wide.
+Anatomy: a form above the table it filters. It has two rows, and a third only while people set their own dates. Every row starts at the same left edge.
 
-Behaviour: the filters apply when people press Apply or Enter in a field, not on every change. Clear empties every field and applies. A select's empty choice is `value=""` ("Any org").
+1. **Periods and actions.** `period` takes the named periods ("Last 7 days") and draws them as a [Segmented](#segmented). `actions` is at the end of the row, for what works on the filtered result, such as Export. A control that sets a filter never goes there.
+2. **Dates**, only under Custom. Give the From and To fields in `dates`, in a `<div class="pair">`. The bar then adds a last period, **Custom**, which shows them.
+3. **Fields**, which wrap, then **Apply** (a secondary button at its normal width, named for what it does, such as "Show") and **Clear** (a subtle button) beside them, lined up with the bottom of the fields. The fields are ordinary `Field` and `Select` controls, 160 px wide. In a bar of 480 px or less they stand two to a row.
+
+A bar with only periods has one row. Apply and Clear come with the dates.
+
+Behaviour: the fields apply when people press Apply or Enter, not on every change. A named period applies at once, fills in the dates and hides them. When the dates are people's own, pass `value: null`, and the bar shows Custom. When the page can show everything, offer "All time", so one period is always chosen. Clear empties every field, goes back to the first period and applies. A select's empty choice is `value=""` ("Any org").
 
 - Do: put every filter for a table in its filter bar, and say in the title or a count what the table shows ("42 runs").
-- Don't: filter from a column header, put Apply under the fields, or stretch it to the row's width.
+- Don't: filter from a column header, put dates among the other fields, put Apply under the fields, or stretch it to the row's width.
 
 ```tsx
-<FilterBar onApply={load} onClear={clear} applyLabel="Show" actions={<Button icon="download" onClick={exportJson}>Export JSON</Button>}>
+<FilterBar onApply={load} onClear={clear} applyLabel="Show"
+  period={{ options: periods, value: period, onChange: choosePeriod }}
+  dates={<div class="pair">
+    <Field label="From"><input type="date" value={from} onInput={(e) => setFrom(e.currentTarget.value)} /></Field>
+    <Field label="To"><input type="date" value={to} onInput={(e) => setTo(e.currentTarget.value)} /></Field>
+  </div>}
+  actions={<Button icon="download" onClick={exportJson}>Export JSON</Button>}>
   <Select label="Org" value={org} onChange={(e) => setOrg(e.currentTarget.value)}><option value="">Any org</option>{orgOptions}</Select>
-  <Field label="From"><input type="date" value={from} onInput={(e) => setFrom(e.currentTarget.value)} /></Field>
 </FilterBar>
 ```
 
-**Group by.** When the rows can be grouped, a labelled row of check boxes sits under the filter bar. It applies at once, and each ticked box adds a grouping column in the order shown. It is a `group` named by its label:
+**Group by.** It belongs to the table, not to the filters, because it changes the columns and not which rows count. When the rows can be grouped, a labelled row of check boxes sits under the filter bar. It applies at once, and each ticked box adds a grouping column in the order shown. It is a `group` named by its label:
 
 ```tsx
 <div class="groupby" role="group" aria-labelledby="groupby">
@@ -236,7 +317,9 @@ Tabs are a row of buttons with an ink line under the selected tab. On the web, t
 
 A dialog is a modal card over the `scrim`, with a title, the content, and a button row at the bottom right with the main action first. Escape closes it, and focus goes back to where it was.
 
-A confirm asks one question before something that cannot be undone. Its danger button names the action ("Delete setup"), and Cancel has focus, so Enter never deletes.
+A confirm asks one question before something that can't be put back, or that reaches many at once. [Ask first or offer Undo](#ask-first-or-offer-undo) says when. Its button names the action ("Delete setup"), and Cancel has focus, so Enter never acts.
+
+The button is a danger button when the action deletes something or takes it away from someone. When the action saves or adds, such as a credit that can't be removed, pass `tone="primary"`. Red on a save makes red mean less on a delete.
 
 - Do: name what goes and what it affects, and say whether it can be undone.
 - Don't: open a dialog from a dialog.
@@ -259,6 +342,23 @@ A confirm asks one question before something that cannot be undone. Its danger b
 ```
 
 WPF has no dialog control. Make a `Window`, call `ApplyReopeTheme()`, put a `Reope.TitleBar` at the top, and put the button row at the bottom right. In a confirm, give the danger button `Reope.Button.Danger`, and give Cancel `IsCancel`, `IsDefault` and focus.
+
+### Save bar and undo
+
+A form saves in one of two ways, never both on one card. A single field or a switch saves at once. Several fields that belong together have a save step, and then a save bar: what waits, why it can't be saved yet, Save and Discard. The bar stays at the foot of the window while the form scrolls. Show it only while there is something to save.
+
+- Do: say in words why Save is off ("Every document needs a description").
+- Do: ask before the user leaves the page with changes that are not saved. The app does this, because it depends on its router. Closing the window uses the browser's own question.
+- Do: offer Undo after Discard. Keep the draft until the next change.
+
+`Undo` has the same place and look. It says what was just done and takes it back. It stays until the next change or until it is closed, because a message that goes away by itself is gone before some people have read it. When the pressed button goes away with its item, the keyboard goes on from Undo.
+
+```tsx
+{changes > 0 && <SaveBar count={changes} blocked={problem} busy={saving} onSave={save} onDiscard={discard} />}
+{removed && <Undo onUndo={putBack} onClose={() => setRemoved(null)}>Removed {removed.name} from {team.name}.</Undo>}
+```
+
+Put either one last in the card or the pane it belongs to. WPF has neither. In Revit, the user takes a change back with Undo in Revit.
 
 ### Menu
 
@@ -293,7 +393,7 @@ WPF has no menu style yet.
 
 ### Message and toast
 
-An inline message sits on its status tint (`danger-tint` and so on), with an icon in the status text colour and words. A danger message is an alert. Screen readers read the others without interrupting.
+An inline message sits on its status tint (`danger-tint` and so on), with an edge and an icon in the status text colour, and words. A danger message is an alert. Screen readers read the others without interrupting.
 
 - Do: say what happened and what to do next, with counts ("3 ducts could not be renumbered. They are locked by another user.").
 - Don't: use a status colour without an icon and words.
@@ -354,6 +454,64 @@ An empty state sits in the centre of the space it fills. It has a short title, o
 ```
 
 WPF has no empty state control. Centre a title, one line of text and one button.
+
+### Loading and failing
+
+`Load` shows one read from a server as loading, failed, empty or ready. It never shows two of them at once.
+
+- **Loading.** "Loading the apps…" in `text-muted`. It appears after a short wait, so a quick answer does not flicker.
+- **Failed.** A danger message says what could not load and why, with **Try again** at its end. When something was shown before the failure, it stays under the message, which says that it may be old or incomplete.
+- **Empty.** When the value is an empty list, `empty` is shown. A `Table` with an add row says it is empty by itself.
+- **Busy.** A new answer is on its way for what is shown, such as after a new filter. The old content fades until it comes.
+
+- Do: keep one error for the read and another for what people do on the page. **Try again** only reads.
+- Do: put a `Load` around each part of a page that loads by itself. One failure then leaves the rest in use.
+- Don't: say that nothing matches when the read failed.
+- Don't: use `Load` for something that is not there. Trying again does not help, so use an empty state ("App not found").
+
+```tsx
+<Load what="the apps" value={apps} error={loadError} onRetry={load} empty={<EmptyState title="No apps yet" text="Register the first app." />}>
+  {(apps) => <Table rows={apps} rowId={(a) => a.id} columns={columns} />}
+</Load>
+```
+
+`value` is `null` until the first answer. Clear `error` when a new try starts. The error says why, and what to do about it ("Dokk did not answer. Check your connection."), never a bare status code. See [Errors](#errors).
+
+WPF has no `Load`. For a Revit job, see [Revit patterns](#revit-patterns).
+
+### Page header
+
+`PageHeader` is the title row of a page: a title, one or two sentences, and the buttons for the whole page at the end. The row is as high without buttons as with them, so the title stays put from page to page.
+
+- Do: put the title above the cards, never inside the first one.
+- Do: use `level={2}` for a titled section inside its own card.
+- Don't: put a button here that acts on one row or one card.
+
+```tsx
+<PageHeader title="Members" text="People who can open the tools of this org." actions={<Button icon="plus">Add members</Button>} />
+```
+
+In a `stack`, the stack's gap is the space under the header. An `h2` or `h3` right in a stack starts `space-6` below the block above it, and sits `space-1` over its own content. Set no heading margins in the app.
+
+### Side list
+
+`SideNav` is the list of pages beside the content in the [admin page shell](#admin-page-shell).
+
+- **Groups.** The first group has no heading and holds the pages people use most. The others name what they share ("ToolMaker"), so the entries under them can be short ("Usage").
+- **Open page.** `current` is its `href`. It gets the `selection` tint and semibold text.
+- **Narrow.** At 760 px or less, the list folds into one button that names the open page with its group ("ToolMaker: Usage"). It opens the list above the content. Escape closes it, and so does picking a page. A list of one page is not folded.
+
+- Do: keep a page's full name in its title and in the browser tab ("ToolMaker Usage"), since the short one means little there.
+- Don't: make a group for one page.
+
+```tsx
+<SideNav label="Admin" current="/admin/orgs" onNavigate={navigate} groups={[
+  { items: [{ label: 'Orgs', href: '/admin/orgs', icon: 'building-2' }, { label: 'Audit', href: '/admin/audit', icon: 'history' }] },
+  { label: 'ToolMaker', items: [{ label: 'Models', href: '/admin/toolmaker/models' }, { label: 'Usage', href: '/admin/toolmaker/usage' }] },
+]} />
+```
+
+`onNavigate` is for an app that changes page without a reload. WPF has neither part.
 
 ### Tooltip
 
