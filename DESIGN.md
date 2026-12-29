@@ -399,6 +399,7 @@ The web components are `@reopecom/design/preact`; the WPF styles are `Reope.Desi
 - **Tree.** A tree shows items that open and close.
 - **Tabs.** Use tabs for views of the same thing.
 - **Dialog and confirm.** Name what goes and what it affects, and say whether it can be undone.
+- **Save bar and undo.** Say in words why Save is off ("Every document needs a description").
 - **Menu.** Put rare actions here.
 - **Message and toast.** Say what happened and what to do next, with counts ("3 ducts could not be renumbered. They are locked by another user.").
 - **Tag.** Write the status in the tag ("Error", "Expired"), and keep one meaning per colour in a view.

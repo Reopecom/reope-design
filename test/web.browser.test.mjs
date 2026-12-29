@@ -153,6 +153,16 @@ test('side_list_folds_in_a_narrow_window (in a browser)', { skip }, async () => 
   await h.close();
 });
 
+// The bar with Save or Undo stays at the foot of the window while a long form scrolls, over the form's own controls.
+test('foot_bar_stays_in_view (in a browser)', { skip }, async () => {
+  const p = await page('</head><body><section class="group stack"><div style="height: 2000px"><button style="position: absolute; top: 560px">Under</button></div><div class="foot-bar"><p>A long sentence that says what waits and why</p><div class="actions"><button class="primary">Save</button><button>Discard</button></div></div></section></body></html>', { width: 320, height: 600 });
+  const [bottom, tops, left] = await p.eval('(() => { const r = (s) => [...document.querySelectorAll(s)].map((e) => e.getBoundingClientRect()); return [r(".foot-bar")[0].bottom, r(".foot-bar button").map((b) => b.top), r(".foot-bar p")[0].left - r(".foot-bar")[0].left]; })()');
+  assert.equal(bottom, 600, 'at the foot of the window');
+  assert.equal(tops[0], tops[1], 'the buttons stay on one row');
+  assert.ok(left < 20, 'the text starts at the left');
+  await p.close();
+});
+
 // A size container has no width of its own, so a parent that shrinks to fit must not collapse the split to nothing.
 test('split_fills_a_parent_that_shrinks_to_fit (in a browser)', { skip }, async () => {
   const p = await page(`</head><body><div style="display: flex; flex-direction: column; align-items: flex-start"><div class="split"><section class="group">List</section><section class="group detail">Detail</section></div></div></body></html>`, { width: 375, height: 800 });

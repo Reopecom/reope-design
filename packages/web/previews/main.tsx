@@ -2,7 +2,7 @@
 // ReopePreviews.show('<Name>'); ?density=compact switches density. The ToolMaker mockup is in toolmaker.tsx.
 import { render, type ComponentChildren } from 'preact';
 import { useState } from 'preact/hooks';
-import { Button, Checkbox, Confirm, Dialog, EmptyState, Field, FilterBar, FirstRunBanner, HelpDrawer, Icon, Load, Menu, Message, Onboarding, PageHeader, Segmented, Select, SideNav, Switch, Table, Tabs, Tag, type Sort, type Step } from '../src/preact';
+import { Button, Checkbox, Confirm, Dialog, EmptyState, Field, FilterBar, FirstRunBanner, HelpDrawer, Icon, Load, Menu, Message, Onboarding, PageHeader, SaveBar, Segmented, Select, SideNav, Switch, Table, Tabs, Tag, type Sort, type Step, Undo } from '../src/preact';
 import icons from '../src/icons.json';
 
 export { toolmaker } from './toolmaker';
@@ -49,11 +49,30 @@ function DialogStates() {
 
 function ConfirmStates() {
   const [open, setOpen] = useState(false);
+  const [adding, setAdding] = useState(false);
   return (
+    <>
     <State name="Closed: the button that opens it">
       <Button onClick={() => setOpen(true)}>Delete setup…</Button>
       <Confirm open={open} title="Delete the setup “Room numbers to doors”?" text="It is removed from this computer, and the 2 tasks that use it stop running. You can't undo this."
         action="Delete setup" onConfirm={() => setOpen(false)} onCancel={() => setOpen(false)} />
+    </State>
+    <State name="An action that adds: tone primary">
+      <Button onClick={() => setAdding(true)}>Add everyone…</Button>
+      <Confirm open={adding} tone="primary" title="Add every member to Structural?" text="Adds 42 members. They get its apps when they next start Revit."
+        action="Add everyone" onConfirm={() => setAdding(false)} onCancel={() => setAdding(false)} />
+    </State>
+    </>
+  );
+}
+
+function UndoStates() {
+  const [members, setMembers] = useState(['Ada', 'Bo', 'Cleo']);
+  const [gone, setGone] = useState('Dag');
+  return (
+    <State name="Remove a member to see it name them">
+      {members.map((m) => <Tag key={m} removeLabel={`Remove ${m}`} onRemove={() => { setMembers(members.filter((o) => o !== m)); setGone(m); }}>{m}</Tag>)}
+      {gone && <Undo key={gone} onUndo={() => { setMembers([...members, gone].sort()); setGone(''); }} onClose={() => setGone('')}>Removed {gone} from Structural.</Undo>}
     </State>
   );
 }
@@ -393,6 +412,14 @@ const previews: Record<string, () => ComponentChildren> = {
   ),
   Dialog: () => <DialogStates />,
   Confirm: () => <ConfirmStates />,
+  SaveBar: () => (
+    <>
+      <State name="Changes to save"><SaveBar count={3} onSave={() => {}} onDiscard={() => {}} /></State>
+      <State name="Not ready to save"><SaveBar count={1} blocked="Every document needs a description" onSave={() => {}} onDiscard={() => {}} /></State>
+      <State name="Saving"><SaveBar busy action="Save setup" onSave={() => {}} onDiscard={() => {}} /></State>
+    </>
+  ),
+  Undo: () => <UndoStates />,
   Menu: () => (
     <>
       <State name="Closed; open it with its button or the keyboard">

@@ -11,6 +11,7 @@ export { Tabs, type Tab } from './Tabs';
 export { EmptyState, Message } from './Message';
 export { Load, type LoadProps } from './Load';
 export { PageHeader, type PageHeaderProps } from './PageHeader';
+export { SaveBar, Undo, type SaveBarProps, type UndoProps } from './SaveBar';
 export { SideNav, type SideNavGroup, type SideNavItem, type SideNavProps } from './SideNav';
 export { Tag, type TagProps } from './Tag';
 export { Onboarding, type OnboardingProps, type Step } from './Onboarding';

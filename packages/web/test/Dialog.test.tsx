@@ -70,6 +70,12 @@ describe('Dialog and Confirm', () => {
     expect(screen.getByRole('button', { name: 'Remove domain' })).toBeTruthy();
   });
 
+  it('a Confirm that saves or adds has a primary button, and Cancel still has focus', () => {
+    render(<Confirm open title="Add 500 € of credit?" text="It can't be removed." tone="primary" action="Add credit" onConfirm={() => {}} onCancel={() => {}} />);
+    expect(screen.getByRole('button', { name: 'Add credit' }).className).toBe('primary');
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Cancel' }));
+  });
+
   it('a Dialog without actions has no empty button row', () => {
     render(<Dialog open title="Org saved" onClose={() => {}}><p>Saved.</p></Dialog>);
     expect(screen.getByRole('dialog', { name: 'Org saved' }).querySelector('.actions')).toBeNull();

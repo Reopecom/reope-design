@@ -317,7 +317,9 @@ Tabs are a row of buttons with an ink line under the selected tab. On the web, t
 
 A dialog is a modal card over the `scrim`, with a title, the content, and a button row at the bottom right with the main action first. Escape closes it, and focus goes back to where it was.
 
-A confirm asks one question before something that cannot be undone. Its danger button names the action ("Delete setup"), and Cancel has focus, so Enter never deletes.
+A confirm asks one question before something that can't be put back, or that reaches many at once. [Ask first or offer Undo](#ask-first-or-offer-undo) says when. Its button names the action ("Delete setup"), and Cancel has focus, so Enter never acts.
+
+The button is a danger button when the action deletes something or takes it away from someone. When the action saves or adds, such as a credit that can't be removed, pass `tone="primary"`. Red on a save makes red mean less on a delete.
 
 - Do: name what goes and what it affects, and say whether it can be undone.
 - Don't: open a dialog from a dialog.
@@ -340,6 +342,23 @@ A confirm asks one question before something that cannot be undone. Its danger b
 ```
 
 WPF has no dialog control. Make a `Window`, call `ApplyReopeTheme()`, put a `Reope.TitleBar` at the top, and put the button row at the bottom right. In a confirm, give the danger button `Reope.Button.Danger`, and give Cancel `IsCancel`, `IsDefault` and focus.
+
+### Save bar and undo
+
+A form saves in one of two ways, never both on one card. A single field or a switch saves at once. Several fields that belong together have a save step, and then a save bar: what waits, why it can't be saved yet, Save and Discard. The bar stays at the foot of the window while the form scrolls. Show it only while there is something to save.
+
+- Do: say in words why Save is off ("Every document needs a description").
+- Do: ask before the user leaves the page with changes that are not saved. The app does this, because it depends on its router. Closing the window uses the browser's own question.
+- Do: offer Undo after Discard. Keep the draft until the next change.
+
+`Undo` has the same place and look. It says what was just done and takes it back. It stays until the next change or until it is closed, because a message that goes away by itself is gone before some people have read it. When the pressed button goes away with its item, the keyboard goes on from Undo.
+
+```tsx
+{changes > 0 && <SaveBar count={changes} blocked={problem} busy={saving} onSave={save} onDiscard={discard} />}
+{removed && <Undo onUndo={putBack} onClose={() => setRemoved(null)}>Removed {removed.name} from {team.name}.</Undo>}
+```
+
+Put either one last in the card or the pane it belongs to. WPF has neither. In Revit, the user takes a change back with Undo in Revit.
 
 ### Menu
 

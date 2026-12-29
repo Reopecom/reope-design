@@ -28,6 +28,21 @@ The title says what is missing. The line under it says what to do next. One butt
 
 - Title: "No doors found". Text: "Pick a level that has doors, or check the whole model."
 
+### Ask first or offer Undo
+
+A question before every small step teaches people to press yes without reading. Ask only when the answer matters, and otherwise make the step easy to take back.
+
+| The action | Do | Example |
+|---|---|---|
+| Can't be put back exactly, or can't be put back from this screen | Ask first | Delete a plan, revoke a release, add credit, sign someone out |
+| Reaches every customer or a whole list in one press | Ask first | Save a setup for all organizations, remove all apps, add everyone |
+| Takes away one thing, and the screen can put it back exactly | Do it at once and offer Undo | Remove one member from a team |
+| Has its opposite in the same place, and nothing is lost | Do it at once | A switch, a choice in a list |
+
+- Check what the server does before you choose Undo. If removing one thing also clears others, putting it back does not bring those back, so ask first and say what goes.
+- Undo puts back what was there, not a default. An app that was on beta comes back on beta.
+- The question says who or what it affects, and whether it can be put back.
+
 ### Review checklist
 
 Check every screen and message against this list before review:
@@ -35,5 +50,6 @@ Check every screen and message against this list before review:
 - One name for each thing, as in `content/names.json`: "tool", not "app" (R26-F8).
 - A button that opens a window ends in "…": "Open setup file…".
 - A write shows the undo line before the run and after it: "Undo in Revit takes back the whole run."
+- An action that can't be put back asks first, and one that can offers Undo.
 - A failure names the fix as well as the skip.
 - A count of problem elements offers "Show N in model".

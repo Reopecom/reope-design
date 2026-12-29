@@ -95,11 +95,19 @@ When the whole server was down, Dokk showed the sign-in form. It now says that D
 
 **Verdict: System.** Add a `tone` to `Confirm`, and a rule for when to ask first and when to offer Undo instead. The manual has an undo rule for Revit and none for the web. **Wait** with the buttons that open a dialog.
 
+**Built on 2026-12-29.** `Confirm` takes `tone="primary"`, and Dokk's own confirm now uses it. The rule is [Ask first or offer Undo](../manual/06-content-details.md#ask-first-or-offer-undo), with an `Undo` part for the web. In Dokk, one member or app taken out of a team, one share and one domain now go at once with Undo. Everything else that asked still asks. Three things came up:
+
+- Only the server shows whether Undo is honest. When Dokk unassigns a plan, it also takes that plan's permissions from members and teams, and assigning it again does not bring them back. The question did not say so. Now it does.
+- Turning a permission off in a plan does the same, and Dokk asked only for the last one of a group. Now it asks for each.
+- Undo has to put back what was there. An app on beta comes back on beta, not on the default channel.
+
 ### 5. Unsaved edits have no pattern
 
 Dokk has two forms with a save step, and each did it in its own way: one with a sticky bar and a count, one with buttons at the foot. Both now ask before leaving, with Dokk's `LeaveGuard`.
 
 **Verdict: System** for the save bar and the rule. **Wait** with the leave question as code, because it depends on each app's router.
+
+**Built on 2026-12-29** as `SaveBar`, and in use on both forms, Company context and ToolMaker Models. Discard now has Undo as well, because it threw away every change without a question. The bar and Undo share one look and one place, the foot of the card or the pane.
 
 ### 6. The page title row and the space under headings
 
@@ -187,7 +195,7 @@ Group by stays a row of its own. It changes the columns of the table, not which 
 The pilot has added these to the system. The first group is published, the second is on a branch.
 
 - **preview.2:** `Tag`, `Switch`, `FilterBar` and the group-by row, sortable `Table` columns, radio and check items in `Menu`, the list and detail pattern, the `text-subtle` token, icons, and an add-row look.
-- **preview.3, not published:** `Segmented`, periods and dates in `FilterBar`, a `Table` that fits its room, opens rows and has an add row, `Load` for loading and failing, `PageHeader`, `SideNav`, an outline for the open item, and a gap between the buttons at the end of a card's header.
+- **preview.3, not published:** `Segmented`, periods and dates in `FilterBar`, a `Table` that fits its room, opens rows and has an add row, `Load` for loading and failing, `PageHeader`, `SideNav`, `SaveBar`, `Undo`, a tone for `Confirm`, an outline for the open item, and a gap between the buttons at the end of a card's header.
 
 ## Proposed order
 
@@ -195,7 +203,7 @@ The pilot has added these to the system. The first group is published, the secon
 2. `Table` with its narrow form (1, 2). Done, and in use for all 24 of Dokk's tables. The filter panel (12) went with it.
 3. Loading and failing (3). Done, and in use on all of Dokk's pages.
 4. Page header, side list groups and menu button (6, 7). Done, and in use in Dokk.
-5. `Confirm` tone, save bar, and the rule for ask or undo (4, 5).
+5. `Confirm` tone, save bar, and the rule for ask or undo (4, 5). Done, and in use in Dokk.
 
 Then move Logs, Members and Company context to the new parts and count again. If Dokk's share of repeated styling does not drop, the parts are wrong. After that, start the next pilot.
 
